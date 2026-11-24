@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bwdp0mqau0i75"]
+
+[ext_resource type="Script" uid="uid://cmdeacxci5wmp" path="res://scenes/scene_manager.gd" id="1_we8k5"]
+
+[node name="SceneManager" type="Node" unique_id=2066765939]
+script = ExtResource("1_we8k5")
+default_scene = "uid://bkvrfypgo40we"
