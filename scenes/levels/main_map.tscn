@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://ckebi5u48owrk" path="res://assets/sprites/shroom_grass.png" id="9_6pppx"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="10_b8koj"]
 [ext_resource type="Script" uid="uid://4rfs2y1s4qc8" path="res://scenes/components/deco_generator.gd" id="13_44fd2"]
+[ext_resource type="Script" uid="uid://csobjd27fw8hq" path="res://scenes/components/path_generator.gd" id="14_mwbdh"]
+[ext_resource type="PackedScene" uid="uid://c0x7vj1vam6py" path="res://scenes/monsters/meek.tscn" id="15_ekuht"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
 size = Vector3(500, 2, 500)
@@ -31,28 +33,6 @@ shader_parameter/map_scale = Vector2(3, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_mlhcc"]
 material = SubResource("ShaderMaterial_if1f8")
 size = Vector3(500, 2, 500)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_44fd2"]
-render_priority = 0
-shader = ExtResource("8_ueyrh")
-shader_parameter/albedo_texture = ExtResource("9_6pppx")
-shader_parameter/fade_factor = 0.0
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/outline_thickness = 10.0
-shader_parameter/hframes = 1
-shader_parameter/vframes = 1
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mwbdh"]
-render_priority = 0
-shader = ExtResource("8_ueyrh")
-shader_parameter/albedo_texture = ExtResource("9_6pppx")
-shader_parameter/fade_factor = 0.0
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/outline_thickness = 10.0
-shader_parameter/hframes = 1
-shader_parameter/vframes = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ekuht"]
 render_priority = 0
@@ -3332,6 +3312,35 @@ shader_parameter/outline_thickness = 10.0
 shader_parameter/hframes = 1
 shader_parameter/vframes = 1
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_83iqd"]
+render_priority = 0
+shader = ExtResource("8_ueyrh")
+shader_parameter/albedo_texture = ExtResource("9_6pppx")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aqm6s"]
+render_priority = 0
+shader = ExtResource("8_ueyrh")
+shader_parameter/albedo_texture = ExtResource("9_6pppx")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Curve3D" id="Curve3D_65dy2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -250.88818, 0, -117.39223, 0, 0, 0, 0, 0, 0, -241.73615, 1, -126.23919, 0, 0, 0, 0, 0, 0, -233.19426, 1, -130.81523, 0, 0, 0, 0, 0, 0, -224.95741, 1, -132.9507, 0, 0, 0, 0, 0, 0, -215.19525, 1, -132.03549, 0, 0, 0, 0, 0, 0, -205.43307, 1, -130.81523, 0, 0, 0, 0, 0, 0, -194.45064, 1, -127.459465, 0, 0, 0, 0, 0, 0, -184.38339, 1, -123.188515, 0, 0, 0, 0, 0, 0, -177.06175, 1, -118.91757, 0, 0, 0, 0, 0, 0, -170.30382, 1, -111.93261, 0, 0, 0, 0, 0, 0, -155.60661, 1, -98.07525, 0, 0, 0, 0, 0, 0, -109.92009, 1, -62.51795),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
 [node name="MainMap" type="Node3D" unique_id=1566859484]
 script = ExtResource("1_6pppx")
 heat_map = ExtResource("2_qkvbd")
@@ -3362,7 +3371,7 @@ random_seed = 1200
 
 [node name="SpriteObject" type="Sprite3D" parent="Grass" unique_id=1072562242]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -55.224075, 1.516, -10.483093)
-material_override = SubResource("ShaderMaterial_44fd2")
+material_override = SubResource("ShaderMaterial_ekuht")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3376,7 +3385,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36630" type="Sprite3D" parent="Grass" unique_id=332898404]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -129.03769, 1.516, 95.97186)
-material_override = SubResource("ShaderMaterial_mwbdh")
+material_override = SubResource("ShaderMaterial_uv0rw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3390,7 +3399,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36631" type="Sprite3D" parent="Grass" unique_id=993979228]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 100.48334, 1.516, -153.6807)
-material_override = SubResource("ShaderMaterial_ekuht")
+material_override = SubResource("ShaderMaterial_thpdk")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3404,7 +3413,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36632" type="Sprite3D" parent="Grass" unique_id=469406179]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 70.58545, 1.516, -28.404053)
-material_override = SubResource("ShaderMaterial_uv0rw")
+material_override = SubResource("ShaderMaterial_s82e0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3417,7 +3426,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36633" type="Sprite3D" parent="Grass" unique_id=276810655]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 124.612976, 1.516, 66.57864)
-material_override = SubResource("ShaderMaterial_thpdk")
+material_override = SubResource("ShaderMaterial_bhh88")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3431,7 +3440,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36634" type="Sprite3D" parent="Grass" unique_id=1346233401]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 121.829254, 1.516, -95.99591)
-material_override = SubResource("ShaderMaterial_s82e0")
+material_override = SubResource("ShaderMaterial_kmufi")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3444,7 +3453,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36635" type="Sprite3D" parent="Grass" unique_id=2121169522]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 196.97662, 1.516, -148.01816)
-material_override = SubResource("ShaderMaterial_bhh88")
+material_override = SubResource("ShaderMaterial_w5uuh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3458,7 +3467,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36636" type="Sprite3D" parent="Grass" unique_id=1483641164]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 73.28595, 1.516, -108.777374)
-material_override = SubResource("ShaderMaterial_kmufi")
+material_override = SubResource("ShaderMaterial_und02")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3472,7 +3481,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36637" type="Sprite3D" parent="Grass" unique_id=1487368845]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -56.910416, 1.516, -33.783035)
-material_override = SubResource("ShaderMaterial_w5uuh")
+material_override = SubResource("ShaderMaterial_k0uwl")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3485,7 +3494,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36638" type="Sprite3D" parent="Grass" unique_id=880977552]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -79.49869, 1.516, -38.349792)
-material_override = SubResource("ShaderMaterial_und02")
+material_override = SubResource("ShaderMaterial_frmx0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3499,7 +3508,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36639" type="Sprite3D" parent="Grass" unique_id=1991984307]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -239.63809, 1.516, -120.31709)
-material_override = SubResource("ShaderMaterial_k0uwl")
+material_override = SubResource("ShaderMaterial_4i84u")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3513,7 +3522,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36640" type="Sprite3D" parent="Grass" unique_id=1021513719]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -196.65076, 1.516, 59.18985)
-material_override = SubResource("ShaderMaterial_frmx0")
+material_override = SubResource("ShaderMaterial_mlma1")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3527,7 +3536,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36641" type="Sprite3D" parent="Grass" unique_id=701450151]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 225.01831, 1.516, -150.74615)
-material_override = SubResource("ShaderMaterial_4i84u")
+material_override = SubResource("ShaderMaterial_37xkf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3541,7 +3550,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36642" type="Sprite3D" parent="Grass" unique_id=653113797]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -126.90049, 1.516, -27.823334)
-material_override = SubResource("ShaderMaterial_mlma1")
+material_override = SubResource("ShaderMaterial_uunuf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3555,7 +3564,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36643" type="Sprite3D" parent="Grass" unique_id=1948281100]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 118.87976, 1.516, 42.041626)
-material_override = SubResource("ShaderMaterial_37xkf")
+material_override = SubResource("ShaderMaterial_ktvg1")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3569,7 +3578,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36644" type="Sprite3D" parent="Grass" unique_id=804048222]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -133.764, 1.516, 52.234863)
-material_override = SubResource("ShaderMaterial_uunuf")
+material_override = SubResource("ShaderMaterial_ars5v")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3583,7 +3592,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36645" type="Sprite3D" parent="Grass" unique_id=816519199]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -199.73158, 1.516, 46.14673)
-material_override = SubResource("ShaderMaterial_ktvg1")
+material_override = SubResource("ShaderMaterial_5gdsm")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3597,7 +3606,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36646" type="Sprite3D" parent="Grass" unique_id=1634027601]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -95.549545, 1.516, 131.43372)
-material_override = SubResource("ShaderMaterial_ars5v")
+material_override = SubResource("ShaderMaterial_bijnh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3611,7 +3620,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36647" type="Sprite3D" parent="Grass" unique_id=564760646]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 164.09442, 1.516, 4.063843)
-material_override = SubResource("ShaderMaterial_5gdsm")
+material_override = SubResource("ShaderMaterial_pksw5")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3625,7 +3634,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36648" type="Sprite3D" parent="Grass" unique_id=699273291]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 220.53204, 1.516, -157.13159)
-material_override = SubResource("ShaderMaterial_bijnh")
+material_override = SubResource("ShaderMaterial_j443g")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3639,7 +3648,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36649" type="Sprite3D" parent="Grass" unique_id=317709901]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -187.53828, 1.516, 26.050415)
-material_override = SubResource("ShaderMaterial_pksw5")
+material_override = SubResource("ShaderMaterial_4en0x")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3653,7 +3662,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36650" type="Sprite3D" parent="Grass" unique_id=705136693]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -91.8456, 1.516, 43.61084)
-material_override = SubResource("ShaderMaterial_j443g")
+material_override = SubResource("ShaderMaterial_rtve2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3666,7 +3675,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36651" type="Sprite3D" parent="Grass" unique_id=1754067440]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -232.2593, 1.516, -74.18515)
-material_override = SubResource("ShaderMaterial_4en0x")
+material_override = SubResource("ShaderMaterial_1w6a7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3680,7 +3689,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36652" type="Sprite3D" parent="Grass" unique_id=571815058]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -112.125046, 1.516, 21.710297)
-material_override = SubResource("ShaderMaterial_rtve2")
+material_override = SubResource("ShaderMaterial_3pra4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3694,7 +3703,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36653" type="Sprite3D" parent="Grass" unique_id=408119379]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 23.106201, 1.516, -31.674088)
-material_override = SubResource("ShaderMaterial_1w6a7")
+material_override = SubResource("ShaderMaterial_dl7ty")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3708,7 +3717,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36654" type="Sprite3D" parent="Grass" unique_id=215114609]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 128.38113, 1.516, 82.15112)
-material_override = SubResource("ShaderMaterial_3pra4")
+material_override = SubResource("ShaderMaterial_gd4yw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3722,7 +3731,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36655" type="Sprite3D" parent="Grass" unique_id=1292269589]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -29.429367, 1.516, -19.57602)
-material_override = SubResource("ShaderMaterial_dl7ty")
+material_override = SubResource("ShaderMaterial_euf8o")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3736,7 +3745,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36656" type="Sprite3D" parent="Grass" unique_id=296737018]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -81.701645, 1.516, -4.6809387)
-material_override = SubResource("ShaderMaterial_gd4yw")
+material_override = SubResource("ShaderMaterial_bvi2r")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3750,7 +3759,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36657" type="Sprite3D" parent="Grass" unique_id=1676366323]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -76.33429, 1.516, -34.346573)
-material_override = SubResource("ShaderMaterial_euf8o")
+material_override = SubResource("ShaderMaterial_5yf5r")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3764,7 +3773,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36658" type="Sprite3D" parent="Grass" unique_id=1079332517]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -89.72627, 1.516, 125.83664)
-material_override = SubResource("ShaderMaterial_bvi2r")
+material_override = SubResource("ShaderMaterial_ppdmh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3778,7 +3787,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36659" type="Sprite3D" parent="Grass" unique_id=110782078]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 163.47427, 1.516, -11.276123)
-material_override = SubResource("ShaderMaterial_5yf5r")
+material_override = SubResource("ShaderMaterial_6tv1e")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3792,7 +3801,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36660" type="Sprite3D" parent="Grass" unique_id=2032162260]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 180.04962, 1.516, -83.60092)
-material_override = SubResource("ShaderMaterial_ppdmh")
+material_override = SubResource("ShaderMaterial_8amho")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3806,7 +3815,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36661" type="Sprite3D" parent="Grass" unique_id=1907097431]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 172.52255, 1.516, -40.61)
-material_override = SubResource("ShaderMaterial_6tv1e")
+material_override = SubResource("ShaderMaterial_xxhqf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3820,7 +3829,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36662" type="Sprite3D" parent="Grass" unique_id=16048617]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -230.01988, 1.516, -94.45096)
-material_override = SubResource("ShaderMaterial_8amho")
+material_override = SubResource("ShaderMaterial_y2bc6")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3834,7 +3843,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36663" type="Sprite3D" parent="Grass" unique_id=1283055527]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 37.217377, 1.516, -102.36017)
-material_override = SubResource("ShaderMaterial_xxhqf")
+material_override = SubResource("ShaderMaterial_67dvj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3848,7 +3857,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36664" type="Sprite3D" parent="Grass" unique_id=2060580122]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 195.19772, 1.516, -82.35269)
-material_override = SubResource("ShaderMaterial_y2bc6")
+material_override = SubResource("ShaderMaterial_cmjad")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3862,7 +3871,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36665" type="Sprite3D" parent="Grass" unique_id=2004363001]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 102.943726, 1.516, 6.033081)
-material_override = SubResource("ShaderMaterial_67dvj")
+material_override = SubResource("ShaderMaterial_3wnoh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3876,7 +3885,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36666" type="Sprite3D" parent="Grass" unique_id=1017986406]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -177.10815, 1.516, 35.570374)
-material_override = SubResource("ShaderMaterial_cmjad")
+material_override = SubResource("ShaderMaterial_sulcg")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3890,7 +3899,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36667" type="Sprite3D" parent="Grass" unique_id=648082262]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -188.3752, 1.516, -73.65578)
-material_override = SubResource("ShaderMaterial_3wnoh")
+material_override = SubResource("ShaderMaterial_81hj5")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3904,7 +3913,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36668" type="Sprite3D" parent="Grass" unique_id=480604196]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 165.10333, 1.516, -99.295135)
-material_override = SubResource("ShaderMaterial_sulcg")
+material_override = SubResource("ShaderMaterial_facbp")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3918,7 +3927,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36669" type="Sprite3D" parent="Grass" unique_id=1239587345]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 6.4921875, 1.516, -32.47386)
-material_override = SubResource("ShaderMaterial_81hj5")
+material_override = SubResource("ShaderMaterial_ekvnx")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3932,7 +3941,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36670" type="Sprite3D" parent="Grass" unique_id=361354214]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 134.8345, 1.516, 36.892975)
-material_override = SubResource("ShaderMaterial_facbp")
+material_override = SubResource("ShaderMaterial_kr1uu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3946,7 +3955,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36671" type="Sprite3D" parent="Grass" unique_id=1748562895]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -221.71863, 1.516, -6.3751526)
-material_override = SubResource("ShaderMaterial_ekvnx")
+material_override = SubResource("ShaderMaterial_5i6wr")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3960,7 +3969,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36672" type="Sprite3D" parent="Grass" unique_id=1891977684]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -86.096954, 1.516, 124.042145)
-material_override = SubResource("ShaderMaterial_kr1uu")
+material_override = SubResource("ShaderMaterial_y1lhk")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3974,7 +3983,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36673" type="Sprite3D" parent="Grass" unique_id=1498719974]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -241.2131, 1.516, -20.165375)
-material_override = SubResource("ShaderMaterial_5i6wr")
+material_override = SubResource("ShaderMaterial_k0uvh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -3988,7 +3997,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36674" type="Sprite3D" parent="Grass" unique_id=377884277]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 158.65555, 1.516, -57.544846)
-material_override = SubResource("ShaderMaterial_y1lhk")
+material_override = SubResource("ShaderMaterial_qhv76")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4002,7 +4011,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36675" type="Sprite3D" parent="Grass" unique_id=666447093]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 125.41614, 1.516, 29.563965)
-material_override = SubResource("ShaderMaterial_k0uvh")
+material_override = SubResource("ShaderMaterial_3f6xh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4016,7 +4025,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36676" type="Sprite3D" parent="Grass" unique_id=1113598025]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -127.22111, 1.516, 90.44986)
-material_override = SubResource("ShaderMaterial_qhv76")
+material_override = SubResource("ShaderMaterial_h3wda")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4030,7 +4039,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36677" type="Sprite3D" parent="Grass" unique_id=332091599]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 174.48703, 1.516, -3.6908417)
-material_override = SubResource("ShaderMaterial_3f6xh")
+material_override = SubResource("ShaderMaterial_pubfc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4044,7 +4053,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36678" type="Sprite3D" parent="Grass" unique_id=1402144733]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -232.10954, 1.516, 47.064972)
-material_override = SubResource("ShaderMaterial_h3wda")
+material_override = SubResource("ShaderMaterial_fc50b")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4058,7 +4067,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36679" type="Sprite3D" parent="Grass" unique_id=1441520520]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 99.37082, 1.516, -116.62244)
-material_override = SubResource("ShaderMaterial_pubfc")
+material_override = SubResource("ShaderMaterial_t41ld")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4072,7 +4081,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36680" type="Sprite3D" parent="Grass" unique_id=1808128175]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 150.9494, 1.516, -184.3486)
-material_override = SubResource("ShaderMaterial_fc50b")
+material_override = SubResource("ShaderMaterial_ug7c2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4085,7 +4094,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36681" type="Sprite3D" parent="Grass" unique_id=631490297]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -130.6167, 1.516, 46.071533)
-material_override = SubResource("ShaderMaterial_t41ld")
+material_override = SubResource("ShaderMaterial_mfxk4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4099,7 +4108,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36682" type="Sprite3D" parent="Grass" unique_id=1519321533]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 38.331696, 1.516, -49.27112)
-material_override = SubResource("ShaderMaterial_ug7c2")
+material_override = SubResource("ShaderMaterial_8taca")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4113,7 +4122,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36683" type="Sprite3D" parent="Grass" unique_id=140225255]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -123.730034, 1.516, 3.6320038)
-material_override = SubResource("ShaderMaterial_mfxk4")
+material_override = SubResource("ShaderMaterial_1k7rv")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4127,7 +4136,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36684" type="Sprite3D" parent="Grass" unique_id=1968449768]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 174.24118, 1.516, -120.65854)
-material_override = SubResource("ShaderMaterial_8taca")
+material_override = SubResource("ShaderMaterial_xrtli")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4141,7 +4150,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36685" type="Sprite3D" parent="Grass" unique_id=2009606180]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 98.7128, 1.516, -54.82309)
-material_override = SubResource("ShaderMaterial_1k7rv")
+material_override = SubResource("ShaderMaterial_1k5n2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4154,7 +4163,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36686" type="Sprite3D" parent="Grass" unique_id=2108206053]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -71.28665, 1.516, 128.00891)
-material_override = SubResource("ShaderMaterial_xrtli")
+material_override = SubResource("ShaderMaterial_sro5x")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4168,7 +4177,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36687" type="Sprite3D" parent="Grass" unique_id=1740986257]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -28.365463, 1.516, -3.359497)
-material_override = SubResource("ShaderMaterial_1k5n2")
+material_override = SubResource("ShaderMaterial_50c24")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4182,7 +4191,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36688" type="Sprite3D" parent="Grass" unique_id=1625898980]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -94.67377, 1.516, 61.997375)
-material_override = SubResource("ShaderMaterial_sro5x")
+material_override = SubResource("ShaderMaterial_cfrkf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4196,7 +4205,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36689" type="Sprite3D" parent="Grass" unique_id=1997361419]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 198.57684, 1.516, -159.41946)
-material_override = SubResource("ShaderMaterial_50c24")
+material_override = SubResource("ShaderMaterial_64qqf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4210,7 +4219,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36690" type="Sprite3D" parent="Grass" unique_id=1638981544]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -65.51143, 1.516, 34.157593)
-material_override = SubResource("ShaderMaterial_cfrkf")
+material_override = SubResource("ShaderMaterial_8ra5s")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4223,7 +4232,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36691" type="Sprite3D" parent="Grass" unique_id=1490838217]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 196.83698, 1.516, -111.85132)
-material_override = SubResource("ShaderMaterial_64qqf")
+material_override = SubResource("ShaderMaterial_k28fs")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4236,7 +4245,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36692" type="Sprite3D" parent="Grass" unique_id=1325388546]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 10.922668, 1.516, -77.34679)
-material_override = SubResource("ShaderMaterial_8ra5s")
+material_override = SubResource("ShaderMaterial_1nddx")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4250,7 +4259,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36693" type="Sprite3D" parent="Grass" unique_id=500207195]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 187.42432, 1.516, -103.914154)
-material_override = SubResource("ShaderMaterial_k28fs")
+material_override = SubResource("ShaderMaterial_rcqqy")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4264,7 +4273,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36694" type="Sprite3D" parent="Grass" unique_id=320583170]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -210.13376, 1.516, -19.162292)
-material_override = SubResource("ShaderMaterial_1nddx")
+material_override = SubResource("ShaderMaterial_wksd1")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4278,7 +4287,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36695" type="Sprite3D" parent="Grass" unique_id=2049803438]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 164.49109, 1.516, -32.53624)
-material_override = SubResource("ShaderMaterial_rcqqy")
+material_override = SubResource("ShaderMaterial_6c5as")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4292,7 +4301,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36696" type="Sprite3D" parent="Grass" unique_id=1158011927]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -157.32896, 1.516, 30.193115)
-material_override = SubResource("ShaderMaterial_wksd1")
+material_override = SubResource("ShaderMaterial_tpswj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4306,7 +4315,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36697" type="Sprite3D" parent="Grass" unique_id=2147454265]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -114.315475, 1.516, 106.823975)
-material_override = SubResource("ShaderMaterial_6c5as")
+material_override = SubResource("ShaderMaterial_7ukle")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4320,7 +4329,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36698" type="Sprite3D" parent="Grass" unique_id=326414427]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 141.2861, 1.516, -150.4136)
-material_override = SubResource("ShaderMaterial_tpswj")
+material_override = SubResource("ShaderMaterial_s7av4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4334,7 +4343,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36699" type="Sprite3D" parent="Grass" unique_id=2038177769]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 91.93713, 1.516, -15.291489)
-material_override = SubResource("ShaderMaterial_7ukle")
+material_override = SubResource("ShaderMaterial_mn2cu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4348,7 +4357,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36700" type="Sprite3D" parent="Grass" unique_id=138521519]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -48.66931, 1.516, -28.87439)
-material_override = SubResource("ShaderMaterial_s7av4")
+material_override = SubResource("ShaderMaterial_2au8l")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4362,7 +4371,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36701" type="Sprite3D" parent="Grass" unique_id=295569295]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -223.05403, 1.516, -67.69658)
-material_override = SubResource("ShaderMaterial_mn2cu")
+material_override = SubResource("ShaderMaterial_g2amj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4376,7 +4385,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36702" type="Sprite3D" parent="Grass" unique_id=1542631792]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -105.6286, 1.516, 95.45108)
-material_override = SubResource("ShaderMaterial_2au8l")
+material_override = SubResource("ShaderMaterial_wk3yw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4390,7 +4399,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36703" type="Sprite3D" parent="Grass" unique_id=152335809]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 95.27045, 1.516, -81.93091)
-material_override = SubResource("ShaderMaterial_g2amj")
+material_override = SubResource("ShaderMaterial_cbeaq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4404,7 +4413,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36704" type="Sprite3D" parent="Grass" unique_id=865691209]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -131.47403, 1.516, 50.52408)
-material_override = SubResource("ShaderMaterial_wk3yw")
+material_override = SubResource("ShaderMaterial_tewpp")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4418,7 +4427,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36705" type="Sprite3D" parent="Grass" unique_id=1131258774]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -33.778122, 1.516, -3.0667114)
-material_override = SubResource("ShaderMaterial_cbeaq")
+material_override = SubResource("ShaderMaterial_s3fyi")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4432,7 +4441,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36706" type="Sprite3D" parent="Grass" unique_id=1114953590]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -245.6411, 1.516, -33.196075)
-material_override = SubResource("ShaderMaterial_tewpp")
+material_override = SubResource("ShaderMaterial_4cnvq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4446,7 +4455,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36707" type="Sprite3D" parent="Grass" unique_id=1412467259]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 81.827545, 1.516, -88.26915)
-material_override = SubResource("ShaderMaterial_s3fyi")
+material_override = SubResource("ShaderMaterial_wwxob")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4460,7 +4469,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36708" type="Sprite3D" parent="Grass" unique_id=1332577666]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -98.85919, 1.516, 32.25827)
-material_override = SubResource("ShaderMaterial_4cnvq")
+material_override = SubResource("ShaderMaterial_ehuva")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4474,7 +4483,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36709" type="Sprite3D" parent="Grass" unique_id=1639988242]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 169.63538, 1.516, -176.29611)
-material_override = SubResource("ShaderMaterial_wwxob")
+material_override = SubResource("ShaderMaterial_3h4v2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4488,7 +4497,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36710" type="Sprite3D" parent="Grass" unique_id=1599461789]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -34.16954, 1.516, -41.50766)
-material_override = SubResource("ShaderMaterial_ehuva")
+material_override = SubResource("ShaderMaterial_m34vt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4502,7 +4511,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36711" type="Sprite3D" parent="Grass" unique_id=1648704613]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -205.7427, 1.516, -1.3567657)
-material_override = SubResource("ShaderMaterial_3h4v2")
+material_override = SubResource("ShaderMaterial_iydcv")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4516,7 +4525,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36712" type="Sprite3D" parent="Grass" unique_id=968531770]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 175.71143, 1.516, -100.58559)
-material_override = SubResource("ShaderMaterial_m34vt")
+material_override = SubResource("ShaderMaterial_ird3h")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4530,7 +4539,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36713" type="Sprite3D" parent="Grass" unique_id=1113937796]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 100.59775, 1.516, -60.177917)
-material_override = SubResource("ShaderMaterial_iydcv")
+material_override = SubResource("ShaderMaterial_1lcu2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4544,7 +4553,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36714" type="Sprite3D" parent="Grass" unique_id=1266986637]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 205.35022, 1.516, -121.17511)
-material_override = SubResource("ShaderMaterial_ird3h")
+material_override = SubResource("ShaderMaterial_w3kf5")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4558,7 +4567,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36715" type="Sprite3D" parent="Grass" unique_id=1290109749]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 84.45233, 1.516, -53.599747)
-material_override = SubResource("ShaderMaterial_1lcu2")
+material_override = SubResource("ShaderMaterial_p1av6")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4572,7 +4581,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36716" type="Sprite3D" parent="Grass" unique_id=106978480]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 198.53232, 1.516, -171.7038)
-material_override = SubResource("ShaderMaterial_w3kf5")
+material_override = SubResource("ShaderMaterial_pubb4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4586,7 +4595,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36717" type="Sprite3D" parent="Grass" unique_id=13050669]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -188.55156, 1.516, 13.221344)
-material_override = SubResource("ShaderMaterial_p1av6")
+material_override = SubResource("ShaderMaterial_e7nvv")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4600,7 +4609,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36718" type="Sprite3D" parent="Grass" unique_id=1934657269]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -232.28656, 1.516, 23.090271)
-material_override = SubResource("ShaderMaterial_pubb4")
+material_override = SubResource("ShaderMaterial_kivnq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4614,7 +4623,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36719" type="Sprite3D" parent="Grass" unique_id=835168207]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 141.02933, 1.516, 13.698029)
-material_override = SubResource("ShaderMaterial_e7nvv")
+material_override = SubResource("ShaderMaterial_xtfyj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4628,7 +4637,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36720" type="Sprite3D" parent="Grass" unique_id=2004862490]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -162.04955, 1.516, -90.83258)
-material_override = SubResource("ShaderMaterial_kivnq")
+material_override = SubResource("ShaderMaterial_1njoy")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4642,7 +4651,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36721" type="Sprite3D" parent="Grass" unique_id=1117885927]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -123.05002, 1.516, 36.99591)
-material_override = SubResource("ShaderMaterial_xtfyj")
+material_override = SubResource("ShaderMaterial_e6tfc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4656,7 +4665,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36722" type="Sprite3D" parent="Grass" unique_id=844099048]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 170.465, 1.516, 7.5862427)
-material_override = SubResource("ShaderMaterial_1njoy")
+material_override = SubResource("ShaderMaterial_5bmf3")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4670,7 +4679,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36723" type="Sprite3D" parent="Grass" unique_id=377667780]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -235.91351, 1.516, 64.86542)
-material_override = SubResource("ShaderMaterial_e6tfc")
+material_override = SubResource("ShaderMaterial_s5twk")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4684,7 +4693,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36724" type="Sprite3D" parent="Grass" unique_id=1410220819]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 93.330505, 1.516, -3.2769928)
-material_override = SubResource("ShaderMaterial_5bmf3")
+material_override = SubResource("ShaderMaterial_8rn3f")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4698,7 +4707,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36725" type="Sprite3D" parent="Grass" unique_id=351621868]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -73.77495, 1.516, -37.092743)
-material_override = SubResource("ShaderMaterial_s5twk")
+material_override = SubResource("ShaderMaterial_ckirn")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4712,7 +4721,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36726" type="Sprite3D" parent="Grass" unique_id=1810524722]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 8.081055, 1.516, -44.445297)
-material_override = SubResource("ShaderMaterial_8rn3f")
+material_override = SubResource("ShaderMaterial_qadub")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4726,7 +4735,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36727" type="Sprite3D" parent="Grass" unique_id=602825525]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 108.565704, 1.516, -25.550186)
-material_override = SubResource("ShaderMaterial_ckirn")
+material_override = SubResource("ShaderMaterial_7j0jg")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4740,7 +4749,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36728" type="Sprite3D" parent="Grass" unique_id=700428447]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -232.35869, 1.516, 79.117035)
-material_override = SubResource("ShaderMaterial_qadub")
+material_override = SubResource("ShaderMaterial_co717")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4754,7 +4763,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36729" type="Sprite3D" parent="Grass" unique_id=1473959780]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -99.87953, 1.516, 1.4689789)
-material_override = SubResource("ShaderMaterial_7j0jg")
+material_override = SubResource("ShaderMaterial_iwwb8")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4768,7 +4777,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36730" type="Sprite3D" parent="Grass" unique_id=475056318]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -103.80972, 1.516, 107.63187)
-material_override = SubResource("ShaderMaterial_co717")
+material_override = SubResource("ShaderMaterial_m02ff")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4782,7 +4791,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36731" type="Sprite3D" parent="Grass" unique_id=1397375118]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -72.240295, 1.516, 39.369934)
-material_override = SubResource("ShaderMaterial_iwwb8")
+material_override = SubResource("ShaderMaterial_bcw7c")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4796,7 +4805,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36732" type="Sprite3D" parent="Grass" unique_id=2075419541]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -173.00206, 1.516, 63.91559)
-material_override = SubResource("ShaderMaterial_m02ff")
+material_override = SubResource("ShaderMaterial_odn0s")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4810,7 +4819,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36733" type="Sprite3D" parent="Grass" unique_id=451965522]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -66.64023, 1.516, 29.215546)
-material_override = SubResource("ShaderMaterial_bcw7c")
+material_override = SubResource("ShaderMaterial_q17av")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4823,7 +4832,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36734" type="Sprite3D" parent="Grass" unique_id=408888792]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -154.05225, 1.516, -71.424286)
-material_override = SubResource("ShaderMaterial_odn0s")
+material_override = SubResource("ShaderMaterial_1bj6g")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4837,7 +4846,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36735" type="Sprite3D" parent="Grass" unique_id=1632973981]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -61.351242, 1.516, 58.830048)
-material_override = SubResource("ShaderMaterial_q17av")
+material_override = SubResource("ShaderMaterial_r74a0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4851,7 +4860,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36736" type="Sprite3D" parent="Grass" unique_id=1744212630]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 14.682495, 1.516, -45.20633)
-material_override = SubResource("ShaderMaterial_1bj6g")
+material_override = SubResource("ShaderMaterial_2yww2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4864,7 +4873,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36737" type="Sprite3D" parent="Grass" unique_id=1580768898]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 129.27475, 1.516, 15.930298)
-material_override = SubResource("ShaderMaterial_r74a0")
+material_override = SubResource("ShaderMaterial_oyu5o")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4878,7 +4887,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36738" type="Sprite3D" parent="Grass" unique_id=208124359]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -91.25679, 1.516, 105.398926)
-material_override = SubResource("ShaderMaterial_2yww2")
+material_override = SubResource("ShaderMaterial_hovk6")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4892,7 +4901,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36739" type="Sprite3D" parent="Grass" unique_id=1308468866]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 64.538574, 1.516, -13.769974)
-material_override = SubResource("ShaderMaterial_oyu5o")
+material_override = SubResource("ShaderMaterial_fv187")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4906,7 +4915,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36740" type="Sprite3D" parent="Grass" unique_id=1807539642]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 85.35193, 1.516, -141.88821)
-material_override = SubResource("ShaderMaterial_hovk6")
+material_override = SubResource("ShaderMaterial_152re")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4920,7 +4929,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36741" type="Sprite3D" parent="Grass" unique_id=741059212]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -177.64877, 1.516, -89.83353)
-material_override = SubResource("ShaderMaterial_fv187")
+material_override = SubResource("ShaderMaterial_e0e77")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4933,7 +4942,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36742" type="Sprite3D" parent="Grass" unique_id=1362299679]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -97.36105, 1.516, 35.056763)
-material_override = SubResource("ShaderMaterial_152re")
+material_override = SubResource("ShaderMaterial_11lho")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4947,7 +4956,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36743" type="Sprite3D" parent="Grass" unique_id=694098489]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 53.08136, 1.516, -71.64378)
-material_override = SubResource("ShaderMaterial_e0e77")
+material_override = SubResource("ShaderMaterial_261yt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4961,7 +4970,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36744" type="Sprite3D" parent="Grass" unique_id=14899971]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 151.80374, 1.516, -49.469208)
-material_override = SubResource("ShaderMaterial_11lho")
+material_override = SubResource("ShaderMaterial_tyj3m")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4975,7 +4984,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36745" type="Sprite3D" parent="Grass" unique_id=1760338605]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -247.70015, 1.516, -89.255005)
-material_override = SubResource("ShaderMaterial_261yt")
+material_override = SubResource("ShaderMaterial_of4sa")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -4988,7 +4997,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36746" type="Sprite3D" parent="Grass" unique_id=244112528]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -232.3341, 1.516, -14.8116)
-material_override = SubResource("ShaderMaterial_tyj3m")
+material_override = SubResource("ShaderMaterial_lgwkp")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5002,7 +5011,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36747" type="Sprite3D" parent="Grass" unique_id=758229059]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 158.03506, 1.516, 33.107758)
-material_override = SubResource("ShaderMaterial_of4sa")
+material_override = SubResource("ShaderMaterial_erxpu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5016,7 +5025,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36748" type="Sprite3D" parent="Grass" unique_id=675434586]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 86.434906, 1.516, -140.48904)
-material_override = SubResource("ShaderMaterial_lgwkp")
+material_override = SubResource("ShaderMaterial_iofv7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5030,7 +5039,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36749" type="Sprite3D" parent="Grass" unique_id=1622162129]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -190.75667, 1.516, 3.8013153)
-material_override = SubResource("ShaderMaterial_erxpu")
+material_override = SubResource("ShaderMaterial_rwmyw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5044,7 +5053,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36750" type="Sprite3D" parent="Grass" unique_id=1337669448]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -193.45096, 1.516, 52.12213)
-material_override = SubResource("ShaderMaterial_iofv7")
+material_override = SubResource("ShaderMaterial_ebf4v")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5058,7 +5067,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36751" type="Sprite3D" parent="Grass" unique_id=1547538182]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -242.20818, 1.516, 61.02603)
-material_override = SubResource("ShaderMaterial_rwmyw")
+material_override = SubResource("ShaderMaterial_46v6m")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5072,7 +5081,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36752" type="Sprite3D" parent="Grass" unique_id=1926738005]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -90.46062, 1.516, 28.279663)
-material_override = SubResource("ShaderMaterial_ebf4v")
+material_override = SubResource("ShaderMaterial_51e03")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5086,7 +5095,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36753" type="Sprite3D" parent="Grass" unique_id=1642257575]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 160.23807, 1.516, -65.47063)
-material_override = SubResource("ShaderMaterial_46v6m")
+material_override = SubResource("ShaderMaterial_1017m")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5100,7 +5109,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36754" type="Sprite3D" parent="Grass" unique_id=136927896]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 148.1984, 1.516, 5.2098694)
-material_override = SubResource("ShaderMaterial_51e03")
+material_override = SubResource("ShaderMaterial_28h6y")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5114,7 +5123,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36755" type="Sprite3D" parent="Grass" unique_id=612081311]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 219.79916, 1.516, -133.33104)
-material_override = SubResource("ShaderMaterial_1017m")
+material_override = SubResource("ShaderMaterial_ka17i")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5128,7 +5137,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36756" type="Sprite3D" parent="Grass" unique_id=845919327]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -192.63007, 1.516, 38.99817)
-material_override = SubResource("ShaderMaterial_28h6y")
+material_override = SubResource("ShaderMaterial_axe8a")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5142,7 +5151,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36757" type="Sprite3D" parent="Grass" unique_id=420383405]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -227.59761, 1.516, 72.88434)
-material_override = SubResource("ShaderMaterial_ka17i")
+material_override = SubResource("ShaderMaterial_o7b4n")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5156,7 +5165,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36758" type="Sprite3D" parent="Grass" unique_id=69996388]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 181.8877, 1.516, -83.69258)
-material_override = SubResource("ShaderMaterial_axe8a")
+material_override = SubResource("ShaderMaterial_tggyf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5170,7 +5179,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36759" type="Sprite3D" parent="Grass" unique_id=749124934]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -226.28688, 1.516, 81.044525)
-material_override = SubResource("ShaderMaterial_o7b4n")
+material_override = SubResource("ShaderMaterial_ioff0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5184,7 +5193,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36760" type="Sprite3D" parent="Grass" unique_id=1664346970]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 120.38571, 1.516, -38.66272)
-material_override = SubResource("ShaderMaterial_tggyf")
+material_override = SubResource("ShaderMaterial_bdifd")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5198,7 +5207,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36761" type="Sprite3D" parent="Grass" unique_id=201171426]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -223.52837, 1.516, -65.47853)
-material_override = SubResource("ShaderMaterial_ioff0")
+material_override = SubResource("ShaderMaterial_cgs2a")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5212,7 +5221,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36762" type="Sprite3D" parent="Grass" unique_id=221056221]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -70.00578, 1.516, 55.624725)
-material_override = SubResource("ShaderMaterial_bdifd")
+material_override = SubResource("ShaderMaterial_ns1p3")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5226,7 +5235,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36763" type="Sprite3D" parent="Grass" unique_id=1162758643]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 153.79144, 1.516, -169.70596)
-material_override = SubResource("ShaderMaterial_cgs2a")
+material_override = SubResource("ShaderMaterial_hs7ns")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5240,7 +5249,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36764" type="Sprite3D" parent="Grass" unique_id=1104024135]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -99.188416, 1.516, 51.56546)
-material_override = SubResource("ShaderMaterial_ns1p3")
+material_override = SubResource("ShaderMaterial_jpbaf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5254,7 +5263,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36765" type="Sprite3D" parent="Grass" unique_id=902147526]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -101.73924, 1.516, 112.93771)
-material_override = SubResource("ShaderMaterial_hs7ns")
+material_override = SubResource("ShaderMaterial_nmx2x")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5268,7 +5277,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36766" type="Sprite3D" parent="Grass" unique_id=1151713364]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 146.09674, 1.516, 34.67273)
-material_override = SubResource("ShaderMaterial_jpbaf")
+material_override = SubResource("ShaderMaterial_xl3gc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5282,7 +5291,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36767" type="Sprite3D" parent="Grass" unique_id=331271177]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -214.62003, 1.516, -10.476929)
-material_override = SubResource("ShaderMaterial_nmx2x")
+material_override = SubResource("ShaderMaterial_6toy4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5296,7 +5305,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36768" type="Sprite3D" parent="Grass" unique_id=426787632]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -170.19135, 1.516, 36.086212)
-material_override = SubResource("ShaderMaterial_xl3gc")
+material_override = SubResource("ShaderMaterial_0c2kk")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5310,7 +5319,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36769" type="Sprite3D" parent="Grass" unique_id=906480911]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -221.32437, 1.516, -52.207993)
-material_override = SubResource("ShaderMaterial_6toy4")
+material_override = SubResource("ShaderMaterial_4nxf7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5324,7 +5333,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36770" type="Sprite3D" parent="Grass" unique_id=766502262]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 23.554932, 1.516, -76.28476)
-material_override = SubResource("ShaderMaterial_0c2kk")
+material_override = SubResource("ShaderMaterial_yabcq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5338,7 +5347,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36771" type="Sprite3D" parent="Grass" unique_id=167239100]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -211.67815, 1.516, -64.13112)
-material_override = SubResource("ShaderMaterial_4nxf7")
+material_override = SubResource("ShaderMaterial_vvbfw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5352,7 +5361,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36772" type="Sprite3D" parent="Grass" unique_id=2135732924]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -122.34983, 1.516, -18.756714)
-material_override = SubResource("ShaderMaterial_yabcq")
+material_override = SubResource("ShaderMaterial_vxetu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5365,7 +5374,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36773" type="Sprite3D" parent="Grass" unique_id=1878203317]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -120.841965, 1.516, 103.12686)
-material_override = SubResource("ShaderMaterial_vvbfw")
+material_override = SubResource("ShaderMaterial_feqkp")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5379,7 +5388,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36774" type="Sprite3D" parent="Grass" unique_id=1596775680]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 99.88626, 1.516, -152.81726)
-material_override = SubResource("ShaderMaterial_vxetu")
+material_override = SubResource("ShaderMaterial_dvdmc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5393,7 +5402,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36775" type="Sprite3D" parent="Grass" unique_id=320609090]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 200.13467, 1.516, -94.55205)
-material_override = SubResource("ShaderMaterial_feqkp")
+material_override = SubResource("ShaderMaterial_6477t")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5407,7 +5416,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36776" type="Sprite3D" parent="Grass" unique_id=469281949]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 196.84943, 1.516, -70.53877)
-material_override = SubResource("ShaderMaterial_dvdmc")
+material_override = SubResource("ShaderMaterial_d72wm")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5421,7 +5430,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36777" type="Sprite3D" parent="Grass" unique_id=1282395235]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 167.31433, 1.516, -180.52371)
-material_override = SubResource("ShaderMaterial_6477t")
+material_override = SubResource("ShaderMaterial_pp256")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5435,7 +5444,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36778" type="Sprite3D" parent="Grass" unique_id=343641303]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 39.813354, 1.516, -114.50227)
-material_override = SubResource("ShaderMaterial_d72wm")
+material_override = SubResource("ShaderMaterial_i23dh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5448,7 +5457,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36779" type="Sprite3D" parent="Grass" unique_id=139643886]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -168.88556, 1.516, 8.755859)
-material_override = SubResource("ShaderMaterial_pp256")
+material_override = SubResource("ShaderMaterial_lxidq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5462,7 +5471,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36780" type="Sprite3D" parent="Grass" unique_id=1703890472]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 130.73917, 1.516, -42.837143)
-material_override = SubResource("ShaderMaterial_i23dh")
+material_override = SubResource("ShaderMaterial_2jk8p")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5475,7 +5484,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36781" type="Sprite3D" parent="Grass" unique_id=70621009]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 163.04654, 1.516, -118.62366)
-material_override = SubResource("ShaderMaterial_lxidq")
+material_override = SubResource("ShaderMaterial_yng8n")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5489,7 +5498,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36782" type="Sprite3D" parent="Grass" unique_id=1459902626]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 46.64801, 1.516, -41.38858)
-material_override = SubResource("ShaderMaterial_2jk8p")
+material_override = SubResource("ShaderMaterial_27xsr")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5503,7 +5512,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36783" type="Sprite3D" parent="Grass" unique_id=662477086]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -240.68309, 1.516, -16.0215)
-material_override = SubResource("ShaderMaterial_yng8n")
+material_override = SubResource("ShaderMaterial_7egjh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5517,7 +5526,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36784" type="Sprite3D" parent="Grass" unique_id=1229058004]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -186.62021, 1.516, -68.986176)
-material_override = SubResource("ShaderMaterial_27xsr")
+material_override = SubResource("ShaderMaterial_mmhop")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5531,7 +5540,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36785" type="Sprite3D" parent="Grass" unique_id=1823957234]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -61.49176, 1.516, 16.213104)
-material_override = SubResource("ShaderMaterial_7egjh")
+material_override = SubResource("ShaderMaterial_65ld0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5544,7 +5553,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36786" type="Sprite3D" parent="Grass" unique_id=663885984]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 98.37683, 1.516, 16.558105)
-material_override = SubResource("ShaderMaterial_mmhop")
+material_override = SubResource("ShaderMaterial_0oj8k")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5558,7 +5567,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36787" type="Sprite3D" parent="Grass" unique_id=316744334]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -58.32466, 1.516, 127.118866)
-material_override = SubResource("ShaderMaterial_65ld0")
+material_override = SubResource("ShaderMaterial_7rjy2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5572,7 +5581,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36788" type="Sprite3D" parent="Grass" unique_id=1057528145]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -49.72827, 1.516, -21.625)
-material_override = SubResource("ShaderMaterial_0oj8k")
+material_override = SubResource("ShaderMaterial_ne1jb")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5586,7 +5595,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36789" type="Sprite3D" parent="Grass" unique_id=804670054]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 188.48758, 1.516, -174.3793)
-material_override = SubResource("ShaderMaterial_7rjy2")
+material_override = SubResource("ShaderMaterial_pteo2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5600,7 +5609,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36790" type="Sprite3D" parent="Grass" unique_id=1788323685]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 131.41425, 1.516, -17.374329)
-material_override = SubResource("ShaderMaterial_ne1jb")
+material_override = SubResource("ShaderMaterial_ctn2q")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5614,7 +5623,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36791" type="Sprite3D" parent="Grass" unique_id=600583119]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 136.37997, 1.516, -100.850204)
-material_override = SubResource("ShaderMaterial_pteo2")
+material_override = SubResource("ShaderMaterial_fuhdt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5628,7 +5637,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36792" type="Sprite3D" parent="Grass" unique_id=1331237072]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 48.41861, 1.516, -81.83957)
-material_override = SubResource("ShaderMaterial_ctn2q")
+material_override = SubResource("ShaderMaterial_5vshl")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5642,7 +5651,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36793" type="Sprite3D" parent="Grass" unique_id=507065624]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 58.205566, 1.516, -53.975784)
-material_override = SubResource("ShaderMaterial_fuhdt")
+material_override = SubResource("ShaderMaterial_1xe5g")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5656,7 +5665,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36794" type="Sprite3D" parent="Grass" unique_id=1811287150]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -172.54749, 1.516, -65.36386)
-material_override = SubResource("ShaderMaterial_5vshl")
+material_override = SubResource("ShaderMaterial_vtscy")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5670,7 +5679,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36795" type="Sprite3D" parent="Grass" unique_id=1148406805]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 122.93115, 1.516, -3.477066)
-material_override = SubResource("ShaderMaterial_1xe5g")
+material_override = SubResource("ShaderMaterial_qqo0h")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5684,7 +5693,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36796" type="Sprite3D" parent="Grass" unique_id=419126914]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 139.39096, 1.516, -151.064)
-material_override = SubResource("ShaderMaterial_vtscy")
+material_override = SubResource("ShaderMaterial_kmkbu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5698,7 +5707,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36797" type="Sprite3D" parent="Grass" unique_id=1128447468]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -65.7272, 1.516, 140.44)
-material_override = SubResource("ShaderMaterial_qqo0h")
+material_override = SubResource("ShaderMaterial_sds3k")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5712,7 +5721,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36798" type="Sprite3D" parent="Grass" unique_id=1294358730]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -9.44722, 1.516, -22.416382)
-material_override = SubResource("ShaderMaterial_kmkbu")
+material_override = SubResource("ShaderMaterial_6gtsj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5726,7 +5735,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36799" type="Sprite3D" parent="Grass" unique_id=213712055]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 113.68924, 1.516, -155.07248)
-material_override = SubResource("ShaderMaterial_sds3k")
+material_override = SubResource("ShaderMaterial_nufs3")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5740,7 +5749,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36800" type="Sprite3D" parent="Grass" unique_id=1623624592]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 55.197906, 1.516, -38.626007)
-material_override = SubResource("ShaderMaterial_6gtsj")
+material_override = SubResource("ShaderMaterial_5t37y")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5754,7 +5763,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36801" type="Sprite3D" parent="Grass" unique_id=656881947]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -167.94049, 1.516, -96.29198)
-material_override = SubResource("ShaderMaterial_nufs3")
+material_override = SubResource("ShaderMaterial_eqrwh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5768,7 +5777,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36802" type="Sprite3D" parent="Grass" unique_id=288397140]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 119.78201, 1.516, -16.022018)
-material_override = SubResource("ShaderMaterial_5t37y")
+material_override = SubResource("ShaderMaterial_wt435")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5782,7 +5791,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36803" type="Sprite3D" parent="Grass" unique_id=518321296]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 198.92587, 1.516, -143.41202)
-material_override = SubResource("ShaderMaterial_eqrwh")
+material_override = SubResource("ShaderMaterial_mtkxm")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5795,7 +5804,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36804" type="Sprite3D" parent="Grass" unique_id=26379109]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 158.47275, 1.516, 25.732819)
-material_override = SubResource("ShaderMaterial_wt435")
+material_override = SubResource("ShaderMaterial_4tln4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5808,7 +5817,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36805" type="Sprite3D" parent="Grass" unique_id=1222909401]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -179.80167, 1.516, -85.61986)
-material_override = SubResource("ShaderMaterial_mtkxm")
+material_override = SubResource("ShaderMaterial_mudev")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5821,7 +5830,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36806" type="Sprite3D" parent="Grass" unique_id=843902621]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -222.59836, 1.516, 76.3111)
-material_override = SubResource("ShaderMaterial_4tln4")
+material_override = SubResource("ShaderMaterial_qxqno")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5834,7 +5843,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36807" type="Sprite3D" parent="Grass" unique_id=1513046397]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -158.64484, 1.516, 30.554138)
-material_override = SubResource("ShaderMaterial_mudev")
+material_override = SubResource("ShaderMaterial_tk5ux")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5848,7 +5857,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36808" type="Sprite3D" parent="Grass" unique_id=587504048]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 115.283264, 1.516, -24.220612)
-material_override = SubResource("ShaderMaterial_qxqno")
+material_override = SubResource("ShaderMaterial_mpl6f")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5862,7 +5871,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36809" type="Sprite3D" parent="Grass" unique_id=777788129]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -61.493225, 1.516, 21.94461)
-material_override = SubResource("ShaderMaterial_tk5ux")
+material_override = SubResource("ShaderMaterial_f7u08")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5876,7 +5885,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36810" type="Sprite3D" parent="Grass" unique_id=149601928]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -218.88428, 1.516, 30.650665)
-material_override = SubResource("ShaderMaterial_mpl6f")
+material_override = SubResource("ShaderMaterial_l522j")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5890,7 +5899,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36811" type="Sprite3D" parent="Grass" unique_id=824759709]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 104.53439, 1.516, -103.98355)
-material_override = SubResource("ShaderMaterial_f7u08")
+material_override = SubResource("ShaderMaterial_7xc3o")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5903,7 +5912,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36812" type="Sprite3D" parent="Grass" unique_id=1182433353]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 125.237885, 1.516, -96.743164)
-material_override = SubResource("ShaderMaterial_l522j")
+material_override = SubResource("ShaderMaterial_dekam")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5917,7 +5926,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36813" type="Sprite3D" parent="Grass" unique_id=1475699522]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -209.68436, 1.516, -108.79144)
-material_override = SubResource("ShaderMaterial_7xc3o")
+material_override = SubResource("ShaderMaterial_dlxxu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5931,7 +5940,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36814" type="Sprite3D" parent="Grass" unique_id=617787556]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -99.14044, 1.516, -31.621262)
-material_override = SubResource("ShaderMaterial_dekam")
+material_override = SubResource("ShaderMaterial_yl8ik")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5945,7 +5954,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36815" type="Sprite3D" parent="Grass" unique_id=2075373226]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 35.51422, 1.516, -90.79703)
-material_override = SubResource("ShaderMaterial_dlxxu")
+material_override = SubResource("ShaderMaterial_jnx60")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5959,7 +5968,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36816" type="Sprite3D" parent="Grass" unique_id=430369122]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -120.133606, 1.516, 83.60458)
-material_override = SubResource("ShaderMaterial_yl8ik")
+material_override = SubResource("ShaderMaterial_d5ofi")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5973,7 +5982,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36817" type="Sprite3D" parent="Grass" unique_id=1658228633]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -77.23984, 1.516, -38.23561)
-material_override = SubResource("ShaderMaterial_jnx60")
+material_override = SubResource("ShaderMaterial_df5au")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -5987,7 +5996,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36818" type="Sprite3D" parent="Grass" unique_id=871471864]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -61.335754, 1.516, 26.622772)
-material_override = SubResource("ShaderMaterial_d5ofi")
+material_override = SubResource("ShaderMaterial_xv8my")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6001,7 +6010,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36819" type="Sprite3D" parent="Grass" unique_id=34780855]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -183.44647, 1.516, -108.04483)
-material_override = SubResource("ShaderMaterial_df5au")
+material_override = SubResource("ShaderMaterial_r8wgc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6015,7 +6024,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36820" type="Sprite3D" parent="Grass" unique_id=1600594711]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 186.04797, 1.516, -145.96953)
-material_override = SubResource("ShaderMaterial_xv8my")
+material_override = SubResource("ShaderMaterial_no323")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6029,7 +6038,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36821" type="Sprite3D" parent="Grass" unique_id=1571070059]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -191.40468, 1.516, 49.7912)
-material_override = SubResource("ShaderMaterial_r8wgc")
+material_override = SubResource("ShaderMaterial_7aoty")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6043,7 +6052,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36822" type="Sprite3D" parent="Grass" unique_id=1778077019]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 95.62387, 1.516, -117.681076)
-material_override = SubResource("ShaderMaterial_no323")
+material_override = SubResource("ShaderMaterial_s00x0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6057,7 +6066,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36823" type="Sprite3D" parent="Grass" unique_id=1426977986]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -235.38857, 1.516, -79.397)
-material_override = SubResource("ShaderMaterial_7aoty")
+material_override = SubResource("ShaderMaterial_7fe01")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6071,7 +6080,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36824" type="Sprite3D" parent="Grass" unique_id=1225409381]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 165.57971, 1.516, -79.464264)
-material_override = SubResource("ShaderMaterial_s00x0")
+material_override = SubResource("ShaderMaterial_1tjh0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6085,7 +6094,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36825" type="Sprite3D" parent="Grass" unique_id=865237177]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 129.03922, 1.516, 73.6214)
-material_override = SubResource("ShaderMaterial_7fe01")
+material_override = SubResource("ShaderMaterial_7h7r2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6099,7 +6108,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36826" type="Sprite3D" parent="Grass" unique_id=158962792]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -227.92139, 1.516, -29.69049)
-material_override = SubResource("ShaderMaterial_1tjh0")
+material_override = SubResource("ShaderMaterial_bogrk")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6113,7 +6122,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36827" type="Sprite3D" parent="Grass" unique_id=1423285010]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -222.48395, 1.516, -84.572754)
-material_override = SubResource("ShaderMaterial_7h7r2")
+material_override = SubResource("ShaderMaterial_4updt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6127,7 +6136,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36828" type="Sprite3D" parent="Grass" unique_id=1467650154]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -195.3804, 1.516, 9.869476)
-material_override = SubResource("ShaderMaterial_bogrk")
+material_override = SubResource("ShaderMaterial_qlkr4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6141,7 +6150,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36829" type="Sprite3D" parent="Grass" unique_id=173756478]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -181.29991, 1.516, 51.683167)
-material_override = SubResource("ShaderMaterial_4updt")
+material_override = SubResource("ShaderMaterial_by2rv")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6155,7 +6164,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36830" type="Sprite3D" parent="Grass" unique_id=1480162281]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -215.03516, 1.516, 7.842621)
-material_override = SubResource("ShaderMaterial_qlkr4")
+material_override = SubResource("ShaderMaterial_pn81m")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6169,7 +6178,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36831" type="Sprite3D" parent="Grass" unique_id=2040575691]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 45.741455, 1.516, -81.61084)
-material_override = SubResource("ShaderMaterial_by2rv")
+material_override = SubResource("ShaderMaterial_1hjkb")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6183,7 +6192,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36832" type="Sprite3D" parent="Grass" unique_id=463581531]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -192.5889, 1.516, -121.63611)
-material_override = SubResource("ShaderMaterial_pn81m")
+material_override = SubResource("ShaderMaterial_6a8yx")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6197,7 +6206,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36833" type="Sprite3D" parent="Grass" unique_id=691019395]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -92.53328, 1.516, 96.15674)
-material_override = SubResource("ShaderMaterial_1hjkb")
+material_override = SubResource("ShaderMaterial_hxkxo")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6211,7 +6220,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36834" type="Sprite3D" parent="Grass" unique_id=1747221733]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -115.528076, 1.516, 56.58789)
-material_override = SubResource("ShaderMaterial_6a8yx")
+material_override = SubResource("ShaderMaterial_8q6qr")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6225,7 +6234,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36835" type="Sprite3D" parent="Grass" unique_id=2087479050]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -231.0877, 1.516, -34.39534)
-material_override = SubResource("ShaderMaterial_hxkxo")
+material_override = SubResource("ShaderMaterial_mvmkq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6239,7 +6248,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36836" type="Sprite3D" parent="Grass" unique_id=1599382552]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -164.45013, 1.516, -27.328949)
-material_override = SubResource("ShaderMaterial_8q6qr")
+material_override = SubResource("ShaderMaterial_7mjsq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6253,7 +6262,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36837" type="Sprite3D" parent="Grass" unique_id=281056110]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 130.00232, 1.516, -108.57248)
-material_override = SubResource("ShaderMaterial_mvmkq")
+material_override = SubResource("ShaderMaterial_bwleu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6267,7 +6276,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36838" type="Sprite3D" parent="Grass" unique_id=1082346362]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 122.38678, 1.516, -23.060745)
-material_override = SubResource("ShaderMaterial_7mjsq")
+material_override = SubResource("ShaderMaterial_ftqjb")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6281,7 +6290,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36839" type="Sprite3D" parent="Grass" unique_id=970025251]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -91.10115, 1.516, 130.06128)
-material_override = SubResource("ShaderMaterial_bwleu")
+material_override = SubResource("ShaderMaterial_u3jco")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6295,7 +6304,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36840" type="Sprite3D" parent="Grass" unique_id=1774176335]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 138.95969, 1.516, -58.935913)
-material_override = SubResource("ShaderMaterial_ftqjb")
+material_override = SubResource("ShaderMaterial_j123d")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6309,7 +6318,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36841" type="Sprite3D" parent="Grass" unique_id=1576815743]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -97.02597, 1.516, 56.080627)
-material_override = SubResource("ShaderMaterial_u3jco")
+material_override = SubResource("ShaderMaterial_ht05j")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6323,7 +6332,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36842" type="Sprite3D" parent="Grass" unique_id=462262583]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 120.94321, 1.516, 46.53131)
-material_override = SubResource("ShaderMaterial_j123d")
+material_override = SubResource("ShaderMaterial_s7ypq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6337,7 +6346,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36843" type="Sprite3D" parent="Grass" unique_id=748629255]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 188.26749, 1.516, -176.04747)
-material_override = SubResource("ShaderMaterial_ht05j")
+material_override = SubResource("ShaderMaterial_ht72k")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6351,7 +6360,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36844" type="Sprite3D" parent="Grass" unique_id=1626834544]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 23.674255, 1.516, -77.8811)
-material_override = SubResource("ShaderMaterial_s7ypq")
+material_override = SubResource("ShaderMaterial_i4qls")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6365,7 +6374,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36845" type="Sprite3D" parent="Grass" unique_id=1668946618]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -147.46646, 1.516, 65.32294)
-material_override = SubResource("ShaderMaterial_ht72k")
+material_override = SubResource("ShaderMaterial_kamgt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6379,7 +6388,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36846" type="Sprite3D" parent="Grass" unique_id=1712719748]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -162.44252, 1.516, 15.135742)
-material_override = SubResource("ShaderMaterial_i4qls")
+material_override = SubResource("ShaderMaterial_1d7hy")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6393,7 +6402,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36847" type="Sprite3D" parent="Grass" unique_id=1467745916]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -244.00081, 1.516, -79.63751)
-material_override = SubResource("ShaderMaterial_kamgt")
+material_override = SubResource("ShaderMaterial_ytnwd")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6407,7 +6416,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36848" type="Sprite3D" parent="Grass" unique_id=2100391518]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -124.40836, 1.516, 98.98923)
-material_override = SubResource("ShaderMaterial_1d7hy")
+material_override = SubResource("ShaderMaterial_tj26a")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6421,7 +6430,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36849" type="Sprite3D" parent="Grass" unique_id=2015043588]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 113.706665, 1.516, -1.7620392)
-material_override = SubResource("ShaderMaterial_ytnwd")
+material_override = SubResource("ShaderMaterial_6f7ls")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6435,7 +6444,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36850" type="Sprite3D" parent="Grass" unique_id=152892521]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -9.108994, 1.516, -64.9626)
-material_override = SubResource("ShaderMaterial_tj26a")
+material_override = SubResource("ShaderMaterial_l60sf")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6449,7 +6458,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36851" type="Sprite3D" parent="Grass" unique_id=1390493574]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -83.824356, 1.516, 18.795197)
-material_override = SubResource("ShaderMaterial_6f7ls")
+material_override = SubResource("ShaderMaterial_tmloi")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6463,7 +6472,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36852" type="Sprite3D" parent="Grass" unique_id=1714028258]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 161.40686, 1.516, 25.426453)
-material_override = SubResource("ShaderMaterial_l60sf")
+material_override = SubResource("ShaderMaterial_wl4hc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6477,7 +6486,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36853" type="Sprite3D" parent="Grass" unique_id=689825150]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -107.93788, 1.516, 49.983337)
-material_override = SubResource("ShaderMaterial_tmloi")
+material_override = SubResource("ShaderMaterial_r612k")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6491,7 +6500,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36854" type="Sprite3D" parent="Grass" unique_id=96810733]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 119.771515, 1.516, -25.832947)
-material_override = SubResource("ShaderMaterial_wl4hc")
+material_override = SubResource("ShaderMaterial_0g7lq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6505,7 +6514,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36855" type="Sprite3D" parent="Grass" unique_id=1801778298]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 147.67883, 1.516, -181.32036)
-material_override = SubResource("ShaderMaterial_r612k")
+material_override = SubResource("ShaderMaterial_hdoyw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6519,7 +6528,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36856" type="Sprite3D" parent="Grass" unique_id=1848997294]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -153.0621, 1.516, -36.85428)
-material_override = SubResource("ShaderMaterial_0g7lq")
+material_override = SubResource("ShaderMaterial_cpbc0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6533,7 +6542,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36857" type="Sprite3D" parent="Grass" unique_id=1684410935]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -84.76651, 1.516, -0.21366882)
-material_override = SubResource("ShaderMaterial_hdoyw")
+material_override = SubResource("ShaderMaterial_bldva")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6547,7 +6556,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36858" type="Sprite3D" parent="Grass" unique_id=1658365021]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -155.65092, 1.516, -75.77031)
-material_override = SubResource("ShaderMaterial_cpbc0")
+material_override = SubResource("ShaderMaterial_tcg5l")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6561,7 +6570,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36859" type="Sprite3D" parent="Grass" unique_id=1655036025]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -40.571747, 1.516, -52.973022)
-material_override = SubResource("ShaderMaterial_bldva")
+material_override = SubResource("ShaderMaterial_xyk1j")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6575,7 +6584,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36860" type="Sprite3D" parent="Grass" unique_id=620262607]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 93.13901, 1.516, -9.786392)
-material_override = SubResource("ShaderMaterial_tcg5l")
+material_override = SubResource("ShaderMaterial_40e33")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6589,7 +6598,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36861" type="Sprite3D" parent="Grass" unique_id=2055790568]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 187.8758, 1.516, -157.05617)
-material_override = SubResource("ShaderMaterial_xyk1j")
+material_override = SubResource("ShaderMaterial_8l1nr")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6603,7 +6612,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36862" type="Sprite3D" parent="Grass" unique_id=2062486754]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 155.53165, 1.516, -18.719543)
-material_override = SubResource("ShaderMaterial_40e33")
+material_override = SubResource("ShaderMaterial_3huji")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6617,7 +6626,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36863" type="Sprite3D" parent="Grass" unique_id=488940273]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -162.37314, 1.516, 4.8658295)
-material_override = SubResource("ShaderMaterial_8l1nr")
+material_override = SubResource("ShaderMaterial_l8kbd")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6631,7 +6640,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36864" type="Sprite3D" parent="Grass" unique_id=706375449]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 157.99823, 1.516, 32.72766)
-material_override = SubResource("ShaderMaterial_3huji")
+material_override = SubResource("ShaderMaterial_4xb4j")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6645,7 +6654,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36865" type="Sprite3D" parent="Grass" unique_id=510090670]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -129.78972, 1.516, 34.14853)
-material_override = SubResource("ShaderMaterial_l8kbd")
+material_override = SubResource("ShaderMaterial_mm3a4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6659,7 +6668,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36866" type="Sprite3D" parent="Grass" unique_id=1759308779]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 165.79767, 1.516, 34.538666)
-material_override = SubResource("ShaderMaterial_4xb4j")
+material_override = SubResource("ShaderMaterial_y4h00")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6673,7 +6682,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36867" type="Sprite3D" parent="Grass" unique_id=290099191]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 164.08444, 1.516, -10.87999)
-material_override = SubResource("ShaderMaterial_mm3a4")
+material_override = SubResource("ShaderMaterial_o0wuv")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6687,7 +6696,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36868" type="Sprite3D" parent="Grass" unique_id=1826268619]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -169.19557, 1.516, 28.970398)
-material_override = SubResource("ShaderMaterial_y4h00")
+material_override = SubResource("ShaderMaterial_4q0hw")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6701,7 +6710,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36869" type="Sprite3D" parent="Grass" unique_id=399383698]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 135.64948, 1.516, -33.62918)
-material_override = SubResource("ShaderMaterial_o0wuv")
+material_override = SubResource("ShaderMaterial_0jt0a")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6714,7 +6723,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36870" type="Sprite3D" parent="Grass" unique_id=1616683652]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -193.25705, 1.516, -80.61949)
-material_override = SubResource("ShaderMaterial_4q0hw")
+material_override = SubResource("ShaderMaterial_bq7rq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6728,7 +6737,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36871" type="Sprite3D" parent="Grass" unique_id=879058927]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -154.43869, 1.516, -43.97609)
-material_override = SubResource("ShaderMaterial_0jt0a")
+material_override = SubResource("ShaderMaterial_as6bj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6742,7 +6751,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36872" type="Sprite3D" parent="Grass" unique_id=2053120900]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 118.90405, 1.516, -107.638016)
-material_override = SubResource("ShaderMaterial_bq7rq")
+material_override = SubResource("ShaderMaterial_142i7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6756,7 +6765,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36873" type="Sprite3D" parent="Grass" unique_id=1417993800]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 14.667694, 1.516, -71.72911)
-material_override = SubResource("ShaderMaterial_as6bj")
+material_override = SubResource("ShaderMaterial_pehsi")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6770,7 +6779,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36874" type="Sprite3D" parent="Grass" unique_id=1213839464]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -41.895157, 1.516, 11.667175)
-material_override = SubResource("ShaderMaterial_142i7")
+material_override = SubResource("ShaderMaterial_q2dug")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6784,7 +6793,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36875" type="Sprite3D" parent="Grass" unique_id=1861316375]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 168.84442, 1.516, -166.83536)
-material_override = SubResource("ShaderMaterial_pehsi")
+material_override = SubResource("ShaderMaterial_dpyst")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6798,7 +6807,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36876" type="Sprite3D" parent="Grass" unique_id=607601982]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 198.16644, 1.516, -153.13864)
-material_override = SubResource("ShaderMaterial_q2dug")
+material_override = SubResource("ShaderMaterial_fk0sj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6812,7 +6821,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36877" type="Sprite3D" parent="Grass" unique_id=496650229]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 149.28177, 1.516, -106.41055)
-material_override = SubResource("ShaderMaterial_dpyst")
+material_override = SubResource("ShaderMaterial_4ptrr")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6826,7 +6835,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36878" type="Sprite3D" parent="Grass" unique_id=1593119489]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 48.879517, 1.516, -110.03618)
-material_override = SubResource("ShaderMaterial_fk0sj")
+material_override = SubResource("ShaderMaterial_aps7h")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6840,7 +6849,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36879" type="Sprite3D" parent="Grass" unique_id=383333363]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -239.7528, 1.516, -86.315216)
-material_override = SubResource("ShaderMaterial_4ptrr")
+material_override = SubResource("ShaderMaterial_v60a7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6854,7 +6863,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36880" type="Sprite3D" parent="Grass" unique_id=1237033183]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 112.03787, 1.516, -148.64728)
-material_override = SubResource("ShaderMaterial_aps7h")
+material_override = SubResource("ShaderMaterial_rfywj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6868,7 +6877,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36881" type="Sprite3D" parent="Grass" unique_id=1232038658]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 181.24704, 1.516, -114.28525)
-material_override = SubResource("ShaderMaterial_v60a7")
+material_override = SubResource("ShaderMaterial_o0ru7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6882,7 +6891,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36882" type="Sprite3D" parent="Grass" unique_id=159663829]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 180.29187, 1.516, -40.182175)
-material_override = SubResource("ShaderMaterial_rfywj")
+material_override = SubResource("ShaderMaterial_n7rma")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6896,7 +6905,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36883" type="Sprite3D" parent="Grass" unique_id=373288231]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -129.48047, 1.516, -5.50708)
-material_override = SubResource("ShaderMaterial_o0ru7")
+material_override = SubResource("ShaderMaterial_ihdmb")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6909,7 +6918,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36884" type="Sprite3D" parent="Grass" unique_id=323895370]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -192.20624, 1.516, -59.249954)
-material_override = SubResource("ShaderMaterial_n7rma")
+material_override = SubResource("ShaderMaterial_a47j3")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6923,7 +6932,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36885" type="Sprite3D" parent="Grass" unique_id=1970119621]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 61.50412, 1.516, -44.566376)
-material_override = SubResource("ShaderMaterial_ihdmb")
+material_override = SubResource("ShaderMaterial_5ivry")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6937,7 +6946,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36886" type="Sprite3D" parent="Grass" unique_id=340342645]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 163.55347, 1.516, -108.48984)
-material_override = SubResource("ShaderMaterial_a47j3")
+material_override = SubResource("ShaderMaterial_jkmm5")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6951,7 +6960,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36887" type="Sprite3D" parent="Grass" unique_id=1565644612]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -212.46396, 1.516, -110.68956)
-material_override = SubResource("ShaderMaterial_5ivry")
+material_override = SubResource("ShaderMaterial_i2sow")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6965,7 +6974,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36888" type="Sprite3D" parent="Grass" unique_id=138442579]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 35.921173, 1.516, -93.30063)
-material_override = SubResource("ShaderMaterial_jkmm5")
+material_override = SubResource("ShaderMaterial_2hb5c")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6979,7 +6988,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36889" type="Sprite3D" parent="Grass" unique_id=33264649]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.0052948, 1.516, -31.002823)
-material_override = SubResource("ShaderMaterial_i2sow")
+material_override = SubResource("ShaderMaterial_c8g1b")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -6993,7 +7002,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36890" type="Sprite3D" parent="Grass" unique_id=666629985]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 130.96912, 1.516, 4.0216675)
-material_override = SubResource("ShaderMaterial_2hb5c")
+material_override = SubResource("ShaderMaterial_eabxi")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7007,7 +7016,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36891" type="Sprite3D" parent="Grass" unique_id=627839701]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -94.958405, 1.516, -31.058777)
-material_override = SubResource("ShaderMaterial_c8g1b")
+material_override = SubResource("ShaderMaterial_lroj5")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7021,7 +7030,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36892" type="Sprite3D" parent="Grass" unique_id=1416617785]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -224.41537, 1.516, -47.030792)
-material_override = SubResource("ShaderMaterial_eabxi")
+material_override = SubResource("ShaderMaterial_c6u8u")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7035,7 +7044,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36893" type="Sprite3D" parent="Grass" unique_id=156181297]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -240.06267, 1.516, 21.95642)
-material_override = SubResource("ShaderMaterial_lroj5")
+material_override = SubResource("ShaderMaterial_1ts4d")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7048,7 +7057,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36894" type="Sprite3D" parent="Grass" unique_id=1875728852]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -137.24512, 1.516, -63.006943)
-material_override = SubResource("ShaderMaterial_c6u8u")
+material_override = SubResource("ShaderMaterial_hybnh")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7062,7 +7071,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36895" type="Sprite3D" parent="Grass" unique_id=25690327]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 66.63507, 1.516, -52.716263)
-material_override = SubResource("ShaderMaterial_1ts4d")
+material_override = SubResource("ShaderMaterial_mgs3i")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7076,7 +7085,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36896" type="Sprite3D" parent="Grass" unique_id=1471050062]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 160.34393, 1.516, -164.02933)
-material_override = SubResource("ShaderMaterial_hybnh")
+material_override = SubResource("ShaderMaterial_kmk6e")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7090,7 +7099,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36897" type="Sprite3D" parent="Grass" unique_id=1773406457]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -228.5399, 1.516, 43.61325)
-material_override = SubResource("ShaderMaterial_mgs3i")
+material_override = SubResource("ShaderMaterial_lpfb8")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7104,7 +7113,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36898" type="Sprite3D" parent="Grass" unique_id=804468428]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 119.95645, 1.516, -69.42209)
-material_override = SubResource("ShaderMaterial_kmk6e")
+material_override = SubResource("ShaderMaterial_j7v4c")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7118,7 +7127,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36899" type="Sprite3D" parent="Grass" unique_id=1791759451]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -116.32167, 1.516, 97.89966)
-material_override = SubResource("ShaderMaterial_lpfb8")
+material_override = SubResource("ShaderMaterial_gs20s")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7132,7 +7141,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36900" type="Sprite3D" parent="Grass" unique_id=1005428428]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 126.38632, 1.516, -103.43265)
-material_override = SubResource("ShaderMaterial_j7v4c")
+material_override = SubResource("ShaderMaterial_4a3pu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7146,7 +7155,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36901" type="Sprite3D" parent="Grass" unique_id=1278450482]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -234.43472, 1.516, -104.94455)
-material_override = SubResource("ShaderMaterial_gs20s")
+material_override = SubResource("ShaderMaterial_0g1s6")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7160,7 +7169,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36902" type="Sprite3D" parent="Grass" unique_id=1533845122]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -179.80247, 1.516, -23.429611)
-material_override = SubResource("ShaderMaterial_4a3pu")
+material_override = SubResource("ShaderMaterial_54btt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7174,7 +7183,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36903" type="Sprite3D" parent="Grass" unique_id=204066578]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -13.806, 1.516, -16.672241)
-material_override = SubResource("ShaderMaterial_0g1s6")
+material_override = SubResource("ShaderMaterial_hawo5")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7188,7 +7197,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36904" type="Sprite3D" parent="Grass" unique_id=1621712922]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 199.794, 1.516, -140.14658)
-material_override = SubResource("ShaderMaterial_54btt")
+material_override = SubResource("ShaderMaterial_x5vmj")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7202,7 +7211,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36905" type="Sprite3D" parent="Grass" unique_id=550611428]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -179.86598, 1.516, 8.783844)
-material_override = SubResource("ShaderMaterial_hawo5")
+material_override = SubResource("ShaderMaterial_bkmw7")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7216,7 +7225,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36906" type="Sprite3D" parent="Grass" unique_id=2110186937]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -245.88887, 1.516, 31.598663)
-material_override = SubResource("ShaderMaterial_x5vmj")
+material_override = SubResource("ShaderMaterial_hkt86")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7230,7 +7239,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36907" type="Sprite3D" parent="Grass" unique_id=1162819286]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -18.310303, 1.516, -43.44725)
-material_override = SubResource("ShaderMaterial_bkmw7")
+material_override = SubResource("ShaderMaterial_nv5gm")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7244,7 +7253,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36908" type="Sprite3D" parent="Grass" unique_id=10722057]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -43.312958, 1.516, -24.53247)
-material_override = SubResource("ShaderMaterial_hkt86")
+material_override = SubResource("ShaderMaterial_efkda")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7258,7 +7267,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36909" type="Sprite3D" parent="Grass" unique_id=1827751334]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -235.84761, 1.516, -97.01387)
-material_override = SubResource("ShaderMaterial_nv5gm")
+material_override = SubResource("ShaderMaterial_5ag7v")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7272,7 +7281,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36910" type="Sprite3D" parent="Grass" unique_id=2082031461]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 26.84076, 1.516, -48.342087)
-material_override = SubResource("ShaderMaterial_efkda")
+material_override = SubResource("ShaderMaterial_4bjn0")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7286,7 +7295,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36911" type="Sprite3D" parent="Grass" unique_id=1107988518]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 95.36258, 1.516, -34.35652)
-material_override = SubResource("ShaderMaterial_5ag7v")
+material_override = SubResource("ShaderMaterial_5uf3m")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7300,7 +7309,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36912" type="Sprite3D" parent="Grass" unique_id=448004256]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -134.01596, 1.516, -41.55458)
-material_override = SubResource("ShaderMaterial_4bjn0")
+material_override = SubResource("ShaderMaterial_j6jxr")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7314,7 +7323,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36913" type="Sprite3D" parent="Grass" unique_id=1623466170]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 180.24933, 1.516, -187.4476)
-material_override = SubResource("ShaderMaterial_5uf3m")
+material_override = SubResource("ShaderMaterial_d02xc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7328,7 +7337,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36914" type="Sprite3D" parent="Grass" unique_id=255983323]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 153.63263, 1.516, -10.556473)
-material_override = SubResource("ShaderMaterial_j6jxr")
+material_override = SubResource("ShaderMaterial_2j3x8")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7342,7 +7351,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36915" type="Sprite3D" parent="Grass" unique_id=120870758]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -141.9819, 1.516, 83.31793)
-material_override = SubResource("ShaderMaterial_d02xc")
+material_override = SubResource("ShaderMaterial_q6ndq")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7355,7 +7364,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36916" type="Sprite3D" parent="Grass" unique_id=120335196]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -177.02402, 1.516, 31.525848)
-material_override = SubResource("ShaderMaterial_2j3x8")
+material_override = SubResource("ShaderMaterial_pa2qt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7369,7 +7378,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36917" type="Sprite3D" parent="Grass" unique_id=230512]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 127.50049, 1.516, -77.55533)
-material_override = SubResource("ShaderMaterial_q6ndq")
+material_override = SubResource("ShaderMaterial_fvi5b")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7383,7 +7392,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36918" type="Sprite3D" parent="Grass" unique_id=1528988112]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -218.61847, 1.516, 54.632843)
-material_override = SubResource("ShaderMaterial_pa2qt")
+material_override = SubResource("ShaderMaterial_lwjhu")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7397,7 +7406,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36919" type="Sprite3D" parent="Grass" unique_id=1484819586]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 113.924286, 1.516, 0.09249878)
-material_override = SubResource("ShaderMaterial_fvi5b")
+material_override = SubResource("ShaderMaterial_78ov4")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7411,7 +7420,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36920" type="Sprite3D" parent="Grass" unique_id=1455587620]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -82.29002, 1.516, 95.56711)
-material_override = SubResource("ShaderMaterial_lwjhu")
+material_override = SubResource("ShaderMaterial_qh86g")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7425,7 +7434,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36921" type="Sprite3D" parent="Grass" unique_id=119344303]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 127.411865, 1.516, -37.766052)
-material_override = SubResource("ShaderMaterial_78ov4")
+material_override = SubResource("ShaderMaterial_vvon2")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7439,7 +7448,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36922" type="Sprite3D" parent="Grass" unique_id=347264544]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 151.22058, 1.516, -9.024643)
-material_override = SubResource("ShaderMaterial_qh86g")
+material_override = SubResource("ShaderMaterial_mgbjt")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7453,7 +7462,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36923" type="Sprite3D" parent="Grass" unique_id=629066895]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 88.518036, 1.516, -29.650833)
-material_override = SubResource("ShaderMaterial_vvon2")
+material_override = SubResource("ShaderMaterial_dnpqs")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7467,7 +7476,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36924" type="Sprite3D" parent="Grass" unique_id=1980667839]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -237.46024, 1.516, 42.4039)
-material_override = SubResource("ShaderMaterial_mgbjt")
+material_override = SubResource("ShaderMaterial_x8pbo")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7481,7 +7490,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36925" type="Sprite3D" parent="Grass" unique_id=1080602636]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 130.03201, 1.516, 83.10452)
-material_override = SubResource("ShaderMaterial_dnpqs")
+material_override = SubResource("ShaderMaterial_myc1q")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7494,7 +7503,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36926" type="Sprite3D" parent="Grass" unique_id=241231289]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -239.31447, 1.516, -11.550644)
-material_override = SubResource("ShaderMaterial_x8pbo")
+material_override = SubResource("ShaderMaterial_raloc")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7508,7 +7517,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36927" type="Sprite3D" parent="Grass" unique_id=1388181623]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -73.14938, 1.516, 72.08905)
-material_override = SubResource("ShaderMaterial_myc1q")
+material_override = SubResource("ShaderMaterial_83iqd")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7522,7 +7531,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="@Sprite3D@36928" type="Sprite3D" parent="Grass" unique_id=1313237736]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 145.32626, 1.516, -158.52504)
-material_override = SubResource("ShaderMaterial_raloc")
+material_override = SubResource("ShaderMaterial_aqm6s")
 texture = ExtResource("9_6pppx")
 hframes = 4
 vframes = 2
@@ -7533,3 +7542,10 @@ horizontal_frames = 4
 vertical_frames = 2
 sprite_texture = ExtResource("9_6pppx")
 metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="Path3D" type="Path3D" parent="." unique_id=358259469 node_paths=PackedStringArray("parent")]
+curve = SubResource("Curve3D_65dy2")
+script = ExtResource("14_mwbdh")
+parent = NodePath("")
+sprite = ExtResource("15_ekuht")
+group = "MEEK"
