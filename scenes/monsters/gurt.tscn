@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b2h250qftruxi"]
+
+[ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_tu0sv"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_6om2j"]
+[ext_resource type="Texture2D" uid="uid://dmpeocm8ewqc0" path="res://assets/sprites/gurt.png" id="3_6om2j"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_8sexf"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_x25kw"]
+
+[sub_resource type="Animation" id="Animation_n5kqs"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_vv3yd"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w0uep"]
+_data = {
+&"RESET": SubResource("Animation_n5kqs"),
+&"idle": SubResource("Animation_vv3yd")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_auk3h"]
+render_priority = 0
+shader = ExtResource("2_6om2j")
+shader_parameter/albedo_texture = ExtResource("3_6om2j")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
+radius = 2.0
+
+[node name="Gurt" type="Node3D" unique_id=1232937435 node_paths=PackedStringArray("anim_players", "interacter", "sprite")]
+script = ExtResource("1_tu0sv")
+anim_players = [NodePath("idle")]
+interacter = NodePath("Interactable")
+sprite = NodePath("SpriteObject")
+metadata/_custom_type_script = "uid://bsw3ki3mnbrun"
+
+[node name="idle" type="AnimationPlayer" parent="." unique_id=236213515]
+libraries/ = SubResource("AnimationLibrary_w0uep")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=1077617856]
+material_override = SubResource("ShaderMaterial_auk3h")
+texture = ExtResource("3_6om2j")
+hframes = 2
+frame = 1
+script = ExtResource("4_8sexf")
+horizontal_frames = 2
+sprite_texture = ExtResource("3_6om2j")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1694169921]
+script = ExtResource("5_x25kw")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1932682833]
+shape = SubResource("SphereShape3D_mlhcc")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://biln58t4vgb4a"]
 
 [ext_resource type="Texture2D" uid="uid://bq348hp8lg8x4" path="res://assets/sprites/icon.svg" id="1_av5pu"]
+[ext_resource type="PackedScene" uid="uid://c0trdj7w8frbh" path="res://scenes/components/interactable.tscn" id="2_qdyd2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
 size = Vector3(100, 2, 100)
@@ -14,6 +15,10 @@ albedo_texture = ExtResource("1_av5pu")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
+[sub_resource type="BoxMesh" id="BoxMesh_xu1sw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xu1sw"]
+
 [node name="RedZone" type="StaticBody3D" unique_id=321438056]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313130953]
@@ -23,3 +28,14 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1196525950]
 mesh = SubResource("BoxMesh_mlhcc")
 surface_material_override/0 = SubResource("StandardMaterial3D_sugp2")
+
+[node name="Thing" type="Node3D" parent="." unique_id=1614368051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4999999, -2.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Thing" unique_id=730019853]
+mesh = SubResource("BoxMesh_xu1sw")
+
+[node name="Interactable" parent="Thing" unique_id=1536341380 instance=ExtResource("2_qdyd2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Thing/Interactable" unique_id=1925394206]
+shape = SubResource("BoxShape3D_xu1sw")

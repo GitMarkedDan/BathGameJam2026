@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BeastData" format=3 uid="uid://do0ew6lkme5xq"]
+
+[ext_resource type="Script" uid="uid://cl4ogwqlm5fkg" path="res://src/beast_data.gd" id="1_c2vps"]
+
+[resource]
+script = ExtResource("1_c2vps")
+name = "Ringo"
+metadata/_custom_type_script = "uid://cl4ogwqlm5fkg"

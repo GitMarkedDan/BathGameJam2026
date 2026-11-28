@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bifrviodqlfic"]
+
+[ext_resource type="Script" uid="uid://bqc3s7j1dcynl" path="res://scenes/components/beast.gd" id="1_268ns"]
+
+[node name="Beast" type="Node3D" unique_id=1249101572]
+script = ExtResource("1_268ns")

@@ -1,0 +1,13 @@
+@tool
+extends Marker3D
+
+@export var main_map: MainMap
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	print(main_map.get_section(position))

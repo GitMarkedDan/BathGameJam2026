@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bwdp0mqau0i75"]
+
+[ext_resource type="Script" uid="uid://cmdeacxci5wmp" path="res://scenes/autoload/scene_manager.gd" id="1_we8k5"]
+[ext_resource type="PackedScene" uid="uid://bw5p45yxwiidv" path="res://scenes/levels/main_map.tscn" id="2_ta8lv"]
+[ext_resource type="PackedScene" uid="uid://bkvrfypgo40we" path="res://scenes/levels/blue_zone.tscn" id="3_pyuxs"]
+
+[node name="SceneManager" type="Node" unique_id=2066765939]
+script = ExtResource("1_we8k5")
+default_scene = ExtResource("2_ta8lv")
+debug_scene = ExtResource("3_pyuxs")

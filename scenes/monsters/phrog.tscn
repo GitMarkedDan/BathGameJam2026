@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c0ddgkk0afu8o"]
+
+[ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_peuri"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_taku3"]
+[ext_resource type="Texture2D" uid="uid://c8wwes8x206uw" path="res://assets/sprites/phrog.png" id="3_8xlx1"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_sdp6s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_14u7m"]
+render_priority = 0
+shader = ExtResource("2_taku3")
+shader_parameter/albedo_texture = ExtResource("3_8xlx1")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Animation" id="Animation_0yens"]
+resource_name = "idle"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3yphw"]
+_data = {
+&"idle": SubResource("Animation_0yens")
+}
+
+[node name="Phrog" type="Node3D" unique_id=320058515]
+script = ExtResource("1_peuri")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=1808923500]
+material_override = SubResource("ShaderMaterial_14u7m")
+texture = ExtResource("3_8xlx1")
+hframes = 2
+script = ExtResource("4_sdp6s")
+horizontal_frames = 2
+sprite_texture = ExtResource("3_8xlx1")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="idle" type="AnimationPlayer" parent="." unique_id=365627239]
+libraries/ = SubResource("AnimationLibrary_3yphw")

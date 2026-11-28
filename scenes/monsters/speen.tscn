@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://wm523stoho3v"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_3bwa4"]
+[ext_resource type="Script" uid="uid://dsxm6y2aj0s3r" path="res://scenes/monsters/speen.gd" id="1_6jcjk"]
+[ext_resource type="Texture2D" uid="uid://d0ex561n4r1jy" path="res://assets/sprites/speen.png" id="2_6jcjk"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_pcebp"]
+[ext_resource type="Script" uid="uid://uyk6sq3c6e4v" path="res://scenes/components/hurt_box.gd" id="5_pcebp"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="6_syter"]
+
+[sub_resource type="Animation" id="Animation_syter"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/SpriteObject:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D/SpriteObject:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/SpriteObject:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.034023028, -0.08579947, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wl6ow"]
+resource_name = "spin"
+length = 3.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/SpriteObject:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D/SpriteObject:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.55, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2.0705304, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 62.831852)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/SpriteObject:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.55, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector3(0, 0, 0), Vector3(-0.034023028, -0.08579947, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5evvq"]
+_data = {
+&"RESET": SubResource("Animation_syter"),
+&"spin": SubResource("Animation_wl6ow")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_syter"]
+render_priority = 0
+shader = ExtResource("1_3bwa4")
+shader_parameter/albedo_texture = ExtResource("2_6jcjk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(4, 4, 1)
+
+[node name="Speen" type="Node3D" unique_id=1189327307 node_paths=PackedStringArray("interacter", "sprite")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_6jcjk")
+interacter = NodePath("Interactable")
+sprite = NodePath("Node3D/SpriteObject")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1217150434]
+libraries/ = SubResource("AnimationLibrary_5evvq")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=465461095]
+
+[node name="SpriteObject" type="Sprite3D" parent="Node3D" unique_id=482027123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034023028, -0.08579947, 0)
+material_override = SubResource("ShaderMaterial_syter")
+texture = ExtResource("2_6jcjk")
+hframes = 2
+script = ExtResource("3_pcebp")
+horizontal_frames = 2
+sprite_texture = ExtResource("2_6jcjk")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=994965096]
+visible = false
+gizmo_extents = 2.45
+
+[node name="Timer" type="Timer" parent="." unique_id=1046043325]
+process_callback = 0
+one_shot = true
+
+[node name="DamageZone" type="Area3D" parent="." unique_id=246173488]
+monitoring = false
+script = ExtResource("5_pcebp")
+damage = 10
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageZone" unique_id=1796387422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.33535755)
+shape = SubResource("BoxShape3D_mlhcc")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=623279177]
+script = ExtResource("6_syter")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Interactable" unique_id=101896258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.33535755)
+shape = SubResource("BoxShape3D_mlhcc")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

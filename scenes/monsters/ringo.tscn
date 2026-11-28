@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cwda14m7xjcuy"]
+
+[ext_resource type="Script" uid="uid://de8usthh3tkvn" path="res://scenes/monsters/ringo.gd" id="1_vxxlr"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_64bex"]
+[ext_resource type="Resource" uid="uid://do0ew6lkme5xq" path="res://resources/Monsters/ringo.tres" id="2_on87l"]
+[ext_resource type="Texture2D" uid="uid://cdx7an1hnacor" path="res://assets/sprites/ringo.png" id="3_7k12h"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_on87l"]
+[ext_resource type="Script" uid="uid://xeuftvjmdpjb" path="res://scenes/components/hold_interactable.gd" id="6_on87l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmfoh"]
+render_priority = 0
+shader = ExtResource("2_64bex")
+shader_parameter/albedo_texture = ExtResource("3_7k12h")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
+
+[node name="Ringo" type="Node3D" unique_id=1265767596 node_paths=PackedStringArray("interacter", "sprite")]
+script = ExtResource("1_vxxlr")
+type = ExtResource("2_on87l")
+interacter = NodePath("Interactable")
+sprite = NodePath("SpriteObject")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=1050316234]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_vmfoh")
+texture = ExtResource("3_7k12h")
+hframes = 5
+frame = 2
+script = ExtResource("4_on87l")
+horizontal_frames = 5
+sprite_texture = ExtResource("3_7k12h")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1729483966]
+script = ExtResource("6_on87l")
+duration = 1
+metadata/_custom_type_script = "uid://xeuftvjmdpjb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1315469594]
+transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 0, -1, 0)
+shape = SubResource("SphereShape3D_mlhcc")
+
+[node name="Timer" type="Timer" parent="." unique_id=1856646397]
+wait_time = 0.2
+autostart = true

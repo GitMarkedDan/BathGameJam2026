@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://rj4tgqb2xr3r"]
+
+[ext_resource type="Material" uid="uid://bxgjjt3t8knuc" path="res://resources/pause_blur.material" id="1_7jscs"]
+[ext_resource type="Texture2D" uid="uid://cmq0vu2feq8he" path="res://assets/sprites/journal.png" id="1_by6ot"]
+[ext_resource type="Script" uid="uid://c1cvopid6fg8i" path="res://scenes/ui/menus.gd" id="1_i1hl4"]
+[ext_resource type="Script" uid="uid://bhrjxntbahpfv" path="res://scenes/ui/journal.gd" id="3_xsxir"]
+[ext_resource type="AudioStream" uid="uid://b2dd12s213gu4" path="res://assets/audio/neighing-horse.mp3" id="4_6njbl"]
+
+[node name="Menus" type="Control" unique_id=1059515569]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i1hl4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=49138686]
+material = ExtResource("1_7jscs")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pause" type="Control" parent="." unique_id=566617738]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pause" type="PanelContainer" parent="Pause" unique_id=556969711]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 492.0
+offset_top = 164.0
+offset_right = 1388.0
+offset_bottom = 876.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopButtons" type="VBoxContainer" parent="Pause/Pause" unique_id=532526713]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Resume" type="Button" parent="Pause/Pause/TopButtons" unique_id=1740658054]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Resume"
+
+[node name="Horse" type="Button" parent="Pause/Pause/TopButtons" unique_id=805733485]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Horse"
+
+[node name="Quit" type="Button" parent="Pause/Pause/TopButtons" unique_id=446751360]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Quit to Title"
+
+[node name="Journal" type="Control" parent="." unique_id=1434780490]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_xsxir")
+
+[node name="CenterContainer" type="CenterContainer" parent="Journal" unique_id=571361768]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -20.0
+offset_right = 2020.0
+offset_bottom = 1060.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Journal" type="TextureRect" parent="Journal/CenterContainer" unique_id=1040402863]
+custom_minimum_size = Vector2(720, 810)
+layout_mode = 2
+texture = ExtResource("1_by6ot")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Textbox" type="TextEdit" parent="Journal/CenterContainer/Journal" unique_id=488632412]
+layout_mode = 0
+offset_left = 572.0
+offset_top = 209.0
+offset_right = 980.0
+offset_bottom = 641.0
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Mikudayo"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1961685836]
+stream = ExtResource("4_6njbl")
+
+[connection signal="pressed" from="Pause/Pause/TopButtons/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/Pause/TopButtons/Horse" to="." method="_on_horse_pressed"]

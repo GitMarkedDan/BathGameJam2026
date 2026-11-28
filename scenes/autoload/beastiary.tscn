@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://l0jih0yaqeso"]
+
+[ext_resource type="Script" uid="uid://c04afopnp3r70" path="res://scenes/autoload/beastiary.gd" id="1_pojff"]
+
+[node name="Beastiary" type="Node" unique_id=1372451731]
+script = ExtResource("1_pojff")

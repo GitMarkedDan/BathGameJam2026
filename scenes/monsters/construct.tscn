@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://4k2nw6aovurn"]
+
+[ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_fvfug"]
+[ext_resource type="Resource" uid="uid://swafsb2bacfs" path="res://resources/Monsters/meek.tres" id="2_xdnx0"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_8unlu"]
+[ext_resource type="Texture2D" uid="uid://c2v0r3c6yv7fm" path="res://assets/sprites/construct.png" id="4_fvfug"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="5_1uvdk"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="6_321ji"]
+
+[sub_resource type="Animation" id="Animation_qbp21"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_3ty26"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vy1h3"]
+_data = {
+&"RESET": SubResource("Animation_qbp21"),
+&"idle": SubResource("Animation_3ty26")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xdnx0"]
+render_priority = 0
+shader = ExtResource("3_8unlu")
+shader_parameter/albedo_texture = ExtResource("4_fvfug")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_l83uo"]
+radius = 1.5
+
+[node name="Construct" type="Node3D" unique_id=552173666 node_paths=PackedStringArray("anim_players", "interacter", "sprite")]
+script = ExtResource("1_fvfug")
+anim_players = [NodePath("idle")]
+type = ExtResource("2_xdnx0")
+interacter = NodePath("Interactable")
+sprite = NodePath("SpriteObject")
+metadata/_custom_type_script = "uid://bqc3s7j1dcynl"
+
+[node name="idle" type="AnimationPlayer" parent="." unique_id=1495291884]
+libraries/ = SubResource("AnimationLibrary_vy1h3")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=506643391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40812543, 0)
+material_override = SubResource("ShaderMaterial_xdnx0")
+modulate = Color(100.00648, 100.00648, 100.00648, 1)
+billboard = 1
+texture = ExtResource("4_fvfug")
+hframes = 3
+script = ExtResource("5_1uvdk")
+horizontal_frames = 3
+sprite_texture = ExtResource("4_fvfug")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=149482625]
+script = ExtResource("6_321ji")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=957314698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+shape = SubResource("SphereShape3D_l83uo")
