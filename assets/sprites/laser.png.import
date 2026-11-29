@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbuirgt6eb73"
-path.s3tc="res://.godot/imported/icon_right.svg-054301bcc231be5f4f72f53a6abaf00d.s3tc.ctex"
+uid="uid://cm0bmw03et8fn"
+path.s3tc="res://.godot/imported/laser.png-40395e5276cc5ef049fe41b01c057e1b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/sprites/icon_right.svg"
-dest_files=["res://.godot/imported/icon_right.svg-054301bcc231be5f4f72f53a6abaf00d.s3tc.ctex"]
+source_file="res://assets/sprites/laser.png"
+dest_files=["res://.godot/imported/laser.png-40395e5276cc5ef049fe41b01c057e1b.s3tc.ctex"]
 
 [params]
 
@@ -39,6 +39,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=0
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

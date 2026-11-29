@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhtw1bxc7ivp7"
-path.s3tc="res://.godot/imported/icon_down.svg-5c73a1ddda626ea5a8dbcbe5e3f89ad7.s3tc.ctex"
+uid="uid://vwp7tj608q8n"
+path.s3tc="res://.godot/imported/glorb_projectile.png-90b693be81754fc693413458078d9036.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/sprites/icon_down.svg"
-dest_files=["res://.godot/imported/icon_down.svg-5c73a1ddda626ea5a8dbcbe5e3f89ad7.s3tc.ctex"]
+source_file="res://assets/sprites/glorb_projectile.png"
+dest_files=["res://.godot/imported/glorb_projectile.png-90b693be81754fc693413458078d9036.s3tc.ctex"]
 
 [params]
 
@@ -39,6 +39,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=0
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

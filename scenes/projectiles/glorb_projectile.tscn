@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bormq0kg6878h"]
+
+[ext_resource type="Script" uid="uid://ye07jr3nqhqy" path="res://scenes/projectiles/glorb_projectile.gd" id="1_vsrgk"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_u4lye"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_vsrgk"]
+[ext_resource type="Texture2D" uid="uid://vwp7tj608q8n" path="res://assets/sprites/glorb_projectile.png" id="3_yvmrm"]
+
+[sub_resource type="Animation" id="Animation_vsrgk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_u4lye"]
+resource_name = "splat"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vsrgk"]
+_data = {
+&"RESET": SubResource("Animation_vsrgk"),
+&"splat": SubResource("Animation_u4lye")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vsrgk"]
+render_priority = 0
+shader = ExtResource("2_u4lye")
+shader_parameter/albedo_texture = ExtResource("3_yvmrm")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
+radius = 0.2
+
+[node name="GlorbProjectile" type="CharacterBody3D" unique_id=852672452]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("1_vsrgk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1093628719]
+libraries/ = SubResource("AnimationLibrary_vsrgk")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=459240095]
+material_override = SubResource("ShaderMaterial_vsrgk")
+texture = ExtResource("3_yvmrm")
+hframes = 5
+script = ExtResource("3_vsrgk")
+horizontal_frames = 5
+sprite_texture = ExtResource("3_yvmrm")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1869375757]
+shape = SubResource("SphereShape3D_mlhcc")
+
+[connection signal="touched_floor" from="." to="." method="_on_touched_floor"]

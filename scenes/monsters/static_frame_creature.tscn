@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bn2dmf46dmtf5"]
-
-[ext_resource type="Script" uid="uid://bcr7bxoptrkj3" path="res://scenes/monsters/static_frame_creature.gd" id="1_qwgdi"]
-
-[node name="StaticFrameCreature" type="Node3D" unique_id=791338814]
-script = ExtResource("1_qwgdi")

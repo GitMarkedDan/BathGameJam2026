@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://be0v2xmnlh7e3"]
+
+[ext_resource type="Script" uid="uid://wttnb0hd8tsi" path="res://scenes/monsters/piu.gd" id="1_dhfpx"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_vuj0l"]
+[ext_resource type="Texture2D" uid="uid://bglebocrx3pom" path="res://assets/sprites/piu.png" id="3_76qkw"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_6xmmw"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_eap1f"]
+[ext_resource type="Texture2D" uid="uid://cm0bmw03et8fn" path="res://assets/sprites/laser.png" id="6_76qkw"]
+[ext_resource type="Script" uid="uid://uyk6sq3c6e4v" path="res://scenes/components/hurt_box.gd" id="7_6xmmw"]
+[ext_resource type="Script" uid="uid://bvia0k10vo0ht" path="res://scenes/monsters/animated_player_sprite3d.gd" id="7_eap1f"]
+
+[sub_resource type="Animation" id="Animation_34gj3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_llhnw"]
+resource_name = "attak"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_76qkw"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_dtl65"]
+resource_name = "idle"
+length = 1.4666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gk0ci"]
+_data = {
+&"RESET": SubResource("Animation_34gj3"),
+&"attak": SubResource("Animation_llhnw"),
+&"close": SubResource("Animation_76qkw"),
+&"idle": SubResource("Animation_dtl65")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
+radius = 1.876
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6xmmw"]
+render_priority = 0
+shader = ExtResource("2_vuj0l")
+shader_parameter/albedo_texture = ExtResource("3_76qkw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Animation" id="Animation_6xmmw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_3sv6l"]
+resource_name = "beam"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_34gj3"]
+_data = {
+&"RESET": SubResource("Animation_6xmmw"),
+&"beam": SubResource("Animation_3sv6l")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(28.225, 0.704, 0.704)
+
+[node name="Piu" type="Node3D" unique_id=1988389929 node_paths=PackedStringArray("interacter", "sprite")]
+script = ExtResource("1_dhfpx")
+interacter = NodePath("Interactable")
+sprite = NodePath("SpriteObject")
+metadata/_custom_type_script = "uid://bqc3s7j1dcynl"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=267476948]
+root_node = NodePath("../SpriteObject")
+libraries/ = SubResource("AnimationLibrary_gk0ci")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1838156674]
+script = ExtResource("5_eap1f")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=64396114]
+shape = SubResource("SphereShape3D_xmg8b")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=1903874354]
+material_override = SubResource("ShaderMaterial_6xmmw")
+texture = ExtResource("3_76qkw")
+hframes = 6
+script = ExtResource("4_6xmmw")
+horizontal_frames = 6
+sprite_texture = ExtResource("3_76qkw")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="MikuBeam" type="Node3D" parent="." unique_id=409586431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.057, -0.219, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="MikuBeam" unique_id=258167739 node_paths=PackedStringArray("animation_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.153899, 0, 0)
+flip_h = true
+render_priority = 1
+texture = ExtResource("6_76qkw")
+vframes = 4
+frame = 1
+script = ExtResource("7_eap1f")
+animation_player = NodePath("beam")
+
+[node name="beam" type="AnimationPlayer" parent="MikuBeam/Sprite3D" unique_id=1321924838]
+libraries/ = SubResource("AnimationLibrary_34gj3")
+
+[node name="Sprite3D2" type="Sprite3D" parent="MikuBeam" unique_id=1661418111 node_paths=PackedStringArray("animation_player")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 14.153899, 0, 0)
+flip_h = true
+render_priority = 1
+texture = ExtResource("6_76qkw")
+vframes = 4
+frame = 1
+script = ExtResource("7_eap1f")
+animation_player = NodePath("beam")
+
+[node name="beam" type="AnimationPlayer" parent="MikuBeam/Sprite3D2" unique_id=1649529368]
+libraries/ = SubResource("AnimationLibrary_34gj3")
+
+[node name="DamageZone" type="Area3D" parent="MikuBeam" unique_id=1332287059]
+script = ExtResource("7_6xmmw")
+metadata/_custom_type_script = "uid://uyk6sq3c6e4v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MikuBeam/DamageZone" unique_id=436581449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.612274, 0, 0)
+shape = SubResource("BoxShape3D_mlhcc")
+
+[node name="ProjectileTimer" type="Timer" parent="." unique_id=593238057]
+one_shot = true
+autostart = true
+
+[node name="BeamOrigin" type="Marker3D" parent="." unique_id=600725338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.057476044, -0.21939686, 0)
+visible = false

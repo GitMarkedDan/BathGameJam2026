@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b6hsyf4ou8w3l"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_4ouh5"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="2_1mefx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3m1mn"]
+render_priority = 0
+shader = ExtResource("1_4ouh5")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Animation" id="Animation_r8hot"]
+resource_name = "droplet"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fkgpp"]
+_data = {
+&"droplet": SubResource("Animation_r8hot")
+}
+
+[node name="CrystalDroplet" type="Sprite3D" unique_id=1162573374]
+material_override = SubResource("ShaderMaterial_3m1mn")
+script = ExtResource("2_1mefx")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2021914929]
+libraries/ = SubResource("AnimationLibrary_fkgpp")

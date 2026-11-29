@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://50c4lhjayr2s"]
+
+[ext_resource type="Texture2D" uid="uid://ckebi5u48owrk" path="res://assets/sprites/shroom_grass.png" id="1_h66ii"]
+
+[node name="Grass" type="Sprite3D" unique_id=935132644]
+texture = ExtResource("1_h66ii")
+hframes = 4
+vframes = 2

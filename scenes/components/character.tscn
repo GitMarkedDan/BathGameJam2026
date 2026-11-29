@@ -223,5 +223,8 @@ libraries/ = SubResource("AnimationLibrary_8yvht")
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_mlhcc")
 
+[node name="BeamTarget" type="Marker3D" parent="." unique_id=755181499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0578032, 0)
+
 [connection signal="area_entered" from="InteractRange" to="." method="_on_interact_range_area_entered"]
 [connection signal="area_exited" from="InteractRange" to="." method="_on_interact_range_area_exited"]

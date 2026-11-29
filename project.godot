@@ -34,6 +34,7 @@ project/assembly_name="Jamaloo"
 [global_group]
 
 player="The player. Only one node in this."
+floor="Any floors in any map."
 
 [input]
 

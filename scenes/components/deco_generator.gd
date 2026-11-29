@@ -1,31 +1,25 @@
 @tool
 extends Node
 
+@export var decoration_scene: PackedScene
+
 @export_category("Map Settings")
 @export var main_map: MainMap
-@export var ground_size := Vector2(500.0, 500.0)
+@export var ground_size := Vector2(375.0, 375.0)
 
 @export_category("Generation Settings")
 @export var random_seed := 12345
-@export var obj: Node3D
+
 @export var count := 500
 @export var height := 1.516
-@export var frame: int = 1
+@export var randomize_frame := false
+@export var max_frame: int = 0
+@export var group_name: String
 @export var section: MainMap.Section = MainMap.Section.Shroom
 
 @export_category("Generate")
-@export var generate_decorations: bool:
-	set(value):
-		if value:
-			print("hi")
-			_generate_grass()
-	get: return false
-	
-@export var clear_decorations: bool:
-	set(value):
-		if value:
-			_clear()
-	get: return false
+@export_tool_button("Generate") var generate_button = _generate_grass
+@export_tool_button("Clear") var clear_button = _clear
 
 const GRASS_GROUP := "grass"
 
@@ -36,15 +30,16 @@ func _generate_grass():
 	rng.seed = random_seed
 
 	for i in range(count):
-		var grass := obj.duplicate() as SpriteObject
-		grass.add_to_group(GRASS_GROUP)
-		add_child(grass)
+		var obj := decoration_scene.instantiate() as Node3D
+		obj.add_to_group(group_name)
+		add_child(obj)
 
 		# Keep generated nodes when the scene is saved.
-		grass.owner = get_tree().edited_scene_root
-		grass.visible = true
-		grass.position = get_pos_in_section(rng, height, MainMap.Section.Shroom)
-		grass.frame = rng.randi_range(0, 7)
+		obj.owner = get_tree().edited_scene_root
+		obj.visible = true
+		obj.position = get_pos_in_section(rng, height, MainMap.Section.Shroom)
+		if randomize_frame:
+			obj.frame = rng.randi_range(0, max_frame)
 
 func get_pos_in_section(rng: RandomNumberGenerator, height: float, section: MainMap.Section) -> Vector3:
 	var pos := Vector3(

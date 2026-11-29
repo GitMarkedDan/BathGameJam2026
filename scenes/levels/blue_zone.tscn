@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bkvrfypgo40we"]
 
 [ext_resource type="Material" uid="uid://dk03ahfrvxd4r" path="res://resources/new_standard_material_3d.tres" id="1_ddoqc"]
+[ext_resource type="PackedScene" uid="uid://be0v2xmnlh7e3" path="res://scenes/monsters/piu.tscn" id="2_2vo7v"]
 [ext_resource type="PackedScene" uid="uid://c0x7vj1vam6py" path="res://scenes/monsters/meek.tscn" id="3_ddoqc"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="4_c7om6"]
 [ext_resource type="PackedScene" uid="uid://bgag880xd22o" path="res://scenes/monsters/tet.tscn" id="4_pyitl"]
@@ -13,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://4k2nw6aovurn" path="res://scenes/monsters/construct.tscn" id="11_34rot"]
 [ext_resource type="PackedScene" uid="uid://bvlc8j7i7unbr" path="res://scenes/monsters/blorp.tscn" id="12_nfph8"]
 [ext_resource type="PackedScene" uid="uid://dfga4bys3wequ" path="res://scenes/monsters/drill.tscn" id="13_8vey4"]
+[ext_resource type="PackedScene" uid="uid://dm5qi2ymu487h" path="res://scenes/monsters/glorb.tscn" id="14_qq783"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
 size = Vector3(500, 2, 500)
@@ -33,7 +35,7 @@ radius = 1.0
 
 [node name="BlueZone" type="Node3D" unique_id=1566859484]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=84344554]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=84344554 groups=["floor"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=313130953]
 shape = SubResource("BoxShape3D_mlhcc")
@@ -54,6 +56,9 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 mesh = SubResource("BoxMesh_ddoqc")
 
 [node name="Monsters" type="Node" parent="." unique_id=1069400232]
+
+[node name="Piu" parent="Monsters" unique_id=1988389929 instance=ExtResource("2_2vo7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.375, 3.75, 5.625)
 
 [node name="Meek" parent="Monsters" unique_id=552173666 node_paths=PackedStringArray("interacter") instance=ExtResource("3_ddoqc")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.625, 3.25, 0)
@@ -121,3 +126,6 @@ frame = 1
 
 [node name="Drill" parent="Monsters" unique_id=1632813000 instance=ExtResource("13_8vey4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -1, 5.75)
+
+[node name="Glorb" parent="Monsters" unique_id=1616413059 instance=ExtResource("14_qq783")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.616425, 7.6363773, 2.25)
