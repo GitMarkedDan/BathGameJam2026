@@ -84,7 +84,7 @@ _data = {
 [sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
 radius = 1.876
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6xmmw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eap1f"]
 render_priority = 0
 shader = ExtResource("2_vuj0l")
 shader_parameter/albedo_texture = ExtResource("3_76qkw")
@@ -155,7 +155,7 @@ metadata/_custom_type_script = "uid://uo05vtvd5178"
 shape = SubResource("SphereShape3D_xmg8b")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1903874354]
-material_override = SubResource("ShaderMaterial_6xmmw")
+material_override = SubResource("ShaderMaterial_eap1f")
 texture = ExtResource("3_76qkw")
 hframes = 6
 script = ExtResource("4_6xmmw")
@@ -165,6 +165,7 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="MikuBeam" type="Node3D" parent="." unique_id=409586431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.057, -0.219, 0)
+visible = false
 
 [node name="Sprite3D" type="Sprite3D" parent="MikuBeam" unique_id=258167739 node_paths=PackedStringArray("animation_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.153899, 0, 0)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://q3ukee0f6gxo"]
+
+[ext_resource type="Texture2D" uid="uid://bbh3t70w6sct" path="res://assets/sprites/ship.png" id="1_34gls"]
+
+[node name="ship" type="Sprite3D" unique_id=380686299]
+texture = ExtResource("1_34gls")
