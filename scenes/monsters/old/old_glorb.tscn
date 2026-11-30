@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cpnu3qqs2xy"]
+
+[ext_resource type="Script" uid="uid://cy5xbtloy6t2s" path="res://scenes/monsters/glorb.gd" id="1_8s2jg"]
+[ext_resource type="PackedScene" uid="uid://bormq0kg6878h" path="res://scenes/projectiles/glorb_projectile.tscn" id="2_lgqfv"]
+[ext_resource type="Resource" uid="uid://dtuf0pe6v5s52" path="res://resources/monsters/prismog.tres" id="3_b3gyw"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="4_rg5c6"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="5_16pkp"]
+[ext_resource type="Texture2D" uid="uid://b5312ji28mfd8" path="res://assets/sprites/glorbcombi.png" id="6_bb3ua"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="7_1ub8w"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l46tj"]
+render_priority = 0
+shader = ExtResource("5_16pkp")
+shader_parameter/albedo_texture = ExtResource("6_bb3ua")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Animation" id="Animation_ichv0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteObject:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nnve0"]
+resource_name = "attak"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 2, 1, 3, 5, 7, 10, 12, 1, 2]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot_projectile"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_2otsr"]
+resource_name = "idle"
+length = 2.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.53333336, 0.76666665, 1.0666667, 1.3, 1.6, 1.8333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 6, 7, 6, 5, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteObject:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.06666667, 1.0333333, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.2, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_djp3p"]
+_data = {
+&"RESET": SubResource("Animation_ichv0"),
+&"attak": SubResource("Animation_nnve0"),
+&"idle": SubResource("Animation_2otsr")
+}
+
+[node name="Glorb" type="Node3D" unique_id=1616413059 node_paths=PackedStringArray("interacter", "sprite")]
+script = ExtResource("1_8s2jg")
+projectile_scene = ExtResource("2_lgqfv")
+type = ExtResource("3_b3gyw")
+interacter = NodePath("Interactable")
+sprite = NodePath("SpriteObject")
+metadata/_custom_type_script = "uid://bqc3s7j1dcynl"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1162933505]
+script = ExtResource("4_rg5c6")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=152185760]
+shape = SubResource("SphereShape3D_xmg8b")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=1682216845]
+material_override = SubResource("ShaderMaterial_l46tj")
+texture = ExtResource("6_bb3ua")
+hframes = 13
+frame = 3
+script = ExtResource("7_1ub8w")
+horizontal_frames = 13
+sprite_texture = ExtResource("6_bb3ua")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="ShootPosition" type="Marker3D" parent="SpriteObject" unique_id=1505013054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2396207, -1.5745862, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=834436173]
+libraries/ = SubResource("AnimationLibrary_djp3p")
+
+[node name="ProjectileTimer" type="Timer" parent="." unique_id=1369390611]
+one_shot = true
+
+[connection signal="timeout" from="ProjectileTimer" to="." method="_on_projectile_timer_timeout"]

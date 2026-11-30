@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BeastData" format=3 uid="uid://boxc30fy1msf8"]
+
+[ext_resource type="Texture2D" uid="uid://di4k6qkl1ubyo" path="res://assets/sprites/journal/Untitled_Artwork(12).png" id="1_j8mtc"]
+[ext_resource type="Script" uid="uid://cl4ogwqlm5fkg" path="res://src/beast_data.gd" id="2_gp4ra"]
+
+[resource]
+script = ExtResource("2_gp4ra")
+name = "Weem"
+journal_image = ExtResource("1_j8mtc")
+metadata/_custom_type_script = "uid://cl4ogwqlm5fkg"

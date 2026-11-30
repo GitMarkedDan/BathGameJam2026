@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bvlc8j7i7unbr"]
 
 [ext_resource type="Script" uid="uid://bcr7bxoptrkj3" path="res://scenes/monsters/static_frame_creature.gd" id="1_yvxt3"]
+[ext_resource type="Resource" uid="uid://kag6ge8evooc" path="res://resources/monsters/blorp.tres" id="2_4lta8"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_kg7qw"]
 [ext_resource type="Texture2D" uid="uid://bu4hgtnbtgk8e" path="res://assets/sprites/blorp.png" id="3_4lta8"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_fqijh"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_anf1i"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gflks"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4lta8"]
 render_priority = 0
 shader = ExtResource("2_kg7qw")
 shader_parameter/albedo_texture = ExtResource("3_4lta8")
@@ -22,13 +23,13 @@ radius = 1.214
 
 [node name="Blorp" type="Node3D" unique_id=1905390488 node_paths=PackedStringArray("interacter", "sprite")]
 script = ExtResource("1_yvxt3")
+type = ExtResource("2_4lta8")
 interacter = NodePath("Interactable")
 sprite = NodePath("SpriteObject")
 metadata/_custom_type_script = "uid://bcr7bxoptrkj3"
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1376356806]
-material_override = SubResource("ShaderMaterial_gflks")
-billboard = 1
+material_override = SubResource("ShaderMaterial_4lta8")
 texture = ExtResource("3_4lta8")
 hframes = 2
 script = ExtResource("4_fqijh")

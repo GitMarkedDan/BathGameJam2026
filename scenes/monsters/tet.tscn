@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgag880xd22o"]
 
 [ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_eutke"]
-[ext_resource type="Resource" uid="uid://biqn3jkoq5r4s" path="res://resources/Monsters/tet.tres" id="2_eutke"]
+[ext_resource type="Resource" uid="uid://biqn3jkoq5r4s" path="res://resources/monsters/tet.tres" id="2_eutke"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_cf1cm"]
 [ext_resource type="Texture2D" uid="uid://cbsma2wi4hwck" path="res://assets/sprites/tet.png" id="4_eutke"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="5_wx2p0"]

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://blf4lm2r5srhl" path="res://scenes/ui/pause_menu.gd" id="1_86ffo"]
 [ext_resource type="Material" uid="uid://bxgjjt3t8knuc" path="res://resources/pause_blur.material" id="2_8eg5d"]
 [ext_resource type="AudioStream" uid="uid://b2dd12s213gu4" path="res://assets/audio/neighing-horse.mp3" id="3_8eg5d"]
-[ext_resource type="PackedScene" uid="uid://diuwhdoonpdfa" path="res://scenes/ui/journussy.tscn" id="4_0r7wk"]
 
 [sub_resource type="Animation" id="Animation_86ffo"]
 resource_name = "RESET"
@@ -118,7 +117,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Quit to Title"
 
-[node name="Journal" parent="." unique_id=654840986 instance=ExtResource("4_0r7wk")]
+[node name="Journal" parent="." unique_id=654840986]
 layout_mode = 1
 
 [connection signal="pressed" from="Pause/Pause/TopButtons/Resume" to="." method="_on_resume_pressed"]

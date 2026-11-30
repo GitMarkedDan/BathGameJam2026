@@ -1,7 +1,7 @@
 class_name DamageZone
 extends Area3D
 
-@export var damage: int
+@export var damage: int = 1
 @export var enabled: bool:
 	set(value): monitoring = value
 	get: return monitoring

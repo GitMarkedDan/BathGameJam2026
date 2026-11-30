@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4k2nw6aovurn"]
 
 [ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_fvfug"]
-[ext_resource type="Resource" uid="uid://swafsb2bacfs" path="res://resources/Monsters/meek.tres" id="2_xdnx0"]
+[ext_resource type="Resource" uid="uid://dwlefaasrpufg" path="res://resources/monsters/pau.tres" id="2_fvfug"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_8unlu"]
 [ext_resource type="Texture2D" uid="uid://c2v0r3c6yv7fm" path="res://assets/sprites/construct.png" id="4_fvfug"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="5_1uvdk"]
@@ -62,7 +62,7 @@ radius = 1.5
 [node name="Construct" type="Node3D" unique_id=552173666 node_paths=PackedStringArray("anim_players", "interacter", "sprite")]
 script = ExtResource("1_fvfug")
 anim_players = [NodePath("idle")]
-type = ExtResource("2_xdnx0")
+type = ExtResource("2_fvfug")
 interacter = NodePath("Interactable")
 sprite = NodePath("SpriteObject")
 metadata/_custom_type_script = "uid://bqc3s7j1dcynl"

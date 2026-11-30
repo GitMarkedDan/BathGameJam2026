@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BeastData" format=3 uid="uid://dtuf0pe6v5s52"]
+
+[ext_resource type="Texture2D" uid="uid://df4oufsx5grpm" path="res://assets/sprites/journal/Untitled_Artwork (3).png" id="1_bxsqa"]
+[ext_resource type="Script" uid="uid://cl4ogwqlm5fkg" path="res://src/beast_data.gd" id="1_jq4vc"]
+
+[resource]
+script = ExtResource("1_jq4vc")
+name = "Prismog"
+journal_image = ExtResource("1_bxsqa")
+metadata/_custom_type_script = "uid://cl4ogwqlm5fkg"

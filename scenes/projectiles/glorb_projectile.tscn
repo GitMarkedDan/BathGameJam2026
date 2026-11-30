@@ -42,7 +42,7 @@ _data = {
 &"splat": SubResource("Animation_u4lye")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vsrgk"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4lye"]
 render_priority = 0
 shader = ExtResource("2_u4lye")
 shader_parameter/albedo_texture = ExtResource("3_yvmrm")
@@ -64,7 +64,7 @@ script = ExtResource("1_vsrgk")
 libraries/ = SubResource("AnimationLibrary_vsrgk")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=459240095]
-material_override = SubResource("ShaderMaterial_vsrgk")
+material_override = SubResource("ShaderMaterial_u4lye")
 texture = ExtResource("3_yvmrm")
 hframes = 5
 script = ExtResource("3_vsrgk")
@@ -74,5 +74,3 @@ metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1869375757]
 shape = SubResource("SphereShape3D_mlhcc")
-
-[connection signal="touched_floor" from="." to="." method="_on_touched_floor"]

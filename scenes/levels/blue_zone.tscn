@@ -2,6 +2,9 @@
 
 [ext_resource type="Material" uid="uid://dk03ahfrvxd4r" path="res://resources/new_standard_material_3d.tres" id="1_ddoqc"]
 [ext_resource type="PackedScene" uid="uid://be0v2xmnlh7e3" path="res://scenes/monsters/piu.tscn" id="2_2vo7v"]
+[ext_resource type="PackedScene" uid="uid://c0ddgkk0afu8o" path="res://scenes/monsters/phrog.tscn" id="2_ersa6"]
+[ext_resource type="PackedScene" uid="uid://bdk4l6amgo3te" path="res://scenes/monsters/fly.tscn" id="2_jq7df"]
+[ext_resource type="PackedScene" uid="uid://gg4g0a2rey1i" path="res://scenes/monsters/phrique.tscn" id="2_s35xr"]
 [ext_resource type="PackedScene" uid="uid://c0x7vj1vam6py" path="res://scenes/monsters/meek.tscn" id="3_ddoqc"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="4_c7om6"]
 [ext_resource type="PackedScene" uid="uid://bgag880xd22o" path="res://scenes/monsters/tet.tscn" id="4_pyitl"]
@@ -33,6 +36,9 @@ size = Vector3(10, 10, 10)
 [sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
 radius = 1.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_xu1sw"]
+size = Vector3(50.75, 13.125, 42.25)
+
 [node name="BlueZone" type="Node3D" unique_id=1566859484]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=84344554 groups=["floor"]]
@@ -56,6 +62,16 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 mesh = SubResource("BoxMesh_ddoqc")
 
 [node name="Monsters" type="Node" parent="." unique_id=1069400232]
+
+[node name="Fly" parent="Monsters" unique_id=1731526501 node_paths=PackedStringArray("stalk_zone", "retreat_point") instance=ExtResource("2_jq7df")]
+stalk_zone = NodePath("../../Area3D")
+retreat_point = NodePath("../../Area3D/Marker3D")
+
+[node name="Phrog" parent="Monsters" unique_id=320058515 instance=ExtResource("2_ersa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.125, 2, 0)
+
+[node name="Phrique" parent="Monsters" unique_id=1202836473 instance=ExtResource("2_s35xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.920216, 3.6242704, 10.780615)
 
 [node name="Piu" parent="Monsters" unique_id=1988389929 instance=ExtResource("2_2vo7v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.375, 3.75, 5.625)
@@ -108,8 +124,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 2.125, 0)
 [node name="Shrim" parent="Monsters" unique_id=2093325889 instance=ExtResource("8_gncar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 4.25, -2.125)
 
-[node name="Forg" parent="Monsters" unique_id=917534800 instance=ExtResource("7_7pjnf")]
+[node name="Forg" parent="Monsters" unique_id=917534800 node_paths=PackedStringArray("points") instance=ExtResource("7_7pjnf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.625, 2.125, 0)
+points = [NodePath("../../FrogNodes/Node3D"), NodePath("../../FrogNodes/Node3D2"), NodePath("../../FrogNodes/Node3D3"), NodePath("../../FrogNodes/Node3D4")]
 
 [node name="Speen" parent="Monsters" unique_id=1189327307 instance=ExtResource("10_twa87")]
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 27.375, 1.125, 0)
@@ -129,3 +146,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -1, 5.75)
 
 [node name="Glorb" parent="Monsters" unique_id=1616413059 instance=ExtResource("14_qq783")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.616425, 7.6363773, 2.25)
+
+[node name="FrogNodes" type="Node" parent="." unique_id=1880514017]
+
+[node name="Node3D" type="Node3D" parent="FrogNodes" unique_id=1651150514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.875, 0, -16.125)
+
+[node name="Node3D2" type="Node3D" parent="FrogNodes" unique_id=554338422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.875, 0, -16.125)
+
+[node name="Node3D3" type="Node3D" parent="FrogNodes" unique_id=699938242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.875, 0, 2)
+
+[node name="Node3D4" type="Node3D" parent="FrogNodes" unique_id=2090041063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0, 15.75)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=431430798]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1710855214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.125, 7.5625, 45.375)
+shape = SubResource("BoxShape3D_xu1sw")
+
+[node name="Marker3D" type="Marker3D" parent="Area3D" unique_id=809317507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 15.75, 12.625)

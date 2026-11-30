@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cbo4xm5sx3igw"]
+
+[ext_resource type="Script" uid="uid://cw3i4wqji7jbx" path="res://scenes/projectiles/dirt_nuke.gd" id="1_fgwpy"]
+[ext_resource type="Script" uid="uid://uyk6sq3c6e4v" path="res://scenes/components/hurt_box.gd" id="3_37uft"]
+[ext_resource type="Texture2D" uid="uid://c5cc8e20ssqk" path="res://assets/sprites/dirt_nuke.png" id="3_sxkoe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
+radius = 6.005
+
+[sub_resource type="Animation" id="Animation_m2m0v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Warning:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Projectile:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Projectile:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 51, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Projectile:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_fgwpy"]
+resource_name = "hit"
+length = 2.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Warning:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Projectile:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.0066329, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Projectile:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 50, 0), Vector3(0, 50, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Projectile:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_37uft"]
+_data = {
+&"RESET": SubResource("Animation_m2m0v"),
+&"hit": SubResource("Animation_fgwpy")
+}
+
+[node name="DirtNuke" type="Node3D" unique_id=1843031851]
+script = ExtResource("1_fgwpy")
+
+[node name="Projectile" type="Sprite3D" parent="." unique_id=1348950443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51, 0)
+visible = false
+render_priority = 10
+texture = ExtResource("3_sxkoe")
+hframes = 4
+frame = 1
+
+[node name="DamageZone" type="Area3D" parent="Projectile" unique_id=41194047]
+script = ExtResource("3_37uft")
+metadata/_custom_type_script = "uid://uyk6sq3c6e4v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Projectile/DamageZone" unique_id=1301525535]
+shape = SubResource("SphereShape3D_mlhcc")
+
+[node name="Warning" type="Sprite3D" parent="." unique_id=1573542947]
+transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, 0, 0)
+visible = false
+texture = ExtResource("3_sxkoe")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1294439877]
+libraries/ = SubResource("AnimationLibrary_37uft")

@@ -32,11 +32,14 @@ func pause() -> void:
 	pause_node.visible = true
 
 func open_journal() -> void:
+	if !journal.can_open():
+		return
+		
 	get_tree().paused = true
 	state = PauseState.Journal
 	visible = true
 	journal.visible = true
-	journal.load_data(Beastiary.discovered.keys()[0])
+	journal.load_data_from_page(0)
 	
 func toggle_pause() -> void:
 	if is_paused():
@@ -71,3 +74,6 @@ func _on_resume_pressed() -> void:
 func _on_horse_pressed() -> void:
 	audio_player.pitch_scale = randf_range(0.8, 1.2)
 	audio_player.play()
+
+func _on_quit_pressed() -> void:
+	get_tree().change_scene_to_packed(main_menu)

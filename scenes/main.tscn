@@ -2,17 +2,27 @@
 
 [ext_resource type="PackedScene" uid="uid://rj4tgqb2xr3r" path="res://scenes/ui/menus.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://b2rehixuwp7yk" path="res://scenes/components/character.tscn" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://bmm5504w7d66" path="res://scenes/ui/inventory.tscn" id="3_sugp2"]
-[ext_resource type="Texture2D" uid="uid://uwnpdl4umgje" path="res://assets/sprites/inventory.png" id="4_jyhfs"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mlhcc"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xu1sw"]
-atlas = ExtResource("4_jyhfs")
-region = Rect2(268.07825, 389.9376, 1669.406, 831.51575)
-margin = Rect2(0, 0, 100, 0)
+[ext_resource type="PackedScene" uid="uid://bmm5504w7d66" path="res://scenes/ui/hotbars.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node3D" unique_id=1648110774]
+
+[node name="Control" type="Control" parent="." unique_id=1018561684]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vbox" parent="Control" unique_id=1038931575 instance=ExtResource("3_sugp2")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -288.0
+offset_right = 474.0
+grow_horizontal = 1
+grow_vertical = 0
 
 [node name="Menus" parent="." unique_id=1059515569 instance=ExtResource("1_0wfyh")]
 visible = false
@@ -34,24 +44,3 @@ light_energy = 3.0
 shadow_enabled = true
 shadow_bias = 0.2
 directional_shadow_max_distance = 1000.0
-
-[node name="Control" type="Control" parent="." unique_id=1018561684]
-layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-grow_vertical = 0
-
-[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=99303268]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -484.0
-offset_right = 645.3334
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_mlhcc")
-
-[node name="Control" parent="Control/PanelContainer" unique_id=1352569229 instance=ExtResource("3_sugp2")]
-layout_mode = 2
-texture = SubResource("AtlasTexture_xu1sw")

@@ -1,0 +1,2031 @@
+[gd_scene format=3 uid="uid://b3wco1fua38ab"]
+
+[ext_resource type="Script" uid="uid://b8wusf51gynn3" path="res://scenes/levels/main_map.gd" id="1_ps7wi"]
+[ext_resource type="Texture2D" uid="uid://bab6t1jdltcuy" path="res://assets/sprites/heat_sqr.png" id="2_nhjuo"]
+[ext_resource type="AudioStream" uid="uid://cf3tb5jnwaxn5" path="res://assets/audio/lava_lamp_music.mp3" id="3_ktaa8"]
+[ext_resource type="AudioStream" uid="uid://bwh1jclqefqj8" path="res://assets/audio/shroom_music.mp3" id="4_pxdr0"]
+[ext_resource type="AudioStream" uid="uid://c6fc08ktf6p5l" path="res://assets/audio/corruption.mp3" id="5_tgn0f"]
+[ext_resource type="AudioStream" uid="uid://d1pqvf1sjntop" path="res://assets/audio/crystal_idle.mp3" id="6_qi7bc"]
+[ext_resource type="Shader" uid="uid://c03t1uh5xxaqy" path="res://src/shaders/heat_map.gdshader" id="7_5r2tt"]
+[ext_resource type="Texture2D" uid="uid://b0ukwnh2q7won" path="res://assets/sprites/shroom_2.PNG" id="8_5x3dr"]
+[ext_resource type="Texture2D" uid="uid://dv45gbodi8uil" path="res://assets/sprites/lava_1.PNG" id="9_iv7cg"]
+[ext_resource type="Texture2D" uid="uid://wl4hxhu7lrui" path="res://assets/sprites/meek.png" id="10_kp35e"]
+[ext_resource type="Texture2D" uid="uid://c1ivkvki3tms3" path="res://assets/sprites/chud.png" id="11_3wlff"]
+[ext_resource type="PackedScene" uid="uid://cijkkmlcgbc3h" path="res://scenes/monsters/forg.tscn" id="12_tbelq"]
+[ext_resource type="PackedScene" uid="uid://cigjyy3uvouht" path="res://scenes/monsters/perry.tscn" id="13_27po6"]
+[ext_resource type="Script" uid="uid://4rfs2y1s4qc8" path="res://scenes/components/deco_generator.gd" id="14_ahx1x"]
+[ext_resource type="PackedScene" uid="uid://50c4lhjayr2s" path="res://scenes/deco/grass.tscn" id="15_jyap7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(375, 2, 375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if1f8"]
+render_priority = 0
+shader = ExtResource("7_5r2tt")
+shader_parameter/texture_1 = ExtResource("8_5x3dr")
+shader_parameter/texture_2 = ExtResource("9_iv7cg")
+shader_parameter/texture_3 = ExtResource("10_kp35e")
+shader_parameter/texture_4 = ExtResource("11_3wlff")
+shader_parameter/heat_map = ExtResource("2_nhjuo")
+shader_parameter/uv_scale = Vector2(60, 40)
+shader_parameter/map_scale = Vector2(3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mlhcc"]
+material = SubResource("ShaderMaterial_if1f8")
+size = Vector3(375, 2, 375)
+
+[node name="MainMap" type="Node3D" unique_id=1566859484]
+script = ExtResource("1_ps7wi")
+heat_map = ExtResource("2_nhjuo")
+map_size = Vector2(375, 375)
+lava_music = ExtResource("3_ktaa8")
+shroom_music = ExtResource("4_pxdr0")
+corruption_music = ExtResource("5_tgn0f")
+gem_music = ExtResource("6_qi7bc")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=84344554 groups=["floor"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=313130953]
+shape = SubResource("BoxShape3D_mlhcc")
+debug_color = Color(0, 0.6, 0.69803923, 0.3764706)
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1196525950]
+mesh = SubResource("BoxMesh_mlhcc")
+
+[node name="Node" type="Node" parent="." unique_id=235737763]
+
+[node name="Forg" parent="Node" unique_id=917534800 instance=ExtResource("12_tbelq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 2.125, -36.875)
+
+[node name="Perry" parent="Node" unique_id=1498826198 instance=ExtResource("13_27po6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.136834, -123.97122)
+
+[node name="Grass" type="Node" parent="." unique_id=2025697481 node_paths=PackedStringArray("main_map")]
+script = ExtResource("14_ahx1x")
+decoration_scene = ExtResource("15_jyap7")
+main_map = NodePath("..")
+random_seed = 1200
+randomize_frame = true
+max_frame = 7
+group_name = "grass"
+
+[node name="Grass" parent="Grass" unique_id=935132644 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1752, 1.516, -172.34518)
+frame = 3
+
+[node name="@Sprite3D@65644" parent="Grass" unique_id=958665629 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.22592, 1.516, -26.48323)
+frame = 7
+
+[node name="@Sprite3D@65645" parent="Grass" unique_id=705042403 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.36249, 1.516, -115.26052)
+frame = 5
+
+[node name="@Sprite3D@65646" parent="Grass" unique_id=180746420 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.326515, 1.516, 131.5614)
+frame = 7
+
+[node name="@Sprite3D@65647" parent="Grass" unique_id=41840297 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.529175, 1.516, -34.42685)
+frame = 4
+
+[node name="@Sprite3D@65648" parent="Grass" unique_id=715106313 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.37192, 1.516, -71.99694)
+
+[node name="@Sprite3D@65649" parent="Grass" unique_id=1315786224 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.73248, 1.516, -111.01362)
+frame = 7
+
+[node name="@Sprite3D@65650" parent="Grass" unique_id=1339917669 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.964447, 1.516, -81.58303)
+frame = 4
+
+[node name="@Sprite3D@65651" parent="Grass" unique_id=91834367 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.481018, 1.516, -135.97527)
+
+[node name="@Sprite3D@65652" parent="Grass" unique_id=2116019408 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.480316, 1.516, -46.932556)
+frame = 6
+
+[node name="@Sprite3D@65653" parent="Grass" unique_id=127577501 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186.85022, 1.516, -42.6828)
+frame = 6
+
+[node name="@Sprite3D@65654" parent="Grass" unique_id=713835167 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.16574, 1.516, -59.624023)
+frame = 3
+
+[node name="@Sprite3D@65655" parent="Grass" unique_id=1508737761 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.639984, 1.516, 28.187378)
+frame = 2
+
+[node name="@Sprite3D@65656" parent="Grass" unique_id=302326348 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.392395, 1.516, -118.857)
+frame = 6
+
+[node name="@Sprite3D@65657" parent="Grass" unique_id=667577200 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.42578, 1.516, -79.23481)
+frame = 2
+
+[node name="@Sprite3D@65658" parent="Grass" unique_id=1586061836 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.2623, 1.516, -142.78374)
+frame = 7
+
+[node name="@Sprite3D@65659" parent="Grass" unique_id=1197896929 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.79869, 1.516, 34.610046)
+frame = 1
+
+[node name="@Sprite3D@65660" parent="Grass" unique_id=1380069303 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.204735, 1.516, 108.26276)
+frame = 5
+
+[node name="@Sprite3D@65661" parent="Grass" unique_id=1353032758 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -148.43024, 1.516, 53.70198)
+frame = 4
+
+[node name="@Sprite3D@65662" parent="Grass" unique_id=18203111 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.39902, 1.516, -117.8487)
+frame = 5
+
+[node name="@Sprite3D@65663" parent="Grass" unique_id=1389764228 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.65372, 1.516, 19.537811)
+frame = 7
+
+[node name="@Sprite3D@65664" parent="Grass" unique_id=216332646 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.8842, 1.516, 32.70813)
+
+[node name="@Sprite3D@65665" parent="Grass" unique_id=389574149 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.19447, 1.516, -55.638855)
+frame = 1
+
+[node name="@Sprite3D@65666" parent="Grass" unique_id=1128841277 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.09378, 1.516, 16.28273)
+frame = 3
+
+[node name="@Sprite3D@65667" parent="Grass" unique_id=1823416041 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.329636, 1.516, -23.75557)
+frame = 5
+
+[node name="@Sprite3D@65668" parent="Grass" unique_id=438845424 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.490097, 1.516, 37.480423)
+frame = 7
+
+[node name="@Sprite3D@65669" parent="Grass" unique_id=1066351172 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.072021, 1.516, -14.682007)
+frame = 7
+
+[node name="@Sprite3D@65670" parent="Grass" unique_id=1569219902 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.276237, 1.516, -3.5106964)
+frame = 1
+
+[node name="@Sprite3D@65671" parent="Grass" unique_id=1402299373 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.16364, 1.516, 78.48349)
+frame = 4
+
+[node name="@Sprite3D@65672" parent="Grass" unique_id=1412159860 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.30574, 1.516, -20.31694)
+frame = 7
+
+[node name="@Sprite3D@65673" parent="Grass" unique_id=1961783592 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.59241, 1.516, 19.419846)
+frame = 5
+
+[node name="@Sprite3D@65674" parent="Grass" unique_id=1501456145 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.37747, 1.516, -89.40456)
+frame = 3
+
+[node name="@Sprite3D@65675" parent="Grass" unique_id=1481587420 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.59335, 1.516, -129.10852)
+frame = 7
+
+[node name="@Sprite3D@65676" parent="Grass" unique_id=1953459600 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.206116, 1.516, -129.78226)
+frame = 7
+
+[node name="@Sprite3D@65677" parent="Grass" unique_id=124821030 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.25262, 1.516, -67.04918)
+frame = 2
+
+[node name="@Sprite3D@65678" parent="Grass" unique_id=933953740 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.67001, 1.516, -50.55562)
+frame = 6
+
+[node name="@Sprite3D@65679" parent="Grass" unique_id=947446621 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.37064, 1.516, -59.83799)
+
+[node name="@Sprite3D@65680" parent="Grass" unique_id=201653413 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44944763, 1.516, -74.413315)
+frame = 1
+
+[node name="@Sprite3D@65681" parent="Grass" unique_id=716280494 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.43643, 1.516, 16.004623)
+frame = 7
+
+[node name="@Sprite3D@65682" parent="Grass" unique_id=1271995502 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.99286, 1.516, -0.011260986)
+frame = 5
+
+[node name="@Sprite3D@65683" parent="Grass" unique_id=1245709041 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.00644, 1.516, -157.30635)
+frame = 4
+
+[node name="@Sprite3D@65684" parent="Grass" unique_id=774856253 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.764526, 1.516, 119.89407)
+frame = 2
+
+[node name="@Sprite3D@65685" parent="Grass" unique_id=124799203 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.34353, 1.516, 87.97232)
+frame = 3
+
+[node name="@Sprite3D@65686" parent="Grass" unique_id=1523302495 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.964, 1.516, 36.080093)
+frame = 1
+
+[node name="@Sprite3D@65687" parent="Grass" unique_id=464285285 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.78032, 1.516, -29.989014)
+
+[node name="@Sprite3D@65688" parent="Grass" unique_id=1678981587 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.83112, 1.516, 26.67778)
+frame = 1
+
+[node name="@Sprite3D@65689" parent="Grass" unique_id=1205458192 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.2814, 1.516, -55.241837)
+frame = 2
+
+[node name="@Sprite3D@65690" parent="Grass" unique_id=117233260 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.827515, 1.516, -74.47135)
+frame = 2
+
+[node name="@Sprite3D@65691" parent="Grass" unique_id=1547334084 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.70699, 1.516, 127.41272)
+frame = 1
+
+[node name="@Sprite3D@65692" parent="Grass" unique_id=1705243138 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.9043, 1.516, 20.997559)
+frame = 4
+
+[node name="@Sprite3D@65693" parent="Grass" unique_id=1182656036 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.21131, 1.516, -1.5316467)
+frame = 4
+
+[node name="@Sprite3D@65694" parent="Grass" unique_id=2072507744 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.341934, 1.516, 70.87781)
+frame = 6
+
+[node name="@Sprite3D@65695" parent="Grass" unique_id=102413315 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.768524, 1.516, 33.161575)
+frame = 5
+
+[node name="@Sprite3D@65696" parent="Grass" unique_id=1111426503 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.4035, 1.516, -44.850067)
+
+[node name="@Sprite3D@65697" parent="Grass" unique_id=713692801 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -175.01207, 1.516, -106.56664)
+frame = 1
+
+[node name="@Sprite3D@65698" parent="Grass" unique_id=1621855831 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.26147, 1.516, 17.404602)
+frame = 1
+
+[node name="@Sprite3D@65699" parent="Grass" unique_id=2146913583 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.19589, 1.516, -38.698425)
+frame = 4
+
+[node name="@Sprite3D@65700" parent="Grass" unique_id=1278387839 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.84781, 1.516, -64.572716)
+frame = 4
+
+[node name="@Sprite3D@65701" parent="Grass" unique_id=494333071 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.84236, 1.516, 93.29999)
+frame = 1
+
+[node name="@Sprite3D@65702" parent="Grass" unique_id=2095572250 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.898834, 1.516, -11.933594)
+frame = 1
+
+[node name="@Sprite3D@65703" parent="Grass" unique_id=665421065 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.90984, 1.516, -15.124023)
+frame = 7
+
+[node name="@Sprite3D@65704" parent="Grass" unique_id=867059828 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.31366, 1.516, -159.2237)
+frame = 4
+
+[node name="@Sprite3D@65705" parent="Grass" unique_id=1503076491 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.0621, 1.516, 22.172974)
+frame = 2
+
+[node name="@Sprite3D@65706" parent="Grass" unique_id=2085786454 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.27076, 1.516, 130.9335)
+frame = 3
+
+[node name="@Sprite3D@65707" parent="Grass" unique_id=1249002827 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.14896, 1.516, -108.02503)
+frame = 2
+
+[node name="@Sprite3D@65708" parent="Grass" unique_id=1918529213 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.22238, 1.516, -12.741089)
+frame = 2
+
+[node name="@Sprite3D@65709" parent="Grass" unique_id=1019582522 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.449646, 1.516, -23.377258)
+frame = 5
+
+[node name="@Sprite3D@65710" parent="Grass" unique_id=1319437782 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.81204, 1.516, -174.08215)
+frame = 6
+
+[node name="@Sprite3D@65711" parent="Grass" unique_id=499891408 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.52959, 1.516, 1.4958191)
+frame = 3
+
+[node name="@Sprite3D@65712" parent="Grass" unique_id=506911727 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.9051, 1.516, -108.19953)
+frame = 2
+
+[node name="@Sprite3D@65713" parent="Grass" unique_id=1840175727 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -177.69673, 1.516, -34.618362)
+frame = 1
+
+[node name="@Sprite3D@65714" parent="Grass" unique_id=2085175398 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.83118, 1.516, -65.4019)
+frame = 1
+
+[node name="@Sprite3D@65715" parent="Grass" unique_id=1695739860 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.22571, 1.516, -171.41644)
+
+[node name="@Sprite3D@65716" parent="Grass" unique_id=2121331445 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.24817, 1.516, -159.55663)
+frame = 2
+
+[node name="@Sprite3D@65717" parent="Grass" unique_id=1731102959 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.59354, 1.516, -147.80962)
+
+[node name="@Sprite3D@65718" parent="Grass" unique_id=1645990749 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.77121, 1.516, -14.740402)
+frame = 7
+
+[node name="@Sprite3D@65719" parent="Grass" unique_id=1968971950 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.962524, 1.516, 34.55365)
+frame = 6
+
+[node name="@Sprite3D@65720" parent="Grass" unique_id=1643458570 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.748764, 1.516, -36.95334)
+frame = 3
+
+[node name="@Sprite3D@65721" parent="Grass" unique_id=1479643423 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.639435, 1.516, -102.137)
+frame = 1
+
+[node name="@Sprite3D@65722" parent="Grass" unique_id=2013461602 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.03368, 1.516, 84.84412)
+frame = 5
+
+[node name="@Sprite3D@65723" parent="Grass" unique_id=361098107 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.3718, 1.516, 1.9107361)
+frame = 2
+
+[node name="@Sprite3D@65724" parent="Grass" unique_id=1329822477 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.4939, 1.516, 98.540344)
+frame = 4
+
+[node name="@Sprite3D@65725" parent="Grass" unique_id=737960293 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24202, 1.516, -28.360413)
+frame = 6
+
+[node name="@Sprite3D@65726" parent="Grass" unique_id=1006214811 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.69028, 1.516, -53.46498)
+frame = 2
+
+[node name="@Sprite3D@65727" parent="Grass" unique_id=1521747520 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.97458, 1.516, -28.721512)
+frame = 3
+
+[node name="@Sprite3D@65728" parent="Grass" unique_id=1041316759 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.274673, 1.516, -49.289642)
+frame = 5
+
+[node name="@Sprite3D@65729" parent="Grass" unique_id=372971346 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.274094, 1.516, -2.5196228)
+frame = 5
+
+[node name="@Sprite3D@65730" parent="Grass" unique_id=638718902 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.06782, 1.516, 84.07507)
+frame = 2
+
+[node name="@Sprite3D@65731" parent="Grass" unique_id=1051387283 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.93262, 1.516, -119.56459)
+frame = 1
+
+[node name="@Sprite3D@65732" parent="Grass" unique_id=444592303 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.226105, 1.516, -129.91454)
+frame = 7
+
+[node name="@Sprite3D@65733" parent="Grass" unique_id=2056267121 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.77362, 1.516, -36.130737)
+frame = 6
+
+[node name="@Sprite3D@65734" parent="Grass" unique_id=636130265 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.939575, 1.516, -81.78736)
+frame = 3
+
+[node name="@Sprite3D@65735" parent="Grass" unique_id=1713230271 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.96683, 1.516, -84.34822)
+frame = 4
+
+[node name="@Sprite3D@65736" parent="Grass" unique_id=1421842965 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.133575, 1.516, 25.61821)
+
+[node name="@Sprite3D@65737" parent="Grass" unique_id=1738111546 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.94025, 1.516, -149.84698)
+frame = 4
+
+[node name="@Sprite3D@65738" parent="Grass" unique_id=812969138 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.7597, 1.516, 134.01889)
+frame = 5
+
+[node name="@Sprite3D@65739" parent="Grass" unique_id=1507421817 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.63086, 1.516, -133.02176)
+frame = 7
+
+[node name="@Sprite3D@65740" parent="Grass" unique_id=485776644 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.83215, 1.516, 13.975739)
+frame = 5
+
+[node name="@Sprite3D@65741" parent="Grass" unique_id=867238459 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.73548, 1.516, -35.573853)
+frame = 4
+
+[node name="@Sprite3D@65742" parent="Grass" unique_id=446106508 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.548218, 1.516, -9.924561)
+frame = 7
+
+[node name="@Sprite3D@65743" parent="Grass" unique_id=202232832 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.457, 1.516, -11.353943)
+frame = 4
+
+[node name="@Sprite3D@65744" parent="Grass" unique_id=1027981422 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.68094, 1.516, -110.92584)
+frame = 5
+
+[node name="@Sprite3D@65745" parent="Grass" unique_id=234660468 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.935616, 1.516, 40.35936)
+frame = 5
+
+[node name="@Sprite3D@65746" parent="Grass" unique_id=1480562774 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.376312, 1.516, -2.6190186)
+frame = 7
+
+[node name="@Sprite3D@65747" parent="Grass" unique_id=1497237321 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.4389, 1.516, -76.81073)
+frame = 4
+
+[node name="@Sprite3D@65748" parent="Grass" unique_id=235352694 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.820816, 1.516, -18.580215)
+frame = 4
+
+[node name="@Sprite3D@65749" parent="Grass" unique_id=1811470734 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.0327, 1.516, 38.720306)
+
+[node name="@Sprite3D@65750" parent="Grass" unique_id=902783388 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.99672, 1.516, 22.644836)
+frame = 2
+
+[node name="@Sprite3D@65751" parent="Grass" unique_id=1332456199 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.51428, 1.516, -9.681625)
+frame = 5
+
+[node name="@Sprite3D@65752" parent="Grass" unique_id=779351171 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.96457, 1.516, -112.810196)
+frame = 2
+
+[node name="@Sprite3D@65753" parent="Grass" unique_id=1327418733 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.95285, 1.516, -11.468613)
+frame = 5
+
+[node name="@Sprite3D@65754" parent="Grass" unique_id=358286722 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.501984, 1.516, -21.655792)
+frame = 6
+
+[node name="@Sprite3D@65755" parent="Grass" unique_id=1043436466 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -167.29053, 1.516, -50.772446)
+frame = 4
+
+[node name="@Sprite3D@65756" parent="Grass" unique_id=980250695 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.22144, 1.516, 71.58832)
+frame = 7
+
+[node name="@Sprite3D@65757" parent="Grass" unique_id=390445464 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.45285, 1.516, -61.44818)
+frame = 3
+
+[node name="@Sprite3D@65758" parent="Grass" unique_id=896823424 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.60552, 1.516, 37.893066)
+frame = 4
+
+[node name="@Sprite3D@65759" parent="Grass" unique_id=1869805414 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.333588, 1.516, -2.3000336)
+frame = 2
+
+[node name="@Sprite3D@65760" parent="Grass" unique_id=970281003 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184.23082, 1.516, -24.897064)
+frame = 7
+
+[node name="@Sprite3D@65761" parent="Grass" unique_id=1925249868 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.370667, 1.516, -66.20186)
+frame = 6
+
+[node name="@Sprite3D@65762" parent="Grass" unique_id=1799220442 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.144394, 1.516, 24.19371)
+frame = 7
+
+[node name="@Sprite3D@65763" parent="Grass" unique_id=220078593 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.22653, 1.516, -132.22209)
+frame = 6
+
+[node name="@Sprite3D@65764" parent="Grass" unique_id=246547251 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.0617, 1.516, -144.2852)
+frame = 3
+
+[node name="@Sprite3D@65765" parent="Grass" unique_id=4162667 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.547, 1.516, -25.549744)
+frame = 2
+
+[node name="@Sprite3D@65766" parent="Grass" unique_id=769301056 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.638412, 1.516, -68.055954)
+frame = 6
+
+[node name="@Sprite3D@65767" parent="Grass" unique_id=2075459343 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.15744, 1.516, -37.9758)
+frame = 2
+
+[node name="@Sprite3D@65768" parent="Grass" unique_id=1080868872 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.62921, 1.516, -30.14476)
+frame = 5
+
+[node name="@Sprite3D@65769" parent="Grass" unique_id=296688403 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154.30702, 1.516, -1.0175781)
+frame = 2
+
+[node name="@Sprite3D@65770" parent="Grass" unique_id=720048757 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.78357, 1.516, -75.439186)
+frame = 6
+
+[node name="@Sprite3D@65771" parent="Grass" unique_id=2082314295 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.4483, 1.516, -45.13344)
+frame = 7
+
+[node name="@Sprite3D@65772" parent="Grass" unique_id=1154340688 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.988632, 1.516, -86.70965)
+frame = 4
+
+[node name="@Sprite3D@65773" parent="Grass" unique_id=757702736 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6493225, 1.516, -63.5287)
+
+[node name="@Sprite3D@65774" parent="Grass" unique_id=534344885 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.31452, 1.516, 71.03125)
+
+[node name="@Sprite3D@65775" parent="Grass" unique_id=711126905 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.48663, 1.516, -23.60025)
+frame = 4
+
+[node name="@Sprite3D@65776" parent="Grass" unique_id=1201551730 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.26361, 1.516, -69.43876)
+frame = 7
+
+[node name="@Sprite3D@65777" parent="Grass" unique_id=230047961 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.54965, 1.516, 14.116287)
+frame = 7
+
+[node name="@Sprite3D@65778" parent="Grass" unique_id=453642681 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.89923, 1.516, -128.77785)
+frame = 7
+
+[node name="@Sprite3D@65779" parent="Grass" unique_id=588599034 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.41367, 1.516, 9.916016)
+frame = 4
+
+[node name="@Sprite3D@65780" parent="Grass" unique_id=1823374441 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.21492, 1.516, 17.317703)
+frame = 5
+
+[node name="@Sprite3D@65781" parent="Grass" unique_id=918621979 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.772, 1.516, 10.273529)
+frame = 7
+
+[node name="@Sprite3D@65782" parent="Grass" unique_id=1195405025 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.979187, 1.516, -28.261353)
+frame = 3
+
+[node name="@Sprite3D@65783" parent="Grass" unique_id=463336100 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.63184, 1.516, -184.23145)
+frame = 3
+
+[node name="@Sprite3D@65784" parent="Grass" unique_id=29407420 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.79892, 1.516, -62.863327)
+frame = 6
+
+[node name="@Sprite3D@65785" parent="Grass" unique_id=2054207052 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.215485, 1.516, 31.892075)
+frame = 5
+
+[node name="@Sprite3D@65786" parent="Grass" unique_id=832210747 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.689682, 1.516, -30.067413)
+
+[node name="@Sprite3D@65787" parent="Grass" unique_id=670068714 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.79454, 1.516, -40.0455)
+frame = 5
+
+[node name="@Sprite3D@65788" parent="Grass" unique_id=234518654 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.897476, 1.516, -19.289917)
+frame = 1
+
+[node name="@Sprite3D@65789" parent="Grass" unique_id=1850468884 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.93513, 1.516, 48.649063)
+frame = 5
+
+[node name="@Sprite3D@65790" parent="Grass" unique_id=260353913 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.0719, 1.516, 68.29465)
+
+[node name="@Sprite3D@65791" parent="Grass" unique_id=192560042 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.03006, 1.516, -78.82356)
+frame = 7
+
+[node name="@Sprite3D@65792" parent="Grass" unique_id=1514023289 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4577484, 1.516, -34.62738)
+frame = 6
+
+[node name="@Sprite3D@65793" parent="Grass" unique_id=1768297707 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.819565, 1.516, -20.798141)
+frame = 3
+
+[node name="@Sprite3D@65794" parent="Grass" unique_id=544081528 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.49632, 1.516, 131.98383)
+frame = 6
+
+[node name="@Sprite3D@65795" parent="Grass" unique_id=1934249393 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.68652, 1.516, -139.55858)
+frame = 4
+
+[node name="@Sprite3D@65796" parent="Grass" unique_id=6711006 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.33777, 1.516, -27.895828)
+frame = 1
+
+[node name="@Sprite3D@65797" parent="Grass" unique_id=691212329 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.18022, 1.516, 29.52745)
+frame = 3
+
+[node name="@Sprite3D@65798" parent="Grass" unique_id=2107173171 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.75154, 1.516, 47.93669)
+frame = 3
+
+[node name="@Sprite3D@65799" parent="Grass" unique_id=834372013 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.980164, 1.516, 21.911652)
+
+[node name="@Sprite3D@65800" parent="Grass" unique_id=237645724 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.80353, 1.516, -140.23705)
+frame = 6
+
+[node name="@Sprite3D@65801" parent="Grass" unique_id=1297751690 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.83807, 1.516, 127.13748)
+frame = 4
+
+[node name="@Sprite3D@65802" parent="Grass" unique_id=2106801302 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.789276, 1.516, 4.4880524)
+frame = 3
+
+[node name="@Sprite3D@65803" parent="Grass" unique_id=474830213 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.16103, 1.516, 27.268723)
+frame = 6
+
+[node name="@Sprite3D@65804" parent="Grass" unique_id=1493905956 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.31104, 1.516, 11.011871)
+frame = 4
+
+[node name="@Sprite3D@65805" parent="Grass" unique_id=1800497893 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.66487, 1.516, -2.4565887)
+frame = 2
+
+[node name="@Sprite3D@65806" parent="Grass" unique_id=1076941189 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.42844, 1.516, -68.4426)
+
+[node name="@Sprite3D@65807" parent="Grass" unique_id=603717438 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.27728, 1.516, -96.19274)
+frame = 5
+
+[node name="@Sprite3D@65808" parent="Grass" unique_id=1121447394 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.773224, 1.516, -4.5944366)
+frame = 3
+
+[node name="@Sprite3D@65809" parent="Grass" unique_id=675250224 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.337265, 1.516, -13.078079)
+
+[node name="@Sprite3D@65810" parent="Grass" unique_id=255726857 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.01393, 1.516, -106.41617)
+frame = 2
+
+[node name="@Sprite3D@65811" parent="Grass" unique_id=619890571 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.6171, 1.516, -91.486305)
+frame = 4
+
+[node name="@Sprite3D@65812" parent="Grass" unique_id=283214342 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.5045, 1.516, 68.45053)
+frame = 6
+
+[node name="@Sprite3D@65813" parent="Grass" unique_id=1933502789 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.24844, 1.516, -162.42828)
+frame = 6
+
+[node name="@Sprite3D@65814" parent="Grass" unique_id=646372064 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.197845, 1.516, -129.29175)
+frame = 2
+
+[node name="@Sprite3D@65815" parent="Grass" unique_id=2089854213 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.77512, 1.516, -66.94125)
+
+[node name="@Sprite3D@65816" parent="Grass" unique_id=824835632 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.05136, 1.516, 69.52698)
+frame = 5
+
+[node name="@Sprite3D@65817" parent="Grass" unique_id=1151537113 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.36417, 1.516, 13.599945)
+frame = 5
+
+[node name="@Sprite3D@65818" parent="Grass" unique_id=160354441 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.108704, 1.516, -39.657944)
+frame = 4
+
+[node name="@Sprite3D@65819" parent="Grass" unique_id=1378202606 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.80106, 1.516, -38.986572)
+frame = 1
+
+[node name="@Sprite3D@65820" parent="Grass" unique_id=1404106530 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.8793, 1.516, -60.438393)
+frame = 2
+
+[node name="@Sprite3D@65821" parent="Grass" unique_id=1439314837 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.48047, 1.516, 21.668518)
+frame = 2
+
+[node name="@Sprite3D@65822" parent="Grass" unique_id=2135043857 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.84546, 1.516, 21.209747)
+frame = 2
+
+[node name="@Sprite3D@65823" parent="Grass" unique_id=1978768105 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.17853, 1.516, -49.102966)
+frame = 1
+
+[node name="@Sprite3D@65824" parent="Grass" unique_id=1094439458 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.56189, 1.516, 34.76454)
+frame = 2
+
+[node name="@Sprite3D@65825" parent="Grass" unique_id=1917303430 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.040405, 1.516, -110.99534)
+frame = 6
+
+[node name="@Sprite3D@65826" parent="Grass" unique_id=1617939851 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.03907, 1.516, 42.08281)
+frame = 3
+
+[node name="@Sprite3D@65827" parent="Grass" unique_id=1315309364 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.53839, 1.516, -77.76551)
+frame = 3
+
+[node name="@Sprite3D@65828" parent="Grass" unique_id=364381243 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.55246, 1.516, 8.138687)
+frame = 2
+
+[node name="@Sprite3D@65829" parent="Grass" unique_id=622329360 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.77975, 1.516, 101.35394)
+frame = 3
+
+[node name="@Sprite3D@65830" parent="Grass" unique_id=1757180831 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154.01791, 1.516, -7.37883)
+frame = 5
+
+[node name="@Sprite3D@65831" parent="Grass" unique_id=638948426 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.37451, 1.516, 22.28189)
+frame = 3
+
+[node name="@Sprite3D@65832" parent="Grass" unique_id=1911461250 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.075714, 1.516, -105.22469)
+frame = 1
+
+[node name="@Sprite3D@65833" parent="Grass" unique_id=135151636 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.84937, 1.516, -99.998276)
+frame = 4
+
+[node name="@Sprite3D@65834" parent="Grass" unique_id=1691033882 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.47255, 1.516, 29.248611)
+frame = 1
+
+[node name="@Sprite3D@65835" parent="Grass" unique_id=2057413903 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.69821, 1.516, 54.66327)
+frame = 1
+
+[node name="@Sprite3D@65836" parent="Grass" unique_id=41860905 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.402344, 1.516, -97.547615)
+frame = 3
+
+[node name="@Sprite3D@65837" parent="Grass" unique_id=160489163 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.44492, 1.516, 76.055725)
+frame = 4
+
+[node name="@Sprite3D@65838" parent="Grass" unique_id=1825650618 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.65308, 1.516, -55.65712)
+
+[node name="@Sprite3D@65839" parent="Grass" unique_id=2094724657 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.4278, 1.516, -39.93335)
+frame = 4
+
+[node name="@Sprite3D@65840" parent="Grass" unique_id=993228029 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.90972, 1.516, 90.289276)
+frame = 4
+
+[node name="@Sprite3D@65841" parent="Grass" unique_id=1347306239 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.71515, 1.516, -69.72489)
+frame = 1
+
+[node name="@Sprite3D@65842" parent="Grass" unique_id=488457587 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.08357, 1.516, -38.45131)
+frame = 4
+
+[node name="@Sprite3D@65843" parent="Grass" unique_id=517796123 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.27948, 1.516, 65.52396)
+frame = 3
+
+[node name="@Sprite3D@65844" parent="Grass" unique_id=1733208774 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.15121, 1.516, -130.63696)
+frame = 3
+
+[node name="@Sprite3D@65845" parent="Grass" unique_id=324854827 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.41974, 1.516, -76.304436)
+frame = 1
+
+[node name="@Sprite3D@65846" parent="Grass" unique_id=731576412 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.78098, 1.516, -59.326538)
+frame = 1
+
+[node name="@Sprite3D@65847" parent="Grass" unique_id=607817144 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.24065, 1.516, -48.454346)
+frame = 2
+
+[node name="@Sprite3D@65848" parent="Grass" unique_id=1118679264 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.064651, 1.516, -83.05087)
+frame = 1
+
+[node name="@Sprite3D@65849" parent="Grass" unique_id=2075870094 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.15599, 1.516, -56.52556)
+
+[node name="@Sprite3D@65850" parent="Grass" unique_id=1208776427 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.29437, 1.516, 17.666183)
+frame = 7
+
+[node name="@Sprite3D@65851" parent="Grass" unique_id=1369309774 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.4314, 1.516, -158.7586)
+frame = 6
+
+[node name="@Sprite3D@65852" parent="Grass" unique_id=763566594 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -135.20116, 1.516, -62.225708)
+frame = 3
+
+[node name="@Sprite3D@65853" parent="Grass" unique_id=519493716 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.062042, 1.516, -41.218246)
+frame = 1
+
+[node name="@Sprite3D@65854" parent="Grass" unique_id=1263111989 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.24988, 1.516, -164.37274)
+
+[node name="@Sprite3D@65855" parent="Grass" unique_id=1165646101 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.63148, 1.516, 77.34515)
+frame = 2
+
+[node name="@Sprite3D@65856" parent="Grass" unique_id=1215996760 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.9147, 1.516, -114.612946)
+frame = 7
+
+[node name="@Sprite3D@65857" parent="Grass" unique_id=77631198 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.10101, 1.516, -70.91404)
+frame = 5
+
+[node name="@Sprite3D@65858" parent="Grass" unique_id=88457235 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.11115, 1.516, -182.06592)
+
+[node name="@Sprite3D@65859" parent="Grass" unique_id=962790243 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.48575, 1.516, -135.39278)
+frame = 7
+
+[node name="@Sprite3D@65860" parent="Grass" unique_id=2097619948 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.860031, 1.516, -85.8767)
+
+[node name="@Sprite3D@65861" parent="Grass" unique_id=783514814 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.66417, 1.516, 6.5668945)
+frame = 5
+
+[node name="@Sprite3D@65862" parent="Grass" unique_id=1905520450 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.05435, 1.516, -32.127853)
+
+[node name="@Sprite3D@65863" parent="Grass" unique_id=442166498 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.28491, 1.516, -88.96774)
+frame = 4
+
+[node name="@Sprite3D@65864" parent="Grass" unique_id=1494025635 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.88605, 1.516, -167.29048)
+frame = 4
+
+[node name="@Sprite3D@65865" parent="Grass" unique_id=2039333928 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -148.97588, 1.516, -5.188324)
+frame = 6
+
+[node name="@Sprite3D@65866" parent="Grass" unique_id=573143 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.34866, 1.516, -84.489944)
+frame = 2
+
+[node name="@Sprite3D@65867" parent="Grass" unique_id=363003006 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.24025, 1.516, -88.13524)
+frame = 5
+
+[node name="@Sprite3D@65868" parent="Grass" unique_id=461037361 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.15048, 1.516, -20.615433)
+frame = 1
+
+[node name="@Sprite3D@65869" parent="Grass" unique_id=2002358635 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115.24716, 1.516, 100.00662)
+frame = 4
+
+[node name="@Sprite3D@65870" parent="Grass" unique_id=236397381 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.455536, 1.516, -6.3618927)
+
+[node name="@Sprite3D@65871" parent="Grass" unique_id=367991541 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.11882, 1.516, 12.159821)
+
+[node name="@Sprite3D@65872" parent="Grass" unique_id=1909506546 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.50122, 1.516, -83.68528)
+frame = 6
+
+[node name="@Sprite3D@65873" parent="Grass" unique_id=1773521988 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146.40775, 1.516, -79.92051)
+frame = 5
+
+[node name="@Sprite3D@65874" parent="Grass" unique_id=1080576287 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.296204, 1.516, -16.21875)
+frame = 6
+
+[node name="@Sprite3D@65875" parent="Grass" unique_id=850601899 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.36569, 1.516, -130.78448)
+frame = 1
+
+[node name="@Sprite3D@65876" parent="Grass" unique_id=1949906358 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.36664, 1.516, -163.60785)
+frame = 6
+
+[node name="@Sprite3D@65877" parent="Grass" unique_id=2059716991 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.61846, 1.516, 56.576187)
+frame = 1
+
+[node name="@Sprite3D@65878" parent="Grass" unique_id=774125127 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.20898, 1.516, -0.5748596)
+frame = 7
+
+[node name="@Sprite3D@65879" parent="Grass" unique_id=256408008 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.95743, 1.516, 4.2131195)
+frame = 5
+
+[node name="@Sprite3D@65880" parent="Grass" unique_id=2141097787 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.56067, 1.516, -13.030746)
+frame = 5
+
+[node name="@Sprite3D@65881" parent="Grass" unique_id=834203107 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.285, 1.516, -75.63766)
+frame = 3
+
+[node name="@Sprite3D@65882" parent="Grass" unique_id=759445735 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.313965, 1.516, -61.379684)
+frame = 2
+
+[node name="@Sprite3D@65883" parent="Grass" unique_id=741247802 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.654175, 1.516, -40.481842)
+frame = 2
+
+[node name="@Sprite3D@65884" parent="Grass" unique_id=821223633 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.4639, 1.516, -43.437515)
+frame = 4
+
+[node name="@Sprite3D@65885" parent="Grass" unique_id=730327337 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.198364, 1.516, -2.6078033)
+frame = 7
+
+[node name="@Sprite3D@65886" parent="Grass" unique_id=810241370 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.54324, 1.516, -113.298004)
+frame = 1
+
+[node name="@Sprite3D@65887" parent="Grass" unique_id=1978969903 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.20628, 1.516, 63.72386)
+frame = 7
+
+[node name="@Sprite3D@65888" parent="Grass" unique_id=711980542 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115.8731, 1.516, -53.238403)
+frame = 7
+
+[node name="@Sprite3D@65889" parent="Grass" unique_id=1883338351 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.54428, 1.516, -83.621765)
+frame = 4
+
+[node name="@Sprite3D@65890" parent="Grass" unique_id=1363862206 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.10446, 1.516, -7.0854187)
+frame = 7
+
+[node name="@Sprite3D@65891" parent="Grass" unique_id=1072731302 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.936, 1.516, 81.19995)
+frame = 3
+
+[node name="@Sprite3D@65892" parent="Grass" unique_id=1429752690 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.969498, 1.516, 5.2558746)
+frame = 2
+
+[node name="@Sprite3D@65893" parent="Grass" unique_id=1781760009 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.671906, 1.516, -132.1887)
+frame = 7
+
+[node name="@Sprite3D@65894" parent="Grass" unique_id=59187177 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.03682, 1.516, 126.060486)
+
+[node name="@Sprite3D@65895" parent="Grass" unique_id=390201664 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.86267, 1.516, -55.380157)
+frame = 2
+
+[node name="@Sprite3D@65896" parent="Grass" unique_id=1299495746 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.731598, 1.516, 27.51947)
+frame = 6
+
+[node name="@Sprite3D@65897" parent="Grass" unique_id=905364911 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.35202, 1.516, -121.08336)
+frame = 2
+
+[node name="@Sprite3D@65898" parent="Grass" unique_id=110071312 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.240265, 1.516, -21.939224)
+frame = 5
+
+[node name="@Sprite3D@65899" parent="Grass" unique_id=331133015 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.09311, 1.516, -67.39416)
+frame = 4
+
+[node name="@Sprite3D@65900" parent="Grass" unique_id=11160405 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.56448, 1.516, -53.010056)
+frame = 3
+
+[node name="@Sprite3D@65901" parent="Grass" unique_id=1842114818 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.35, 1.516, -53.104553)
+frame = 5
+
+[node name="@Sprite3D@65902" parent="Grass" unique_id=1409279230 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.401184, 1.516, -94.072975)
+frame = 1
+
+[node name="@Sprite3D@65903" parent="Grass" unique_id=365711663 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -175.91165, 1.516, 66.28366)
+frame = 2
+
+[node name="@Sprite3D@65904" parent="Grass" unique_id=1331339162 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.299606, 1.516, -56.445328)
+frame = 7
+
+[node name="@Sprite3D@65905" parent="Grass" unique_id=911386933 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.21573, 1.516, 52.69072)
+frame = 6
+
+[node name="@Sprite3D@65906" parent="Grass" unique_id=1015765463 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.85849, 1.516, 69.10669)
+frame = 7
+
+[node name="@Sprite3D@65907" parent="Grass" unique_id=1629325100 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.85126, 1.516, -64.21489)
+
+[node name="@Sprite3D@65908" parent="Grass" unique_id=1824716827 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166.94876, 1.516, 57.233337)
+
+[node name="@Sprite3D@65909" parent="Grass" unique_id=1291584772 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -182.2403, 1.516, -120.98491)
+frame = 4
+
+[node name="@Sprite3D@65910" parent="Grass" unique_id=564036132 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.14346, 1.516, -156.72186)
+frame = 7
+
+[node name="@Sprite3D@65911" parent="Grass" unique_id=352703440 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115.99974, 1.516, -36.299088)
+frame = 3
+
+[node name="@Sprite3D@65912" parent="Grass" unique_id=1165335150 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.9877, 1.516, -72.13339)
+frame = 7
+
+[node name="@Sprite3D@65913" parent="Grass" unique_id=383627133 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.36467, 1.516, 24.72528)
+frame = 2
+
+[node name="@Sprite3D@65914" parent="Grass" unique_id=334262484 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.928406, 1.516, -72.55737)
+frame = 2
+
+[node name="@Sprite3D@65915" parent="Grass" unique_id=134633843 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.26328, 1.516, -81.59358)
+frame = 5
+
+[node name="@Sprite3D@65916" parent="Grass" unique_id=433272989 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.35532, 1.516, -23.715942)
+frame = 5
+
+[node name="@Sprite3D@65917" parent="Grass" unique_id=1740694200 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.57612, 1.516, 108.303406)
+frame = 1
+
+[node name="@Sprite3D@65918" parent="Grass" unique_id=1332158476 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.100204, 1.516, 62.70343)
+frame = 7
+
+[node name="@Sprite3D@65919" parent="Grass" unique_id=1645561716 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.03702, 1.516, -177.78722)
+
+[node name="@Sprite3D@65920" parent="Grass" unique_id=1005773164 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.977478, 1.516, -51.51326)
+frame = 2
+
+[node name="@Sprite3D@65921" parent="Grass" unique_id=1158913914 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.8472, 1.516, -10.185745)
+frame = 6
+
+[node name="@Sprite3D@65922" parent="Grass" unique_id=484716919 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.5211, 1.516, 69.87271)
+frame = 3
+
+[node name="@Sprite3D@65923" parent="Grass" unique_id=530655235 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.929886, 1.516, -28.676697)
+frame = 4
+
+[node name="@Sprite3D@65924" parent="Grass" unique_id=1872258346 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.29346, 1.516, -91.106255)
+frame = 4
+
+[node name="@Sprite3D@65925" parent="Grass" unique_id=1265363079 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.28816, 1.516, 124.720825)
+frame = 4
+
+[node name="@Sprite3D@65926" parent="Grass" unique_id=1333043938 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.53598, 1.516, -109.47714)
+frame = 3
+
+[node name="@Sprite3D@65927" parent="Grass" unique_id=1606249788 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.5535, 1.516, 37.343384)
+frame = 5
+
+[node name="@Sprite3D@65928" parent="Grass" unique_id=124943666 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.717896, 1.516, -88.2608)
+frame = 3
+
+[node name="@Sprite3D@65929" parent="Grass" unique_id=752256358 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.04846, 1.516, 125.71582)
+frame = 4
+
+[node name="@Sprite3D@65930" parent="Grass" unique_id=929897682 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.971954, 1.516, 6.7914886)
+frame = 2
+
+[node name="@Sprite3D@65931" parent="Grass" unique_id=920985490 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.3114, 1.516, 41.00357)
+frame = 4
+
+[node name="@Sprite3D@65932" parent="Grass" unique_id=1755969257 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.64886, 1.516, 29.805618)
+frame = 7
+
+[node name="@Sprite3D@65933" parent="Grass" unique_id=466884326 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166.86296, 1.516, -63.429558)
+frame = 1
+
+[node name="@Sprite3D@65934" parent="Grass" unique_id=2050175933 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146.5353, 1.516, 7.402115)
+frame = 5
+
+[node name="@Sprite3D@65935" parent="Grass" unique_id=884219067 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -135.97493, 1.516, 38.762375)
+frame = 2
+
+[node name="@Sprite3D@65936" parent="Grass" unique_id=927211567 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.27637, 1.516, 5.8819733)
+frame = 4
+
+[node name="@Sprite3D@65937" parent="Grass" unique_id=1576988833 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.306107, 1.516, -61.20813)
+frame = 7
+
+[node name="@Sprite3D@65938" parent="Grass" unique_id=864510237 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.11908, 1.516, -6.4591064)
+frame = 5
+
+[node name="@Sprite3D@65939" parent="Grass" unique_id=1439117356 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.07715, 1.516, -59.526016)
+frame = 4
+
+[node name="@Sprite3D@65940" parent="Grass" unique_id=1890713131 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.0788, 1.516, -144.44168)
+
+[node name="@Sprite3D@65941" parent="Grass" unique_id=5501719 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.5733, 1.516, -139.82002)
+frame = 2
+
+[node name="@Sprite3D@65942" parent="Grass" unique_id=286291722 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.00781, 1.516, 60.77385)
+frame = 6
+
+[node name="@Sprite3D@65943" parent="Grass" unique_id=973218195 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.60193, 1.516, -105.095634)
+frame = 4
+
+[node name="@Sprite3D@65944" parent="Grass" unique_id=1234620052 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.84763, 1.516, -12.197662)
+
+[node name="@Sprite3D@65945" parent="Grass" unique_id=1623237985 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.4523, 1.516, 69.44702)
+frame = 3
+
+[node name="@Sprite3D@65946" parent="Grass" unique_id=336057371 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.054474, 1.516, -52.852707)
+frame = 2
+
+[node name="@Sprite3D@65947" parent="Grass" unique_id=1229681152 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.54503, 1.516, -12.387604)
+frame = 6
+
+[node name="@Sprite3D@65948" parent="Grass" unique_id=1112550892 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.59291, 1.516, -108.43854)
+frame = 5
+
+[node name="@Sprite3D@65949" parent="Grass" unique_id=1210666323 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.31578, 1.516, -25.796509)
+frame = 1
+
+[node name="@Sprite3D@65950" parent="Grass" unique_id=347208914 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -123.3376, 1.516, -20.49672)
+frame = 7
+
+[node name="@Sprite3D@65951" parent="Grass" unique_id=164320439 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.50174, 1.516, -81.42936)
+frame = 3
+
+[node name="@Sprite3D@65952" parent="Grass" unique_id=1394518214 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.903206, 1.516, 75.525116)
+frame = 1
+
+[node name="@Sprite3D@65953" parent="Grass" unique_id=322887937 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.6176, 1.516, -16.3667)
+frame = 6
+
+[node name="@Sprite3D@65954" parent="Grass" unique_id=949442554 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.45924, 1.516, -59.354553)
+
+[node name="@Sprite3D@65955" parent="Grass" unique_id=120574720 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.31131, 1.516, -24.858963)
+frame = 6
+
+[node name="@Sprite3D@65956" parent="Grass" unique_id=1178252797 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.85875, 1.516, 60.294647)
+frame = 5
+
+[node name="@Sprite3D@65957" parent="Grass" unique_id=1952545559 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154.02171, 1.516, 44.041977)
+frame = 7
+
+[node name="@Sprite3D@65958" parent="Grass" unique_id=1050673114 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.1386, 1.516, -114.53128)
+frame = 7
+
+[node name="@Sprite3D@65959" parent="Grass" unique_id=1501878981 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.111908, 1.516, -44.782974)
+frame = 1
+
+[node name="@Sprite3D@65960" parent="Grass" unique_id=198687161 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.647034, 1.516, -3.5600586)
+frame = 1
+
+[node name="@Sprite3D@65961" parent="Grass" unique_id=1084931934 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.01511, 1.516, -110.59984)
+frame = 5
+
+[node name="@Sprite3D@65962" parent="Grass" unique_id=1552301451 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.19244, 1.516, 2.9506378)
+frame = 6
+
+[node name="@Sprite3D@65963" parent="Grass" unique_id=168506482 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.35349, 1.516, -88.40008)
+frame = 7
+
+[node name="@Sprite3D@65964" parent="Grass" unique_id=436748551 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.92099, 1.516, 33.81282)
+frame = 3
+
+[node name="@Sprite3D@65965" parent="Grass" unique_id=1785185376 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.21674, 1.516, 5.1944275)
+
+[node name="@Sprite3D@65966" parent="Grass" unique_id=471784698 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.9183, 1.516, -126.67135)
+frame = 4
+
+[node name="@Sprite3D@65967" parent="Grass" unique_id=54605813 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.32169, 1.516, -24.974365)
+frame = 3
+
+[node name="@Sprite3D@65968" parent="Grass" unique_id=217419065 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.1821, 1.516, -147.43297)
+frame = 7
+
+[node name="@Sprite3D@65969" parent="Grass" unique_id=1122635819 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.0006, 1.516, -59.728134)
+frame = 1
+
+[node name="@Sprite3D@65970" parent="Grass" unique_id=202442792 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.306274, 1.516, 74.24191)
+frame = 6
+
+[node name="@Sprite3D@65971" parent="Grass" unique_id=1196959194 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.28, 1.516, -1.321518)
+frame = 1
+
+[node name="@Sprite3D@65972" parent="Grass" unique_id=20670712 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.77695, 1.516, -142.72714)
+frame = 2
+
+[node name="@Sprite3D@65973" parent="Grass" unique_id=93098284 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.868263, 1.516, 14.09639)
+frame = 4
+
+[node name="@Sprite3D@65974" parent="Grass" unique_id=188309235 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.8339, 1.516, -77.82399)
+frame = 1
+
+[node name="@Sprite3D@65975" parent="Grass" unique_id=1074781865 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.81845, 1.516, 55.296356)
+frame = 4
+
+[node name="@Sprite3D@65976" parent="Grass" unique_id=1666637586 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.20956, 1.516, -17.359283)
+frame = 7
+
+[node name="@Sprite3D@65977" parent="Grass" unique_id=17373568 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.233215, 1.516, -70.74271)
+frame = 7
+
+[node name="@Sprite3D@65978" parent="Grass" unique_id=755206588 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.055145, 1.516, 19.06984)
+frame = 6
+
+[node name="@Sprite3D@65979" parent="Grass" unique_id=1529855682 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.75356, 1.516, 60.824707)
+frame = 1
+
+[node name="@Sprite3D@65980" parent="Grass" unique_id=1913045318 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.84882, 1.516, -69.82368)
+frame = 1
+
+[node name="@Sprite3D@65981" parent="Grass" unique_id=952069134 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.48752, 1.516, -40.05284)
+frame = 4
+
+[node name="@Sprite3D@65982" parent="Grass" unique_id=1439798670 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.83717, 1.516, -60.79213)
+frame = 2
+
+[node name="@Sprite3D@65983" parent="Grass" unique_id=1485840583 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.25055, 1.516, 31.29451)
+frame = 7
+
+[node name="@Sprite3D@65984" parent="Grass" unique_id=386744698 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.82864, 1.516, -19.37471)
+frame = 5
+
+[node name="@Sprite3D@65985" parent="Grass" unique_id=394611523 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.84805, 1.516, -71.840965)
+frame = 5
+
+[node name="@Sprite3D@65986" parent="Grass" unique_id=1960646841 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.79657, 1.516, -27.640717)
+frame = 6
+
+[node name="@Sprite3D@65987" parent="Grass" unique_id=1285130326 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.24615, 1.516, -170.44876)
+frame = 6
+
+[node name="@Sprite3D@65988" parent="Grass" unique_id=1236844323 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.78668, 1.516, -46.0903)
+frame = 4
+
+[node name="@Sprite3D@65989" parent="Grass" unique_id=1335112756 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.60342, 1.516, -18.886017)
+frame = 3
+
+[node name="@Sprite3D@65990" parent="Grass" unique_id=42373360 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.010254, 1.516, -49.78528)
+frame = 5
+
+[node name="@Sprite3D@65991" parent="Grass" unique_id=1199565370 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1040192, 1.516, -59.179703)
+frame = 6
+
+[node name="@Sprite3D@65992" parent="Grass" unique_id=560271940 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.93024, 1.516, 8.691147)
+frame = 7
+
+[node name="@Sprite3D@65993" parent="Grass" unique_id=1211346645 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.12312, 1.516, 82.70441)
+frame = 5
+
+[node name="@Sprite3D@65994" parent="Grass" unique_id=1600681045 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.85428, 1.516, -7.339798)
+frame = 5
+
+[node name="@Sprite3D@65995" parent="Grass" unique_id=445537403 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.65137, 1.516, 3.9358063)
+frame = 1
+
+[node name="@Sprite3D@65996" parent="Grass" unique_id=9524857 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.38016, 1.516, -41.40854)
+frame = 2
+
+[node name="@Sprite3D@65997" parent="Grass" unique_id=1563889782 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.79213, 1.516, 5.176956)
+frame = 3
+
+[node name="@Sprite3D@65998" parent="Grass" unique_id=2126971670 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.81973, 1.516, 47.12442)
+frame = 3
+
+[node name="@Sprite3D@65999" parent="Grass" unique_id=1064364707 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.01294, 1.516, 51.008392)
+frame = 6
+
+[node name="@Sprite3D@66000" parent="Grass" unique_id=845823902 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.545746, 1.516, -77.92724)
+frame = 7
+
+[node name="@Sprite3D@66001" parent="Grass" unique_id=1316297939 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.35447, 1.516, 77.71411)
+frame = 2
+
+[node name="@Sprite3D@66002" parent="Grass" unique_id=1933742669 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.53003, 1.516, -52.812515)
+
+[node name="@Sprite3D@66003" parent="Grass" unique_id=1737233426 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.73709, 1.516, -25.221878)
+
+[node name="@Sprite3D@66004" parent="Grass" unique_id=2144319378 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.94278, 1.516, -60.464615)
+frame = 4
+
+[node name="@Sprite3D@66005" parent="Grass" unique_id=296508318 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.35419, 1.516, 84.49136)
+frame = 1
+
+[node name="@Sprite3D@66006" parent="Grass" unique_id=933481135 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.033966, 1.516, -22.443436)
+frame = 4
+
+[node name="@Sprite3D@66007" parent="Grass" unique_id=824551726 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166.25568, 1.516, 50.426468)
+frame = 1
+
+[node name="@Sprite3D@66008" parent="Grass" unique_id=1486927737 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.728516, 1.516, 81.951416)
+frame = 2
+
+[node name="@Sprite3D@66009" parent="Grass" unique_id=1078514482 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.784424, 1.516, -41.145416)
+frame = 4
+
+[node name="@Sprite3D@66010" parent="Grass" unique_id=1199477404 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.402191, 1.516, -25.104584)
+frame = 3
+
+[node name="@Sprite3D@66011" parent="Grass" unique_id=185464243 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.06859, 1.516, -55.79651)
+frame = 7
+
+[node name="@Sprite3D@66012" parent="Grass" unique_id=1178185866 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.54044, 1.516, -159.42853)
+frame = 5
+
+[node name="@Sprite3D@66013" parent="Grass" unique_id=187709992 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.63333, 1.516, -125.126526)
+frame = 2
+
+[node name="@Sprite3D@66014" parent="Grass" unique_id=1803743949 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.62482, 1.516, -114.85398)
+frame = 4
+
+[node name="@Sprite3D@66015" parent="Grass" unique_id=1398878056 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.49423, 1.516, -25.34996)
+frame = 5
+
+[node name="@Sprite3D@66016" parent="Grass" unique_id=1561489664 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.47675, 1.516, -7.9539185)
+frame = 1
+
+[node name="@Sprite3D@66017" parent="Grass" unique_id=1146762757 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.694, 1.516, -46.391342)
+frame = 3
+
+[node name="@Sprite3D@66018" parent="Grass" unique_id=215134937 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.44056, 1.516, 36.659622)
+frame = 6
+
+[node name="@Sprite3D@66019" parent="Grass" unique_id=1921648430 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.30817, 1.516, -179.8146)
+frame = 7
+
+[node name="@Sprite3D@66020" parent="Grass" unique_id=1747890254 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.485466, 1.516, 110.898865)
+frame = 7
+
+[node name="@Sprite3D@66021" parent="Grass" unique_id=1666477075 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.713936, 1.516, 38.78195)
+frame = 2
+
+[node name="@Sprite3D@66022" parent="Grass" unique_id=600545935 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.4611, 1.516, 45.997498)
+frame = 1
+
+[node name="@Sprite3D@66023" parent="Grass" unique_id=38920795 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.40825, 1.516, -33.854156)
+frame = 7
+
+[node name="@Sprite3D@66024" parent="Grass" unique_id=1302028055 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115.51829, 1.516, 57.038376)
+frame = 6
+
+[node name="@Sprite3D@66025" parent="Grass" unique_id=1217004141 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.11035, 1.516, -4.13031)
+
+[node name="@Sprite3D@66026" parent="Grass" unique_id=214484636 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.44256, 1.516, 76.5383)
+frame = 6
+
+[node name="@Sprite3D@66027" parent="Grass" unique_id=1411597438 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.49023, 1.516, -35.12082)
+frame = 3
+
+[node name="@Sprite3D@66028" parent="Grass" unique_id=1948075650 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.62473, 1.516, -70.665535)
+frame = 6
+
+[node name="@Sprite3D@66029" parent="Grass" unique_id=1617600003 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.34798, 1.516, -83.01717)
+frame = 6
+
+[node name="@Sprite3D@66030" parent="Grass" unique_id=577496825 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.46286, 1.516, 73.073425)
+frame = 1
+
+[node name="@Sprite3D@66031" parent="Grass" unique_id=1994123921 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.06636, 1.516, -57.41658)
+frame = 4
+
+[node name="@Sprite3D@66032" parent="Grass" unique_id=1636013162 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.97547, 1.516, 85.19708)
+frame = 7
+
+[node name="@Sprite3D@66033" parent="Grass" unique_id=801155851 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.96878, 1.516, 38.140457)
+frame = 2
+
+[node name="@Sprite3D@66034" parent="Grass" unique_id=853398552 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120.14238, 1.516, 17.65474)
+frame = 2
+
+[node name="@Sprite3D@66035" parent="Grass" unique_id=177391270 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7539673, 1.516, -23.252121)
+frame = 2
+
+[node name="@Sprite3D@66036" parent="Grass" unique_id=1154501898 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.0547, 1.516, 116.31229)
+frame = 4
+
+[node name="@Sprite3D@66037" parent="Grass" unique_id=1891857455 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.21881, 1.516, -23.294083)
+frame = 6
+
+[node name="@Sprite3D@66038" parent="Grass" unique_id=478412979 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.17676, 1.516, 50.93068)
+frame = 7
+
+[node name="@Sprite3D@66039" parent="Grass" unique_id=1265655513 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.04077, 1.516, -85.36717)
+frame = 5
+
+[node name="@Sprite3D@66040" parent="Grass" unique_id=362353555 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.628685, 1.516, 2.815384)
+frame = 6
+
+[node name="@Sprite3D@66041" parent="Grass" unique_id=771604841 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.68701, 1.516, -180.047)
+frame = 1
+
+[node name="@Sprite3D@66042" parent="Grass" unique_id=61152764 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.44162, 1.516, -84.99428)
+frame = 3
+
+[node name="@Sprite3D@66043" parent="Grass" unique_id=975247516 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.612946, 1.516, -11.593597)
+frame = 3
+
+[node name="@Sprite3D@66044" parent="Grass" unique_id=1150482809 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.424355, 1.516, 20.990433)
+frame = 6
+
+[node name="@Sprite3D@66045" parent="Grass" unique_id=1285940956 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.976303, 1.516, -39.5372)
+frame = 2
+
+[node name="@Sprite3D@66046" parent="Grass" unique_id=1808606754 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.257965, 1.516, -123.022)
+frame = 4
+
+[node name="@Sprite3D@66047" parent="Grass" unique_id=307032553 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.98718, 1.516, 3.7519684)
+frame = 1
+
+[node name="@Sprite3D@66048" parent="Grass" unique_id=1805176313 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.94186, 1.516, -82.16343)
+frame = 1
+
+[node name="@Sprite3D@66049" parent="Grass" unique_id=792703210 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.709946, 1.516, -53.97249)
+frame = 7
+
+[node name="@Sprite3D@66050" parent="Grass" unique_id=1345076560 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.44852, 1.516, -132.21434)
+frame = 7
+
+[node name="@Sprite3D@66051" parent="Grass" unique_id=168726963 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.73195, 1.516, -87.24125)
+frame = 5
+
+[node name="@Sprite3D@66052" parent="Grass" unique_id=1476108156 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.57448, 1.516, 18.515717)
+frame = 2
+
+[node name="@Sprite3D@66053" parent="Grass" unique_id=351977898 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.14093, 1.516, -83.22414)
+frame = 5
+
+[node name="@Sprite3D@66054" parent="Grass" unique_id=1810593924 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.94523, 1.516, -44.269043)
+frame = 6
+
+[node name="@Sprite3D@66055" parent="Grass" unique_id=1833462809 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.636734, 1.516, -10.354507)
+frame = 7
+
+[node name="@Sprite3D@66056" parent="Grass" unique_id=1613837984 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.44183, 1.516, -84.10985)
+frame = 3
+
+[node name="@Sprite3D@66057" parent="Grass" unique_id=1512875446 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.14905, 1.516, -69.27782)
+frame = 3
+
+[node name="@Sprite3D@66058" parent="Grass" unique_id=119293022 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.05455, 1.516, -83.53046)
+frame = 6
+
+[node name="@Sprite3D@66059" parent="Grass" unique_id=97442345 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.89948, 1.516, 6.5878906)
+frame = 2
+
+[node name="@Sprite3D@66060" parent="Grass" unique_id=1954679433 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184.41666, 1.516, 23.69899)
+frame = 6
+
+[node name="@Sprite3D@66061" parent="Grass" unique_id=858885756 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.60382, 1.516, 4.226776)
+frame = 4
+
+[node name="@Sprite3D@66062" parent="Grass" unique_id=2001307555 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.48471, 1.516, -18.399353)
+frame = 3
+
+[node name="@Sprite3D@66063" parent="Grass" unique_id=1116790759 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.88571, 1.516, -72.76041)
+frame = 4
+
+[node name="@Sprite3D@66064" parent="Grass" unique_id=475954579 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.130554, 1.516, -36.256577)
+frame = 2
+
+[node name="@Sprite3D@66065" parent="Grass" unique_id=333434890 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.4657, 1.516, -143.90219)
+frame = 5
+
+[node name="@Sprite3D@66066" parent="Grass" unique_id=1534845344 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.19504, 1.516, -15.417145)
+frame = 4
+
+[node name="@Sprite3D@66067" parent="Grass" unique_id=850588063 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.457123, 1.516, -32.053207)
+frame = 1
+
+[node name="@Sprite3D@66068" parent="Grass" unique_id=625953258 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.133957, 1.516, -128.82465)
+frame = 1
+
+[node name="@Sprite3D@66069" parent="Grass" unique_id=946611512 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.52194, 1.516, -25.767395)
+frame = 1
+
+[node name="@Sprite3D@66070" parent="Grass" unique_id=2099138241 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.51197, 1.516, -31.16594)
+frame = 6
+
+[node name="@Sprite3D@66071" parent="Grass" unique_id=511630806 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.195435, 1.516, -147.42705)
+frame = 7
+
+[node name="@Sprite3D@66072" parent="Grass" unique_id=1258928346 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.36176, 1.516, -32.163467)
+
+[node name="@Sprite3D@66073" parent="Grass" unique_id=2033666302 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.2761, 1.516, -14.961502)
+frame = 7
+
+[node name="@Sprite3D@66074" parent="Grass" unique_id=1251594429 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.52095, 1.516, -68.76491)
+frame = 2
+
+[node name="@Sprite3D@66075" parent="Grass" unique_id=560887794 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.235397, 1.516, -93.05511)
+frame = 2
+
+[node name="@Sprite3D@66076" parent="Grass" unique_id=690619380 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.22449, 1.516, -7.9173584)
+frame = 2
+
+[node name="@Sprite3D@66077" parent="Grass" unique_id=1121910904 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.79883, 1.516, -59.291153)
+frame = 3
+
+[node name="@Sprite3D@66078" parent="Grass" unique_id=353354108 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.41614, 1.516, 98.7283)
+
+[node name="@Sprite3D@66079" parent="Grass" unique_id=1144472043 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -151.11281, 1.516, 21.87764)
+frame = 5
+
+[node name="@Sprite3D@66080" parent="Grass" unique_id=1043491356 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.96385, 1.516, 40.974625)
+frame = 4
+
+[node name="@Sprite3D@66081" parent="Grass" unique_id=1518944683 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.44321, 1.516, 0.069381714)
+frame = 5
+
+[node name="@Sprite3D@66082" parent="Grass" unique_id=1112375116 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.660164, 1.516, 86.570526)
+frame = 1
+
+[node name="@Sprite3D@66083" parent="Grass" unique_id=426901074 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.5589, 1.516, -28.32454)
+frame = 3
+
+[node name="@Sprite3D@66084" parent="Grass" unique_id=1281412464 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.415436, 1.516, -6.7684937)
+frame = 3
+
+[node name="@Sprite3D@66085" parent="Grass" unique_id=192261938 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.38852, 1.516, -22.238129)
+frame = 7
+
+[node name="@Sprite3D@66086" parent="Grass" unique_id=1524089737 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178.09518, 1.516, 31.802933)
+frame = 6
+
+[node name="@Sprite3D@66087" parent="Grass" unique_id=1205769737 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.050278, 1.516, -101.55904)
+
+[node name="@Sprite3D@66088" parent="Grass" unique_id=459063850 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179.48586, 1.516, -8.662994)
+frame = 6
+
+[node name="@Sprite3D@66089" parent="Grass" unique_id=978695887 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.86203, 1.516, 54.066788)
+frame = 5
+
+[node name="@Sprite3D@66090" parent="Grass" unique_id=1783699866 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.99469, 1.516, -118.89378)
+frame = 5
+
+[node name="@Sprite3D@66091" parent="Grass" unique_id=1640398819 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.22385, 1.516, 9.684265)
+frame = 5
+
+[node name="@Sprite3D@66092" parent="Grass" unique_id=1478165827 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2591095, 1.516, -29.443207)
+frame = 5
+
+[node name="@Sprite3D@66093" parent="Grass" unique_id=236094827 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.35614, 1.516, -24.320267)
+frame = 3
+
+[node name="@Sprite3D@66094" parent="Grass" unique_id=866304953 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.79805, 1.516, -67.28669)
+frame = 3
+
+[node name="@Sprite3D@66095" parent="Grass" unique_id=65184913 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.22836, 1.516, 72.85614)
+frame = 3
+
+[node name="@Sprite3D@66096" parent="Grass" unique_id=1359211682 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.62521, 1.516, -44.139786)
+frame = 1
+
+[node name="@Sprite3D@66097" parent="Grass" unique_id=1628573748 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.26407, 1.516, -74.85556)
+frame = 2
+
+[node name="@Sprite3D@66098" parent="Grass" unique_id=1675012288 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.491684, 1.516, -101.92873)
+frame = 2
+
+[node name="@Sprite3D@66099" parent="Grass" unique_id=2028356282 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.82768, 1.516, -104.63891)
+frame = 3
+
+[node name="@Sprite3D@66100" parent="Grass" unique_id=510962878 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.52344, 1.516, 12.041733)
+frame = 7
+
+[node name="@Sprite3D@66101" parent="Grass" unique_id=392718702 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.23007, 1.516, -65.39373)
+frame = 3
+
+[node name="@Sprite3D@66102" parent="Grass" unique_id=1780729888 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.96353, 1.516, -158.58743)
+frame = 4
+
+[node name="@Sprite3D@66103" parent="Grass" unique_id=446249447 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.5427, 1.516, -54.19644)
+frame = 1
+
+[node name="@Sprite3D@66104" parent="Grass" unique_id=1679633330 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.41046, 1.516, -26.142426)
+frame = 6
+
+[node name="@Sprite3D@66105" parent="Grass" unique_id=65179867 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120.07636, 1.516, -29.869766)
+frame = 6
+
+[node name="@Sprite3D@66106" parent="Grass" unique_id=1101700574 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.50403, 1.516, 78.328766)
+frame = 2
+
+[node name="@Sprite3D@66107" parent="Grass" unique_id=1871072733 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.0845, 1.516, 6.7151794)
+
+[node name="@Sprite3D@66108" parent="Grass" unique_id=1047338910 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.12296, 1.516, -34.812164)
+frame = 1
+
+[node name="@Sprite3D@66109" parent="Grass" unique_id=930165407 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.18146, 1.516, -79.32071)
+frame = 4
+
+[node name="@Sprite3D@66110" parent="Grass" unique_id=1406097593 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.15303, 1.516, 40.910233)
+frame = 6
+
+[node name="@Sprite3D@66111" parent="Grass" unique_id=542885432 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.917664, 1.516, -7.431793)
+frame = 3
+
+[node name="@Sprite3D@66112" parent="Grass" unique_id=1986188071 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.726685, 1.516, -30.674469)
+frame = 3
+
+[node name="@Sprite3D@66113" parent="Grass" unique_id=1950158085 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.91972, 1.516, 28.712753)
+frame = 6
+
+[node name="@Sprite3D@66114" parent="Grass" unique_id=1742223240 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.2787, 1.516, -25.981415)
+frame = 3
+
+[node name="@Sprite3D@66115" parent="Grass" unique_id=9607373 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186.52625, 1.516, 43.422684)
+frame = 3
+
+[node name="@Sprite3D@66116" parent="Grass" unique_id=287874477 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.67823, 1.516, -46.277374)
+frame = 7
+
+[node name="@Sprite3D@66117" parent="Grass" unique_id=1834025813 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.312073, 1.516, -122.08817)
+frame = 1
+
+[node name="@Sprite3D@66118" parent="Grass" unique_id=839143326 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.17975, 1.516, -113.27933)
+frame = 3
+
+[node name="@Sprite3D@66119" parent="Grass" unique_id=749582057 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.31511, 1.516, -17.747833)
+frame = 7
+
+[node name="@Sprite3D@66120" parent="Grass" unique_id=1062779879 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.19664, 1.516, 45.041077)
+frame = 3
+
+[node name="@Sprite3D@66121" parent="Grass" unique_id=322546010 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.12269, 1.516, -42.16504)
+frame = 1
+
+[node name="@Sprite3D@66122" parent="Grass" unique_id=372352217 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.9371, 1.516, -83.34063)
+
+[node name="@Sprite3D@66123" parent="Grass" unique_id=928958375 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.424927, 1.516, -68.402275)
+frame = 2
+
+[node name="@Sprite3D@66124" parent="Grass" unique_id=53010623 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.14926, 1.516, -131.3038)
+frame = 6
+
+[node name="@Sprite3D@66125" parent="Grass" unique_id=878805833 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.5571, 1.516, -82.863495)
+frame = 1
+
+[node name="@Sprite3D@66126" parent="Grass" unique_id=979353471 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.161194, 1.516, 59.895767)
+frame = 1
+
+[node name="@Sprite3D@66127" parent="Grass" unique_id=25007773 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.555298, 1.516, -98.17948)
+frame = 4
+
+[node name="@Sprite3D@66128" parent="Grass" unique_id=1919948910 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179.92462, 1.516, -30.065033)
+frame = 4
+
+[node name="@Sprite3D@66129" parent="Grass" unique_id=1541119639 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.82721, 1.516, 62.55722)
+frame = 7
+
+[node name="@Sprite3D@66130" parent="Grass" unique_id=1154317324 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.8758, 1.516, 84.68466)
+frame = 3
+
+[node name="@Sprite3D@66131" parent="Grass" unique_id=674659814 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.358429, 1.516, -71.694496)
+frame = 2
+
+[node name="@Sprite3D@66132" parent="Grass" unique_id=1497083018 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.879883, 1.516, -56.134552)
+frame = 3
+
+[node name="@Sprite3D@66133" parent="Grass" unique_id=1875106345 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.99493, 1.516, 10.246155)
+frame = 5
+
+[node name="@Sprite3D@66134" parent="Grass" unique_id=395153921 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.66722, 1.516, 74.25223)
+frame = 5
+
+[node name="@Sprite3D@66135" parent="Grass" unique_id=1817276808 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.025543, 1.516, -34.79883)
+frame = 6
+
+[node name="@Sprite3D@66136" parent="Grass" unique_id=299482943 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.436005, 1.516, -68.60796)
+
+[node name="@Sprite3D@66137" parent="Grass" unique_id=652839661 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.85663, 1.516, -9.503662)
+frame = 3
+
+[node name="@Sprite3D@66138" parent="Grass" unique_id=508407047 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.3233, 1.516, -139.68964)
+
+[node name="@Sprite3D@66139" parent="Grass" unique_id=1299235841 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0581665, 1.516, -77.14208)
+frame = 2
+
+[node name="@Sprite3D@66140" parent="Grass" unique_id=156739744 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.69371, 1.516, -33.863586)
+frame = 2
+
+[node name="@Sprite3D@66141" parent="Grass" unique_id=626826055 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.81454, 1.516, -165.50153)
+frame = 2
+
+[node name="@Sprite3D@66142" parent="Grass" unique_id=203718090 instance=ExtResource("15_jyap7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.87088, 1.516, -107.7113)
+frame = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1358978709]
+autoplay = true
+bus = &"Music"

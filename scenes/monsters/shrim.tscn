@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://doyl7ksy2admj"]
 
 [ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_dp3g2"]
-[ext_resource type="Resource" uid="uid://swafsb2bacfs" path="res://resources/Monsters/meek.tres" id="2_2sjxa"]
+[ext_resource type="Resource" uid="uid://boxc30fy1msf8" path="res://resources/monsters/weem.tres" id="2_2sjxa"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_l83uo"]
 [ext_resource type="Texture2D" uid="uid://bfc012l862ui5" path="res://assets/sprites/shrim.png" id="4_dp3g2"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="5_yc0c4"]
@@ -45,7 +45,7 @@ _data = {
 &"idle": SubResource("Animation_3ty26")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2sjxa"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yc0c4"]
 render_priority = 0
 shader = ExtResource("3_l83uo")
 shader_parameter/albedo_texture = ExtResource("4_dp3g2")
@@ -110,7 +110,7 @@ libraries/ = SubResource("AnimationLibrary_vy1h3")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=506643391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40812543, 0)
-material_override = SubResource("ShaderMaterial_2sjxa")
+material_override = SubResource("ShaderMaterial_yc0c4")
 modulate = Color(100.00648, 100.00648, 100.00648, 1)
 billboard = 1
 texture = ExtResource("4_dp3g2")

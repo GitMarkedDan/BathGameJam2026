@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bdswf1xm0u3mg"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_twb1v"]
+[ext_resource type="Texture2D" uid="uid://cwa17j8yh3d5y" path="res://assets/sprites/Awawaw2-0.png" id="2_xg44e"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_3k8a2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ya7l2"]
+render_priority = 0
+shader = ExtResource("1_twb1v")
+shader_parameter/albedo_texture = ExtResource("2_xg44e")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[node name="SpriteObject" type="Sprite3D" unique_id=562171701]
+material_override = SubResource("ShaderMaterial_ya7l2")
+texture = ExtResource("2_xg44e")
+hframes = 2
+script = ExtResource("3_3k8a2")
+horizontal_frames = 2
+sprite_texture = ExtResource("2_xg44e")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"

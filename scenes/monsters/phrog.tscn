@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://c0ddgkk0afu8o"]
 
 [ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_peuri"]
+[ext_resource type="Resource" uid="uid://bsouc1vfhlmsn" path="res://resources/monsters/phrog.tres" id="2_sdp6s"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_taku3"]
-[ext_resource type="Texture2D" uid="uid://c8wwes8x206uw" path="res://assets/sprites/phrog.png" id="3_8xlx1"]
+[ext_resource type="Texture2D" uid="uid://c3pr2yxgiun4l" path="res://assets/sprites/phrog2.png" id="3_taku3"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_sdp6s"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_8xlx1"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_14u7m"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8xlx1"]
 render_priority = 0
 shader = ExtResource("2_taku3")
-shader_parameter/albedo_texture = ExtResource("3_8xlx1")
+shader_parameter/albedo_texture = ExtResource("3_taku3")
 shader_parameter/fade_factor = 0.0
 shader_parameter/outline_enabled = false
 shader_parameter/outline_color = Color(1, 1, 1, 1)
@@ -16,25 +18,69 @@ shader_parameter/outline_thickness = 10.0
 shader_parameter/hframes = 1
 shader_parameter/vframes = 1
 
+[sub_resource type="Animation" id="Animation_sdp6s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
 [sub_resource type="Animation" id="Animation_0yens"]
 resource_name = "idle"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.25, 2.5, 4.75, 5, 5.25, 5.5, 8.5, 8.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 0, 1, 0, 1, 0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3yphw"]
 _data = {
+&"RESET": SubResource("Animation_sdp6s"),
 &"idle": SubResource("Animation_0yens")
 }
 
-[node name="Phrog" type="Node3D" unique_id=320058515]
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
+radius = 1.385
+
+[node name="Phrog" type="Node3D" unique_id=320058515 node_paths=PackedStringArray("anim_players", "interacter", "sprite")]
 script = ExtResource("1_peuri")
+anim_players = [NodePath("idle")]
+type = ExtResource("2_sdp6s")
+interacter = NodePath("Interactable")
+sprite = NodePath("SpriteObject")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1808923500]
-material_override = SubResource("ShaderMaterial_14u7m")
-texture = ExtResource("3_8xlx1")
+material_override = SubResource("ShaderMaterial_8xlx1")
+texture = ExtResource("3_taku3")
 hframes = 2
 script = ExtResource("4_sdp6s")
-horizontal_frames = 2
-sprite_texture = ExtResource("3_8xlx1")
+vertical_frames = 2
+sprite_texture = ExtResource("3_taku3")
 metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="idle" type="AnimationPlayer" parent="." unique_id=365627239]
 libraries/ = SubResource("AnimationLibrary_3yphw")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1130944028]
+script = ExtResource("5_8xlx1")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=979959869]
+shape = SubResource("SphereShape3D_mlhcc")

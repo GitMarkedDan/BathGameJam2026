@@ -1,4 +1,4 @@
-extends Projectile
+extends MovingProjectile
 
 @onready var anim_player = $AnimationPlayer
 

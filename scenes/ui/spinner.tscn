@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://gmq5rw3gp8dn"]
+
+[ext_resource type="Shader" uid="uid://b33khmqdtk21k" path="res://src/shaders/circle.gdshader" id="1_1p3ui"]
+[ext_resource type="Script" uid="uid://bmcq5x0shp5l5" path="res://scenes/ui/spinner.gd" id="1_c5qic"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mlhcc"]
+shader = ExtResource("1_1p3ui")
+shader_parameter/progress = 0.0
+shader_parameter/ring_thickness = 0.25000001117647996
+shader_parameter/ring_radius = 0.250000011875
+shader_parameter/progress_color = Color(0, 1, 0, 1)
+shader_parameter/background_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/gradient_color = Color(0.5019608, 0.2, 1, 0)
+shader_parameter/smoothness = 0.01
+shader_parameter/gradient_strength = 0.5
+shader_parameter/use_gradient = false
+shader_parameter/rotation_offset = 0.0
+
+[node name="Control" type="Control" unique_id=1162975957]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c5qic")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=966754570]
+material = SubResource("ShaderMaterial_mlhcc")
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 512.0

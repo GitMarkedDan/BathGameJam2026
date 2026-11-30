@@ -1,10 +1,32 @@
 [gd_scene format=3 uid="uid://rj4tgqb2xr3r"]
 
 [ext_resource type="Material" uid="uid://bxgjjt3t8knuc" path="res://resources/pause_blur.material" id="1_7jscs"]
-[ext_resource type="Texture2D" uid="uid://cmq0vu2feq8he" path="res://assets/sprites/journal.png" id="1_by6ot"]
 [ext_resource type="Script" uid="uid://c1cvopid6fg8i" path="res://scenes/ui/menus.gd" id="1_i1hl4"]
+[ext_resource type="PackedScene" uid="uid://blrado3a2djwm" path="res://scenes/title_screen.tscn" id="2_o2mjy"]
 [ext_resource type="Script" uid="uid://bhrjxntbahpfv" path="res://scenes/ui/journal.gd" id="3_xsxir"]
 [ext_resource type="AudioStream" uid="uid://b2dd12s213gu4" path="res://assets/audio/neighing-horse.mp3" id="4_6njbl"]
+[ext_resource type="Texture2D" uid="uid://dt6h6l5gtj5c5" path="res://assets/sprites/journal/pau.png" id="4_m5tp0"]
+[ext_resource type="Texture2D" uid="uid://bq348hp8lg8x4" path="res://assets/sprites/icon.svg" id="5_m5tp0"]
+
+[sub_resource type="Theme" id="Theme_auk3h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sexf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.24705882, 0.17254902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8eg5d"]
 
 [node name="Menus" type="Control" unique_id=1059515569]
 process_mode = 3
@@ -15,6 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i1hl4")
+main_menu = ExtResource("2_o2mjy")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=49138686]
 material = ExtResource("1_7jscs")
@@ -66,43 +89,62 @@ text = "Quit to Title"
 
 [node name="Journal" type="Control" parent="." unique_id=1434780490]
 visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("3_xsxir")
-
-[node name="CenterContainer" type="CenterContainer" parent="Journal" unique_id=571361768]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -20.0
-offset_right = 2020.0
-offset_bottom = 1060.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("3_xsxir")
 
-[node name="Journal" type="TextureRect" parent="Journal/CenterContainer" unique_id=1040402863]
+[node name="Journal" type="TextureRect" parent="Journal" unique_id=1040402863]
 custom_minimum_size = Vector2(720, 810)
-layout_mode = 2
-texture = ExtResource("1_by6ot")
+layout_mode = 0
+offset_left = 420.0
+offset_top = 135.0
+offset_right = 1500.0
+offset_bottom = 945.0
+texture = ExtResource("4_m5tp0")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Textbox" type="TextEdit" parent="Journal/CenterContainer/Journal" unique_id=488632412]
+[node name="Textbox" type="TextEdit" parent="Journal/Journal" unique_id=488632412]
 layout_mode = 0
-offset_left = 572.0
-offset_top = 209.0
-offset_right = 980.0
-offset_bottom = 641.0
+offset_left = 554.0
+offset_top = 148.0
+offset_right = 979.0
+offset_bottom = 633.0
+theme = SubResource("Theme_auk3h")
+theme_override_colors/caret_color = Color(0.7, 0.35653335, 0.252, 1)
+theme_override_colors/font_color = Color(0.48235294, 0.24705882, 0.17254902, 1)
+theme_override_colors/font_placeholder_color = Color(0.76, 0.53275996, 0.4636, 1)
 theme_override_font_sizes/font_size = 24
-placeholder_text = "Mikudayo"
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sexf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8eg5d")
+placeholder_text = "Type a description!"
+wrap_mode = 1
+
+[node name="right" type="TextureButton" parent="Journal" unique_id=1557407775]
+layout_mode = 0
+offset_left = 1592.0
+offset_top = 480.0
+offset_right = 1720.0
+offset_bottom = 608.0
+texture_normal = ExtResource("5_m5tp0")
+
+[node name="left" type="TextureButton" parent="Journal" unique_id=433522866]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 432.0
+offset_right = 320.0
+offset_bottom = 560.0
+texture_normal = ExtResource("5_m5tp0")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1961685836]
 stream = ExtResource("4_6njbl")
 
 [connection signal="pressed" from="Pause/Pause/TopButtons/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause/Pause/TopButtons/Horse" to="." method="_on_horse_pressed"]
+[connection signal="pressed" from="Pause/Pause/TopButtons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Journal/right" to="Journal" method="_on_right_pressed"]
+[connection signal="pressed" from="Journal/left" to="Journal" method="_on_left_pressed"]

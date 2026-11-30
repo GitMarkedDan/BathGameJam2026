@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cigjyy3uvouht"]
 
 [ext_resource type="Script" uid="uid://cghdpmxyckdyr" path="res://scenes/monsters/perry.gd" id="1_0bp8a"]
+[ext_resource type="Resource" uid="uid://dsjy0sag62vnj" path="res://resources/monsters/miyu.tres" id="2_r6c5i"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="2_vfc1w"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_r6c5i"]
 [ext_resource type="Texture2D" uid="uid://cbebawqfxw7x5" path="res://assets/sprites/perry.png" id="4_c5d0e"]
@@ -69,7 +70,7 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p6grn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5d0e"]
 render_priority = 0
 shader = ExtResource("3_r6c5i")
 shader_parameter/albedo_texture = ExtResource("4_c5d0e")
@@ -82,6 +83,7 @@ shader_parameter/vframes = 1
 
 [node name="Perry" type="Node3D" unique_id=1498826198 node_paths=PackedStringArray("interacter", "sprite")]
 script = ExtResource("1_0bp8a")
+type = ExtResource("2_r6c5i")
 interacter = NodePath("Interactable")
 sprite = NodePath("SpriteObject")
 
@@ -96,7 +98,7 @@ metadata/_custom_type_script = "uid://uo05vtvd5178"
 shape = SubResource("SphereShape3D_mlhcc")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1566796814]
-material_override = SubResource("ShaderMaterial_p6grn")
+material_override = SubResource("ShaderMaterial_c5d0e")
 billboard = 1
 texture = ExtResource("4_c5d0e")
 script = ExtResource("5_37gut")

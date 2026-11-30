@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BeastData" format=3 uid="uid://c35i6q1xcuc2c"]
+
+[ext_resource type="Texture2D" uid="uid://c0fexbeo8y66f" path="res://assets/sprites/journal2/Untitled_Artwork (9).png" id="1_mgbep"]
+[ext_resource type="Script" uid="uid://cl4ogwqlm5fkg" path="res://src/beast_data.gd" id="2_ri6my"]
+
+[resource]
+script = ExtResource("2_ri6my")
+name = "Schlorp"
+journal_image = ExtResource("1_mgbep")
+metadata/_custom_type_script = "uid://cl4ogwqlm5fkg"

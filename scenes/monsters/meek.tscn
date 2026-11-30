@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0x7vj1vam6py"]
 
 [ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_0f83m"]
-[ext_resource type="Resource" uid="uid://swafsb2bacfs" path="res://resources/Monsters/meek.tres" id="2_y0r4s"]
+[ext_resource type="Resource" uid="uid://swafsb2bacfs" path="res://resources/monsters/meek.tres" id="2_y0r4s"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="4_qbp21"]
 [ext_resource type="Texture2D" uid="uid://wl4hxhu7lrui" path="res://assets/sprites/meek.png" id="5_oieul"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="6_ot1et"]

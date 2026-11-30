@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://bmm5504w7d66"]
+
+[ext_resource type="Texture2D" uid="uid://uwnpdl4umgje" path="res://assets/sprites/inventory.png" id="1_s6ek7"]
+[ext_resource type="Script" uid="uid://byk2h4mcrosme" path="res://scenes/ui/hotbars.gd" id="2_avmd0"]
+[ext_resource type="Texture2D" uid="uid://cbsma2wi4hwck" path="res://assets/sprites/tet.png" id="3_xeaml"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlhcc"]
+atlas = ExtResource("1_s6ek7")
+region = Rect2(296, 420, 1624, 780)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3nh1"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixcpe"]
+bg_color = Color(1, 0.14999998, 0.14999998, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdbwa"]
+bg_color = Color(0, 1, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="hotbars" type="VBoxContainer" unique_id=1038931575]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 780.0
+offset_right = -1446.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+script = ExtResource("2_avmd0")
+
+[node name="Inventory" type="TextureRect" parent="." unique_id=1861589916]
+layout_mode = 2
+texture = SubResource("AtlasTexture_mlhcc")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="Inventory" unique_id=1360987585]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 110.0
+offset_right = -38.0
+offset_bottom = -53.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="slot0" type="TextureRect" parent="Inventory" unique_id=1481458658]
+custom_minimum_size = Vector2(-1, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 113.0
+offset_right = -364.0
+offset_bottom = -53.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xeaml")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="slot1" type="TextureRect" parent="Inventory" unique_id=525147368]
+custom_minimum_size = Vector2(-1, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 132.0
+offset_top = 114.0
+offset_right = -282.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xeaml")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="slot2" type="TextureRect" parent="Inventory" unique_id=1931085500]
+custom_minimum_size = Vector2(-1, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 209.0
+offset_top = 115.0
+offset_right = -205.0
+offset_bottom = -53.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xeaml")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="slot3" type="TextureRect" parent="Inventory" unique_id=1036844732]
+custom_minimum_size = Vector2(-1, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 289.0
+offset_top = 114.0
+offset_right = -125.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xeaml")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="slot4" type="TextureRect" parent="Inventory" unique_id=2007607143]
+custom_minimum_size = Vector2(-1, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 367.0
+offset_top = 114.0
+offset_right = -47.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xeaml")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HealthContainer" type="MarginContainer" parent="." unique_id=2028112851]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="HealthBar" type="ProgressBar" parent="HealthContainer" unique_id=1306233161]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_y3nh1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ixcpe")
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="StaminaContainer" type="MarginContainer" parent="." unique_id=2078788377]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="StaminaBar" type="ProgressBar" parent="StaminaContainer" unique_id=1196088107]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_y3nh1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qdbwa")
+max_value = 3.0
+value = 3.0
+show_percentage = false

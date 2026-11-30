@@ -4,12 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://bormq0kg6878h" path="res://scenes/projectiles/glorb_projectile.tscn" id="2_3i8bl"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_l46tj"]
 [ext_resource type="Texture2D" uid="uid://b5312ji28mfd8" path="res://assets/sprites/glorbcombi.png" id="3_3i8bl"]
+[ext_resource type="Resource" uid="uid://dtuf0pe6v5s52" path="res://resources/monsters/prismog.tres" id="3_j2s13"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_j2s13"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_ofdb2"]
+[ext_resource type="Script" uid="uid://daypt064a8164" path="res://scenes/components/random_timer.gd" id="8_j2s13"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l46tj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3i8bl"]
 render_priority = 0
 shader = ExtResource("2_l46tj")
 shader_parameter/albedo_texture = ExtResource("3_3i8bl")
@@ -115,6 +117,7 @@ _data = {
 [node name="Glorb" type="Node3D" unique_id=1616413059 node_paths=PackedStringArray("interacter", "sprite")]
 script = ExtResource("1_j5him")
 projectile_scene = ExtResource("2_3i8bl")
+type = ExtResource("3_j2s13")
 interacter = NodePath("Interactable")
 sprite = NodePath("SpriteObject")
 metadata/_custom_type_script = "uid://bqc3s7j1dcynl"
@@ -127,7 +130,7 @@ metadata/_custom_type_script = "uid://uo05vtvd5178"
 shape = SubResource("SphereShape3D_xmg8b")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1682216845]
-material_override = SubResource("ShaderMaterial_l46tj")
+material_override = SubResource("ShaderMaterial_3i8bl")
 texture = ExtResource("3_3i8bl")
 hframes = 13
 frame = 3
@@ -142,8 +145,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2396207, -1.5745862, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=834436173]
 libraries/ = SubResource("AnimationLibrary_djp3p")
 
-[node name="ProjectileTimer" type="Timer" parent="." unique_id=1369390611]
-wait_time = 3.0
+[node name="ProjectileTimer" type="Timer" parent="." unique_id=1459315435]
 one_shot = true
+script = ExtResource("8_j2s13")
+min_wait = 0.3
+max_wait = 0.9
+metadata/_custom_type_script = "uid://daypt064a8164"
 
 [connection signal="timeout" from="ProjectileTimer" to="." method="_on_projectile_timer_timeout"]

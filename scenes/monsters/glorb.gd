@@ -2,12 +2,14 @@ extends Beast
 
 @onready var shoot_pos: Node3D = $SpriteObject/ShootPosition
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
-@onready var projectile_timer: Timer = $ProjectileTimer
+@onready var projectile_timer: RandomTimer = $ProjectileTimer
 
 @export var projectile_scene: PackedScene
+@export var max_projectiles: int = 5
+
+var projectiles := max_projectiles
 
 var wait_shoot_projectile: bool = false
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	anim_player.play("idle")
@@ -16,7 +18,7 @@ func _ready() -> void:
 	super()
 	
 func shoot_projectile() -> void:
-	var projectile: Projectile = projectile_scene.instantiate()
+	var projectile: MovingProjectile = projectile_scene.instantiate()
 	projectile.position = shoot_pos.position
 	add_child(projectile)
 

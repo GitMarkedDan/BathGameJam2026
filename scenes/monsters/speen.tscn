@@ -2,10 +2,18 @@
 
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_3bwa4"]
 [ext_resource type="Script" uid="uid://dsxm6y2aj0s3r" path="res://scenes/monsters/speen.gd" id="1_6jcjk"]
+[ext_resource type="Texture2D" uid="uid://cdjr56ywc2b52" path="res://assets/sprites/journal/Untitled_Artwork.png" id="2_5evvq"]
 [ext_resource type="Texture2D" uid="uid://d0ex561n4r1jy" path="res://assets/sprites/speen.png" id="2_6jcjk"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_pcebp"]
+[ext_resource type="Script" uid="uid://cl4ogwqlm5fkg" path="res://src/beast_data.gd" id="3_xat3i"]
 [ext_resource type="Script" uid="uid://uyk6sq3c6e4v" path="res://scenes/components/hurt_box.gd" id="5_pcebp"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="6_syter"]
+
+[sub_resource type="Resource" id="Resource_37gut"]
+script = ExtResource("3_xat3i")
+name = "Speen"
+journal_image = ExtResource("2_5evvq")
+metadata/_custom_type_script = "uid://cl4ogwqlm5fkg"
 
 [sub_resource type="Animation" id="Animation_syter"]
 length = 0.001
@@ -116,7 +124,7 @@ _data = {
 &"spin": SubResource("Animation_wl6ow")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_syter"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfbbe"]
 render_priority = 0
 shader = ExtResource("1_3bwa4")
 shader_parameter/albedo_texture = ExtResource("2_6jcjk")
@@ -133,6 +141,7 @@ size = Vector3(4, 4, 1)
 [node name="Speen" type="Node3D" unique_id=1189327307 node_paths=PackedStringArray("interacter", "sprite")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("1_6jcjk")
+type = SubResource("Resource_37gut")
 interacter = NodePath("Interactable")
 sprite = NodePath("Node3D/SpriteObject")
 
@@ -143,7 +152,7 @@ libraries/ = SubResource("AnimationLibrary_5evvq")
 
 [node name="SpriteObject" type="Sprite3D" parent="Node3D" unique_id=482027123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034023028, -0.08579947, 0)
-material_override = SubResource("ShaderMaterial_syter")
+material_override = SubResource("ShaderMaterial_sfbbe")
 texture = ExtResource("2_6jcjk")
 hframes = 2
 script = ExtResource("3_pcebp")

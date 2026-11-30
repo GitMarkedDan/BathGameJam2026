@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c8tow5b45s263"]
+
+[ext_resource type="Script" uid="uid://bqc3s7j1dcynl" path="res://scenes/components/beast.gd" id="1_do041"]
+[ext_resource type="Script" uid="uid://cl4ogwqlm5fkg" path="res://src/beast_data.gd" id="2_kqla5"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_ncoqh"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_kqla5"]
+[ext_resource type="Texture2D" uid="uid://ccv27vxd8qeys" path="res://assets/sprites/inky.png" id="3_ncoqh"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="4_hle2t"]
+
+[sub_resource type="Resource" id="Resource_t3eq8"]
+script = ExtResource("2_kqla5")
+metadata/_custom_type_script = "uid://cl4ogwqlm5fkg"
+
+[sub_resource type="Animation" id="Animation_kqla5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteObject:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hle2t"]
+resource_name = "idle"
+length = 3.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333334, 0.33333334, 2.8333333, 2.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1, 0, 1, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteObject:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.46666667, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.266, 0), Vector3(0, -0.093, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kqla5"]
+_data = {
+&"RESET": SubResource("Animation_kqla5"),
+&"idle": SubResource("Animation_hle2t")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7sxw"]
+render_priority = 0
+shader = ExtResource("2_ncoqh")
+shader_parameter/albedo_texture = ExtResource("3_ncoqh")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
+
+[node name="Inky" type="Node3D" unique_id=737155384 node_paths=PackedStringArray("interacter", "sprite")]
+script = ExtResource("1_do041")
+type = SubResource("Resource_t3eq8")
+interacter = NodePath("SpriteObject/Interactable")
+sprite = NodePath("SpriteObject")
+metadata/_custom_type_script = "uid://bqc3s7j1dcynl"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=31580803]
+libraries/ = SubResource("AnimationLibrary_kqla5")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=1623865427]
+material_override = SubResource("ShaderMaterial_i7sxw")
+texture = ExtResource("3_ncoqh")
+hframes = 3
+script = ExtResource("3_kqla5")
+horizontal_frames = 3
+sprite_texture = ExtResource("3_ncoqh")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="Interactable" type="Area3D" parent="SpriteObject" unique_id=130825615]
+script = ExtResource("4_hle2t")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpriteObject/Interactable" unique_id=1691530929]
+shape = SubResource("SphereShape3D_xmg8b")

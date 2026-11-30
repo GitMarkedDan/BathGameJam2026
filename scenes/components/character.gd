@@ -3,20 +3,33 @@ class_name Player extends CharacterBody3D
 
 const DIMENSION_SPEED_OFFSET := Vector3(1, 0, 2)
 const SPEED := 6
+const SPRINT_SPEED_BOOST := 3
 
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var flasher: AnimationPlayer = $flash
 @onready var sprite: Sprite3D = $Sprite
 @onready var interact_collider: Area3D = $InteractRange
+@onready var floor_pos: Node3D = $FloorPosition
+@onready var spinner: Spinner = $SpinnerSprite/SubViewport/Control
 
 @export var invulnerable_time: float = 1.5
 
-var health := 100
+@export var max_health: int = 3
+@export var max_stamina: float = 2.0
+
+var sprint_overdrive := false
+
+var health := max_health
+var stamina := max_stamina
 var invuln_time := 0.0
 var facing_dir : Direction = Direction.DOWN
 var direction := Vector3.ZERO
 
 var interacterables: Array[Interactable] = []
+
+var inventory: Array[Item] = []
+
+signal inventory_changed()
 
 enum Direction {
 	LEFT,
@@ -36,6 +49,7 @@ func _on_interact_range_area_exited(area: Area3D) -> void:
 		if interacterables[0] == area:
 			area.unhover.emit()
 		interacterables.erase(area)
+		
 
 func _process(delta: float) -> void:
 	if !interacterables.is_empty():
@@ -48,27 +62,56 @@ func _process(delta: float) -> void:
 			original_first.unhover.emit()
 			new_first.hover.emit()
 
+func facing_direction_correct(facing_direction: Direction, direction: Vector2) -> bool:
+	if not direction:
+		return true
+	
+	match facing_direction:
+		Direction.LEFT: return direction.x < 0
+		Direction.RIGHT: return direction.x > 0
+		Direction.UP: return direction.y < 0
+		Direction.DOWN: return direction.y > 0
+	return true
+
+func _new_facing_direction(direction: Vector2) -> Direction:
+	if not direction:
+		return facing_dir
+		
+	if direction.y > 0:
+		return Direction.DOWN
+	elif direction.x > 0:
+		return Direction.RIGHT
+	elif direction.x < 0:
+		return Direction.LEFT
+	else:
+		return Direction.UP
+
 func _physics_process(delta: float) -> void:
 	invuln_time -= delta;
 	if invuln_time <= 0:
 		flasher.stop()
 	
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if input_dir:
-		if input_dir.y > 0:
-			facing_dir = Direction.DOWN
-		elif input_dir.x > 0:
-			facing_dir = Direction.RIGHT
-		elif input_dir.x < 0:
-			facing_dir = Direction.LEFT
-		else:
-			facing_dir = Direction.UP
 	
-	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized() * DIMENSION_SPEED_OFFSET
+	if not facing_direction_correct(facing_dir, input_dir):
+		facing_dir = _new_facing_direction(input_dir)
+	
+	direction = Vector3(input_dir.x, 0, input_dir.y).normalized() * DIMENSION_SPEED_OFFSET
+	
+	var speed := SPEED
+	
+	if Input.is_action_pressed("sprint") && direction && not sprint_overdrive:
+		if stamina < 0:
+			sprint_overdrive = true
+		speed += SPRINT_SPEED_BOOST
+		stamina -= delta
+	else:
+		stamina = clamp(stamina + delta, 0, max_stamina)
+		if stamina == max_stamina:
+			sprint_overdrive = false
 	
 	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity = direction * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
@@ -82,15 +125,24 @@ func _physics_process(delta: float) -> void:
 		var interacter := interacterables[0]
 		
 		if interacter is HoldInteractable:
-			if Input.is_action_pressed("interact"):
+			if Input.is_action_just_pressed("interact"):
+				spinner.visible = true
+			
+			if Input.is_action_pressed("interact") && spinner.visible:
 				interacter.held_duration += delta
+				spinner.set_progress(interacter.held_duration / interacter.duration)
 				if interacter.held_duration > interacter.duration:
 					interacterables[0].interact.emit()
+					spinner.visible = false
 			else:
+				spinner.visible = false
 				interacter.held_duration = 0
 		else:
+			spinner.visible = false
 			if Input.is_action_just_pressed("interact"):
 				interacterables[0].interact.emit()
+	else:
+		spinner.visible = false
 
 func update_interacter() -> void:
 	interact_collider.position = get_direction_offset(facing_dir)
@@ -118,8 +170,14 @@ func get_direction_name(dir: Direction) -> String:
 		Direction.DOWN: return "down"
 	return "Never happens!"
 
-func damage(hp = 10):
+func damage(hp = 1):
 	if invuln_time <= 0:
+		print(hp)
 		health -= hp
+		print(health)
 		invuln_time = invulnerable_time
 		flasher.play("flash")
+		
+func get_item(item: Item):
+	inventory.push_back(item)
+	inventory_changed.emit(inventory)

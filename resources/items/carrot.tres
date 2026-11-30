@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d1vui3c6dr4xi"]
+
+[ext_resource type="Script" uid="uid://tcc60tbpycpf" path="res://scenes/components/item.gd" id="1_3t5vo"]
+[ext_resource type="Texture2D" uid="uid://c6lrsnaxq4k4l" path="res://assets/sprites/Carrot.png" id="1_tqcif"]
+
+[resource]
+script = ExtResource("1_3t5vo")
+image = ExtResource("1_tqcif")
+metadata/_custom_type_script = "uid://tcc60tbpycpf"
