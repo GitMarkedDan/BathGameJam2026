@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b6q3k2dkqbr2w"]
+
+[ext_resource type="Script" uid="uid://tcc60tbpycpf" path="res://scenes/components/item.gd" id="1_7uf6i"]
+[ext_resource type="Texture2D" uid="uid://bbl8k5awaor7v" path="res://assets/sprites/inven shroom.png" id="1_l5hca"]
+
+[resource]
+script = ExtResource("1_7uf6i")
+image = ExtResource("1_l5hca")
+metadata/_custom_type_script = "uid://tcc60tbpycpf"

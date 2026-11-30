@@ -45,6 +45,14 @@ var _vertical_frames := 1
 		shadow_copier.texture = texture
 	get: return texture
 
+var _alpha: float = 0.0
+@export var alpha: float:
+	set(value):
+		_alpha = value
+		if !material: return
+		material.set_shader_parameter("fade_factor", value)
+	get: return _alpha
+
 @export_category("Fade Settings")
 @export var fade_min: float = 50.0
 @export var fade_max: float = 100.0
@@ -79,6 +87,8 @@ func _ready() -> void:
 	material.set_shader_parameter("outline_thickness", outline_pixels)
 	material.set_shader_parameter("outline_enabled", outline_enabled)
 	material.set_shader_parameter("albedo_texture", sprite_texture)
+	material.set_shader_parameter("outline_color", outline_color)
+	material.set_shader_parameter("fade_factor", alpha)
 	
 	if not Engine.is_editor_hint():
 		add_child(shadow_copier)
@@ -97,6 +107,9 @@ func _ready() -> void:
 	material_override = material
 	
 func _process(delta: float) -> void:
+	if true:
+		return
+		
 	var camera := get_viewport().get_camera_3d() if not Engine.is_editor_hint() else EditorInterface.get_editor_viewport_3d(0).get_camera_3d()
 	var dist = global_position.distance_to(camera.global_position)
 	var normalized_dist = inverse_lerp(fade_min, fade_max, dist) if fade_enabled else 0

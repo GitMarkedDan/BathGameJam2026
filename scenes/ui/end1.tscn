@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://l2hxi1olfulj"]
+
+[ext_resource type="Texture2D" uid="uid://draum002li8ag" path="res://assets/sprites/eneing1 frfr.png" id="1_ahr3v"]
+
+[node name="End1" type="Control" unique_id=601513124]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1207864993]
+layout_mode = 0
+offset_left = -115.0
+offset_top = -202.0
+offset_right = 2132.0
+offset_bottom = 1315.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1775388070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 270.0
+offset_top = 4.0
+offset_right = -217.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ahr3v")
+expand_mode = 2

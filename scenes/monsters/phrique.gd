@@ -1,6 +1,8 @@
 extends Beast
 
 @export var dirt_nuke: PackedScene
+@export var dirt_chunk: PackedScene
+
 @export var carrot_item: Item
 
 @export var music_farest: int = 20
@@ -51,10 +53,25 @@ func _on_timer_timeout():
 	if should_kick():
 		anim_player.play("kick")
 		await anim_player.animation_finished
-		spawn_projectile()
+		if randi_range(0, 1) == 0:
+			spawn_chunks()
+		else:
+			spawn_dook()
 	timer.start()
 	
-func spawn_projectile():
+func spawn_dook():
 	var projectile: Node3D = dirt_nuke.instantiate()
 	add_child(projectile)
 	projectile.global_position = player.floor_pos.global_position
+
+const CHUNKS = 12
+const MAX_RADIUS = 5
+const MAX_RADIUS_SQRT = 5
+var MAX_DELAY = 0.5
+func spawn_chunks():
+	for i in range(CHUNKS):
+		get_tree().create_timer(randf_range(0, MAX_DELAY)).timeout.connect(func():
+			var projectile: Node3D = dirt_chunk.instantiate()
+			add_child(projectile)
+			projectile.global_position = player.floor_pos.global_position + Basis.from_euler(Vector3(0, randf_range(0, TAU), 0)) * Vector3.FORWARD * MAX_RADIUS_SQRT * (1-randf() ** 2)
+		)

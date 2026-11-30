@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://dqi8k458picul"]
+
+[ext_resource type="Script" uid="uid://c1cvopid6fg8i" path="res://scenes/ui/menus.gd" id="1_xkhbm"]
+[ext_resource type="PackedScene" uid="uid://hxmfo0xhb1kg" path="res://scenes/main.tscn" id="2_a1nb6"]
+[ext_resource type="Material" uid="uid://bxgjjt3t8knuc" path="res://resources/pause_blur.material" id="3_i2pe5"]
+[ext_resource type="Script" uid="uid://bhrjxntbahpfv" path="res://scenes/ui/journal.gd" id="4_ut8p0"]
+[ext_resource type="Texture2D" uid="uid://dt6h6l5gtj5c5" path="res://assets/sprites/journal/pau.png" id="5_3iyjw"]
+[ext_resource type="Texture2D" uid="uid://chcb1wa4oqxkd" path="res://assets/sprites/Right arrow.png" id="6_03f5n"]
+[ext_resource type="Texture2D" uid="uid://ba7alkjsao30" path="res://assets/sprites/Left arrow.png" id="7_rmmrm"]
+[ext_resource type="AudioStream" uid="uid://b2dd12s213gu4" path="res://assets/audio/neighing-horse.mp3" id="8_xjewl"]
+
+[sub_resource type="Theme" id="Theme_auk3h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sexf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.24705882, 0.17254902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8eg5d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86lrg"]
+atlas = ExtResource("6_03f5n")
+region = Rect2(72, 64, 272, 266)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76ywu"]
+atlas = ExtResource("7_rmmrm")
+region = Rect2(72, 62, 272, 266)
+
+[node name="Menus" type="Control" unique_id=1059515569]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xkhbm")
+main_menu = ExtResource("2_a1nb6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=49138686]
+material = ExtResource("3_i2pe5")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pause" type="Control" parent="." unique_id=566617738]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pause" type="PanelContainer" parent="Pause" unique_id=556969711]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 492.0
+offset_top = 164.0
+offset_right = 1388.0
+offset_bottom = 876.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopButtons" type="VBoxContainer" parent="Pause/Pause" unique_id=532526713]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Resume" type="Button" parent="Pause/Pause/TopButtons" unique_id=1740658054]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Resume"
+
+[node name="Horse" type="Button" parent="Pause/Pause/TopButtons" unique_id=805733485]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Horse"
+
+[node name="Quit" type="Button" parent="Pause/Pause/TopButtons" unique_id=446751360]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Quit to Title"
+
+[node name="Journal" type="Control" parent="." unique_id=1434780490]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_ut8p0")
+
+[node name="Journal" type="TextureRect" parent="Journal" unique_id=1040402863]
+custom_minimum_size = Vector2(720, 810)
+layout_mode = 0
+offset_left = 420.0
+offset_top = 135.0
+offset_right = 1500.0
+offset_bottom = 945.0
+texture = ExtResource("5_3iyjw")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Textbox" type="TextEdit" parent="Journal/Journal" unique_id=488632412]
+layout_mode = 0
+offset_left = 554.0
+offset_top = 148.0
+offset_right = 979.0
+offset_bottom = 633.0
+theme = SubResource("Theme_auk3h")
+theme_override_colors/caret_color = Color(0.7, 0.35653335, 0.252, 1)
+theme_override_colors/font_color = Color(0.48235294, 0.24705882, 0.17254902, 1)
+theme_override_colors/font_placeholder_color = Color(0.76, 0.53275996, 0.4636, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sexf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8eg5d")
+placeholder_text = "Type a description!"
+wrap_mode = 1
+
+[node name="right" type="TextureButton" parent="Journal" unique_id=1557407775]
+layout_mode = 0
+offset_left = 1584.0
+offset_top = 480.0
+offset_right = 1716.932
+offset_bottom = 610.0
+texture_normal = SubResource("AtlasTexture_86lrg")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="left" type="TextureButton" parent="Journal" unique_id=433522866]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760.0
+offset_top = -65.0
+offset_right = -627.0676
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_76ywu")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1961685836]
+stream = ExtResource("8_xjewl")
+
+[connection signal="pressed" from="Pause/Pause/TopButtons/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/Pause/TopButtons/Horse" to="." method="_on_horse_pressed"]
+[connection signal="pressed" from="Pause/Pause/TopButtons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Journal/right" to="Journal" method="_on_right_pressed"]
+[connection signal="pressed" from="Journal/left" to="Journal" method="_on_left_pressed"]

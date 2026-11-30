@@ -1,16 +1,17 @@
-[gd_scene format=3 uid="uid://rj4tgqb2xr3r"]
+[gd_scene format=3 uid="uid://bfsbpoyvlgcpw"]
 
 [ext_resource type="Material" uid="uid://bxgjjt3t8knuc" path="res://resources/pause_blur.material" id="1_7jscs"]
 [ext_resource type="Script" uid="uid://c1cvopid6fg8i" path="res://scenes/ui/menus.gd" id="1_i1hl4"]
-[ext_resource type="PackedScene" uid="uid://blrado3a2djwm" path="res://scenes/title_screen.tscn" id="2_o2mjy"]
 [ext_resource type="Script" uid="uid://bhrjxntbahpfv" path="res://scenes/ui/journal.gd" id="3_xsxir"]
+[ext_resource type="Texture2D" uid="uid://dkhrlkb71mx4u" path="res://assets/sprites/Pause.png" id="3_y8rkf"]
 [ext_resource type="AudioStream" uid="uid://b2dd12s213gu4" path="res://assets/audio/neighing-horse.mp3" id="4_6njbl"]
 [ext_resource type="Texture2D" uid="uid://dt6h6l5gtj5c5" path="res://assets/sprites/journal/pau.png" id="4_m5tp0"]
-[ext_resource type="Texture2D" uid="uid://bq348hp8lg8x4" path="res://assets/sprites/icon.svg" id="5_m5tp0"]
+[ext_resource type="Texture2D" uid="uid://chcb1wa4oqxkd" path="res://assets/sprites/Right arrow.png" id="6_y8rkf"]
+[ext_resource type="Texture2D" uid="uid://ba7alkjsao30" path="res://assets/sprites/Left arrow.png" id="7_brkvs"]
 
-[sub_resource type="Theme" id="Theme_auk3h"]
+[sub_resource type="Theme" id="Theme_xsxir"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sexf"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m5tp0"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 5
 border_width_top = 5
@@ -26,9 +27,17 @@ expand_margin_top = 5.0
 expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8eg5d"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o2mjy"]
 
-[node name="Menus" type="Control" unique_id=1059515569]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8rkf"]
+atlas = ExtResource("6_y8rkf")
+region = Rect2(72, 64, 272, 266)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brkvs"]
+atlas = ExtResource("7_brkvs")
+region = Rect2(72, 62, 272, 266)
+
+[node name="Menus" type="Control" unique_id=1948097783]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -37,9 +46,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i1hl4")
-main_menu = ExtResource("2_o2mjy")
+main_menu_path = "res://scenes/title_screener.tscn"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=49138686]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1613284099]
 material = ExtResource("1_7jscs")
 layout_mode = 1
 anchors_preset = 15
@@ -48,46 +57,64 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Pause" type="Control" parent="." unique_id=566617738]
+[node name="Pause" type="Control" parent="." unique_id=809635322]
 visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Pause" type="PanelContainer" parent="Pause" unique_id=556969711]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 492.0
-offset_top = 164.0
-offset_right = 1388.0
-offset_bottom = 876.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TopButtons" type="VBoxContainer" parent="Pause/Pause" unique_id=532526713]
-layout_mode = 2
-theme_override_constants/separation = 4
+[node name="TextureRect" type="TextureRect" parent="Pause" unique_id=1472382979]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 245.0
+offset_top = 199.0
+offset_right = -235.0
+offset_bottom = -226.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_y8rkf")
+expand_mode = 3
+stretch_mode = 5
 
-[node name="Resume" type="Button" parent="Pause/Pause/TopButtons" unique_id=1740658054]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Resume"
+[node name="Resume" type="TextureButton" parent="Pause/TextureRect" unique_id=543644165]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 259.0
+offset_right = 854.0
+offset_bottom = 332.0
+action_mode = 0
 
-[node name="Horse" type="Button" parent="Pause/Pause/TopButtons" unique_id=805733485]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Horse"
+[node name="Quit" type="TextureButton" parent="Pause/TextureRect" unique_id=708921738]
+layout_mode = 0
+offset_left = 555.0
+offset_top = 475.0
+offset_right = 854.0
+offset_bottom = 546.0
+action_mode = 0
 
-[node name="Quit" type="Button" parent="Pause/Pause/TopButtons" unique_id=446751360]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Quit to Title"
+[node name="Journal" type="TextureButton" parent="Pause/TextureRect" unique_id=1163168625]
+layout_mode = 0
+offset_left = 555.0
+offset_top = 368.0
+offset_right = 854.0
+offset_bottom = 439.0
+action_mode = 0
 
-[node name="Journal" type="Control" parent="." unique_id=1434780490]
+[node name="Horse" type="TextureButton" parent="Pause/TextureRect" unique_id=421599747]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 404.0
+offset_right = 1097.0
+offset_bottom = 630.0
+action_mode = 0
+
+[node name="Journal" type="Control" parent="." unique_id=1803653546]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -97,7 +124,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_xsxir")
 
-[node name="Journal" type="TextureRect" parent="Journal" unique_id=1040402863]
+[node name="Journal" type="TextureRect" parent="Journal" unique_id=801485837]
 custom_minimum_size = Vector2(720, 810)
 layout_mode = 0
 offset_left = 420.0
@@ -108,43 +135,55 @@ texture = ExtResource("4_m5tp0")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Textbox" type="TextEdit" parent="Journal/Journal" unique_id=488632412]
+[node name="Textbox" type="TextEdit" parent="Journal/Journal" unique_id=687382235]
 layout_mode = 0
 offset_left = 554.0
 offset_top = 148.0
 offset_right = 979.0
 offset_bottom = 633.0
-theme = SubResource("Theme_auk3h")
+theme = SubResource("Theme_xsxir")
 theme_override_colors/caret_color = Color(0.7, 0.35653335, 0.252, 1)
 theme_override_colors/font_color = Color(0.48235294, 0.24705882, 0.17254902, 1)
 theme_override_colors/font_placeholder_color = Color(0.76, 0.53275996, 0.4636, 1)
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_8sexf")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_8eg5d")
+theme_override_styles/normal = SubResource("StyleBoxFlat_m5tp0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o2mjy")
 placeholder_text = "Type a description!"
 wrap_mode = 1
 
-[node name="right" type="TextureButton" parent="Journal" unique_id=1557407775]
+[node name="right" type="TextureButton" parent="Journal" unique_id=278515964]
 layout_mode = 0
-offset_left = 1592.0
+offset_left = 1584.0
 offset_top = 480.0
-offset_right = 1720.0
-offset_bottom = 608.0
-texture_normal = ExtResource("5_m5tp0")
+offset_right = 1716.932
+offset_bottom = 610.0
+texture_normal = SubResource("AtlasTexture_y8rkf")
+ignore_texture_size = true
+stretch_mode = 4
 
-[node name="left" type="TextureButton" parent="Journal" unique_id=433522866]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 432.0
-offset_right = 320.0
-offset_bottom = 560.0
-texture_normal = ExtResource("5_m5tp0")
+[node name="left" type="TextureButton" parent="Journal" unique_id=285448452]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760.0
+offset_top = -65.0
+offset_right = -627.0676
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_brkvs")
+ignore_texture_size = true
+stretch_mode = 4
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1961685836]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=25803329]
 stream = ExtResource("4_6njbl")
 
-[connection signal="pressed" from="Pause/Pause/TopButtons/Resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="Pause/Pause/TopButtons/Horse" to="." method="_on_horse_pressed"]
-[connection signal="pressed" from="Pause/Pause/TopButtons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Pause/TextureRect/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/TextureRect/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Pause/TextureRect/Journal" to="." method="_on_journal_pressed"]
+[connection signal="pressed" from="Pause/TextureRect/Horse" to="." method="_on_horse_pressed"]
 [connection signal="pressed" from="Journal/right" to="Journal" method="_on_right_pressed"]
 [connection signal="pressed" from="Journal/left" to="Journal" method="_on_left_pressed"]

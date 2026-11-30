@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://bkolqdhe6720v"]
+
+[ext_resource type="Script" uid="uid://xeuftvjmdpjb" path="res://scenes/components/hold_interactable.gd" id="1_76ywu"]
+[ext_resource type="Shader" uid="uid://c03t1uh5xxaqy" path="res://src/shaders/heat_map.gdshader" id="1_ql2p3"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_3grv3"]
+[ext_resource type="Texture2D" uid="uid://bab6t1jdltcuy" path="res://assets/sprites/heat_sqr.png" id="2_hllwh"]
+[ext_resource type="Texture2D" uid="uid://b0ukwnh2q7won" path="res://assets/sprites/shroom_2.PNG" id="3_4mjmg"]
+[ext_resource type="Texture2D" uid="uid://bdur7b4vfsjat" path="res://assets/sprites/idle evil guy.png" id="3_wmq7i"]
+[ext_resource type="Texture2D" uid="uid://cfjquj76y07ct" path="res://assets/sprites/Real lava floor 1.png" id="4_76ywu"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_flgvc"]
+[ext_resource type="Texture2D" uid="uid://bjtslhedp7rfo" path="res://assets/sprites/Crystal floor 2.png" id="5_3grv3"]
+[ext_resource type="Texture2D" uid="uid://bo50nl18fi5sk" path="res://assets/sprites/Corrupted floor 1.png" id="6_wmq7i"]
+[ext_resource type="Script" uid="uid://k3f8pdab1rlu" path="res://scenes/levels/final_fight.gd" id="7_flgvc"]
+[ext_resource type="Script" uid="uid://pbf4e4pitr26" path="res://scenes/components/attack_spawner.gd" id="9_wjr40"]
+[ext_resource type="PackedScene" uid="uid://nv4p8133uej4" path="res://scenes/attacks/circle_stab1.tscn" id="10_akt2g"]
+[ext_resource type="PackedScene" uid="uid://bl0co1tcn673f" path="res://scenes/attacks/circle_stab_instant2.tscn" id="11_fd6nj"]
+[ext_resource type="PackedScene" uid="uid://d4mheoa7o4myy" path="res://scenes/attacks/mover_down.tscn" id="12_3grv3"]
+[ext_resource type="PackedScene" uid="uid://bibb5cbpaal5a" path="res://scenes/attacks/mover_left.tscn" id="13_bii1g"]
+[ext_resource type="PackedScene" uid="uid://cc6jbdnoyh2ip" path="res://scenes/attacks/mover_right.tscn" id="14_kctqd"]
+[ext_resource type="PackedScene" uid="uid://bep8ttpfcpeke" path="res://scenes/attacks/hole_punch_attack.tscn" id="15_wmq7i"]
+[ext_resource type="PackedScene" uid="uid://ct6di3a5e8crs" path="res://scenes/attacks/hole_punch_pro_max_plus_attack.tscn" id="16_flgvc"]
+[ext_resource type="Script" uid="uid://dsdt147dvej63" path="res://scenes/boss_fight.gd" id="17_1s4la"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(100, 20, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_76ywu"]
+size = Vector3(1, 20, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wjr40"]
+size = Vector3(100, 20, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if1f8"]
+render_priority = 0
+shader = ExtResource("1_ql2p3")
+shader_parameter/texture_1 = ExtResource("3_4mjmg")
+shader_parameter/texture_2 = ExtResource("4_76ywu")
+shader_parameter/texture_3 = ExtResource("5_3grv3")
+shader_parameter/texture_4 = ExtResource("6_wmq7i")
+shader_parameter/heat_map = ExtResource("2_hllwh")
+shader_parameter/uv_scale = Vector2(60, 40)
+shader_parameter/map_scale = Vector2(3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oq6wl"]
+material = SubResource("ShaderMaterial_if1f8")
+size = Vector3(375, 2, 375)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2y70"]
+size = Vector3(84, 18.063965, 116.08301)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wmq7i"]
+render_priority = 0
+shader = ExtResource("2_3grv3")
+shader_parameter/albedo_texture = ExtResource("3_wmq7i")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Animation" id="Animation_76ywu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/evil_guy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3grv3"]
+resource_name = "hit"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/evil_guy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 10, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HoldInteractable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"disable"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wmq7i"]
+resource_name = "return"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/evil_guy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 10, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HoldInteractable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"enable"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wmq7i"]
+_data = {
+&"RESET": SubResource("Animation_76ywu"),
+&"hit": SubResource("Animation_3grv3"),
+&"return": SubResource("Animation_wmq7i")
+}
+
+[node name="BossFight" type="Node3D" unique_id=364795650 node_paths=PackedStringArray("attackers", "interacter", "sprite", "backoff_attacker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+script = ExtResource("17_1s4la")
+attackers = [NodePath("Spawner/HolePunches")]
+interacter = NodePath("HoldInteractable")
+sprite = NodePath("Node3D/evil_guy")
+backoff_attacker = NodePath("Spawner/Center")
+backoff_attack = ExtResource("12_3grv3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1754021382]
+wait_time = 3.0
+autostart = true
+
+[node name="wall" type="StaticBody3D" parent="." unique_id=1626072858]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall" unique_id=940572293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9136353, 0)
+shape = SubResource("BoxShape3D_mlhcc")
+disabled = true
+
+[node name="wall2" type="StaticBody3D" parent="." unique_id=67487550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48.1668)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall2" unique_id=243851459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9136353, 0)
+shape = SubResource("BoxShape3D_mlhcc")
+disabled = true
+
+[node name="wall3" type="StaticBody3D" parent="." unique_id=459580839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.80537, 3.8146973e-06, 20.938023)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall3" unique_id=595174525]
+shape = SubResource("BoxShape3D_76ywu")
+disabled = true
+
+[node name="wall4" type="StaticBody3D" parent="." unique_id=427758463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.805, 0, 20.938)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall4" unique_id=1854691941]
+shape = SubResource("BoxShape3D_76ywu")
+disabled = true
+
+[node name="HoldInteractable" type="Area3D" parent="." unique_id=1249205757]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 13.28, 0)
+script = ExtResource("1_76ywu")
+duration = 5
+metadata/_custom_type_script = "uid://xeuftvjmdpjb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HoldInteractable" unique_id=1661174861]
+shape = SubResource("BoxShape3D_wjr40")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1235490204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25795364, 0, -0.018699646)
+mesh = SubResource("BoxMesh_oq6wl")
+
+[node name="Spawner" type="Node" parent="." unique_id=249457313]
+
+[node name="Center" type="Marker3D" parent="Spawner" unique_id=1392795899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389, 3.26, -9.82375)
+script = ExtResource("9_wjr40")
+attacks = Array[PackedScene]([ExtResource("10_akt2g"), ExtResource("11_fd6nj"), ExtResource("12_3grv3")])
+
+[node name="Right" type="Marker3D" parent="Spawner" unique_id=36455640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.26, 17.093)
+script = ExtResource("9_wjr40")
+attacks = Array[PackedScene]([ExtResource("13_bii1g")])
+
+[node name="Left" type="Marker3D" parent="Spawner" unique_id=967141603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 3.26, 17.093)
+script = ExtResource("9_wjr40")
+attacks = Array[PackedScene]([ExtResource("14_kctqd")])
+
+[node name="HolePunches" type="Node3D" parent="Spawner" unique_id=1016837371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+script = ExtResource("9_wjr40")
+attacks = Array[PackedScene]([ExtResource("15_wmq7i"), ExtResource("16_flgvc")])
+
+[node name="EvilZone" type="Area3D" parent="." unique_id=255079803]
+script = ExtResource("7_flgvc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EvilZone" unique_id=816701541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.935669, 8.532, -9.927734)
+shape = SubResource("BoxShape3D_x2y70")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2102665499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.28, 0)
+
+[node name="evil_guy" type="Sprite3D" parent="Node3D" unique_id=1166361039]
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 0, 0, 0, 2.25, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_wmq7i")
+billboard = 1
+texture = ExtResource("3_wmq7i")
+script = ExtResource("4_flgvc")
+shadow_enabled = false
+sprite_texture = ExtResource("3_wmq7i")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2024341073]
+libraries/ = SubResource("AnimationLibrary_wmq7i")
+
+[connection signal="body_entered" from="EvilZone" to="EvilZone" method="_on_body_entered"]
+[connection signal="body_exited" from="EvilZone" to="EvilZone" method="_on_body_exited"]

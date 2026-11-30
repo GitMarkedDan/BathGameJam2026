@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ccrgjlkangnrf"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_txqdm"]
+[ext_resource type="Texture2D" uid="uid://bf7weqkpga5fs" path="res://assets/sprites/HAND.png" id="2_csk07"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_1cgxu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qdufe"]
+render_priority = 0
+shader = ExtResource("1_txqdm")
+shader_parameter/albedo_texture = ExtResource("2_csk07")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[node name="hand" type="Sprite3D" unique_id=1322413950]
+material_override = SubResource("ShaderMaterial_qdufe")
+texture = ExtResource("2_csk07")
+script = ExtResource("3_1cgxu")
+sprite_texture = ExtResource("2_csk07")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"

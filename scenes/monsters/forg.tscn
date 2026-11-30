@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cw655wigwp8ls" path="res://scenes/monsters/forg.gd" id="1_8o3xt"]
 [ext_resource type="Resource" uid="uid://cjyi6evotmicj" path="res://resources/monsters/forg.tres" id="2_66mpd"]
-[ext_resource type="Resource" uid="uid://b6q3k2dkqbr2w" path="res://resources/items/frog_item.tres" id="2_lmxrl"]
+[ext_resource type="Resource" uid="uid://b6q3k2dkqbr2w" path="res://resources/items/shroom.tres" id="2_lmxrl"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_lmxrl"]
 [ext_resource type="Texture2D" uid="uid://1ruabxdqkvyx" path="res://assets/sprites/forg.png" id="4_4n4tr"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="5_8cntw"]

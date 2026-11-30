@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bep8ttpfcpeke"]
+
+[ext_resource type="Script" uid="uid://crsjexeh8pn7x" path="res://scenes/attacks/hole_punch_attack.gd" id="1_0j617"]
+[ext_resource type="PackedScene" uid="uid://be8lrcyk8clkg" path="res://scenes/projectiles/hole_punch.tscn" id="2_3comx"]
+
+[node name="HolePunch" type="Node3D" unique_id=2046177830]
+script = ExtResource("1_0j617")
+hole_punch_scene = ExtResource("2_3comx")

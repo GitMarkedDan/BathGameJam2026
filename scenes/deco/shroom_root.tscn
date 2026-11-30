@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b4eacbu6ulgxx"]
+
+[ext_resource type="Texture2D" uid="uid://bjrm16na4mna2" path="res://assets/sprites/root-1-0.png" id="1_nxgub"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xmg8b"]
+
+[node name="Shroom_root" type="Sprite3D" unique_id=775318166]
+texture = ExtResource("1_nxgub")
+hframes = 2
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1187401309]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1214086653]
+transform = Transform3D(5.466527, 0, 0, 0, 4.7553515, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_xmg8b")

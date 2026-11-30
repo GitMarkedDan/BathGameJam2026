@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dgwrxxc82mrqc"]
+
+[ext_resource type="Script" uid="uid://denbx5ivkun64" path="res://scenes/attack_templates/path_stab.gd" id="1_07soj"]
+[ext_resource type="PackedScene" uid="uid://bdlx03assww15" path="res://scenes/projectiles/spike.tscn" id="2_f2n0d"]
+
+[node name="PathStab" type="Node3D" unique_id=12994140]
+script = ExtResource("1_07soj")
+spike_scene = ExtResource("2_f2n0d")
+spikes_num = 12
+gap = 3.0

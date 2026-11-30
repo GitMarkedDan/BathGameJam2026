@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gg4g0a2rey1i"]
 
 [ext_resource type="Script" uid="uid://h2rcwgxk2rd6" path="res://scenes/monsters/phrique.gd" id="1_hrdr2"]
+[ext_resource type="PackedScene" uid="uid://dumjdqjc2qqmn" path="res://scenes/projectiles/dirt_chunk.tscn" id="2_5g5q4"]
 [ext_resource type="PackedScene" uid="uid://cbo4xm5sx3igw" path="res://scenes/projectiles/dirt_nuke.tscn" id="2_glo5i"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_pxpv6"]
 [ext_resource type="Resource" uid="uid://d1vui3c6dr4xi" path="res://resources/items/carrot.tres" id="3_6amva"]
@@ -47,7 +48,7 @@ _data = {
 &"kick": SubResource("Animation_gtrgd")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6amva"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xl7v1"]
 render_priority = 0
 shader = ExtResource("2_pxpv6")
 shader_parameter/albedo_texture = ExtResource("3_qqo3c")
@@ -59,12 +60,13 @@ shader_parameter/hframes = 1
 shader_parameter/vframes = 1
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kxdas"]
-radius = 0.7651367
+radius = 1.0195313
 height = 3.7841797
 
 [node name="Phrique" type="Node3D" unique_id=1202836473 node_paths=PackedStringArray("interacter", "sprite")]
 script = ExtResource("1_hrdr2")
 dirt_nuke = ExtResource("2_glo5i")
+dirt_chunk = ExtResource("2_5g5q4")
 carrot_item = ExtResource("3_6amva")
 music_farest = 45
 fastest = 2.0
@@ -79,12 +81,13 @@ libraries/ = SubResource("AnimationLibrary_6hi08")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=13592134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1601223, 0, 0)
-material_override = SubResource("ShaderMaterial_6amva")
+material_override = SubResource("ShaderMaterial_xl7v1")
 texture = ExtResource("3_qqo3c")
 hframes = 10
 script = ExtResource("4_ia3od")
 horizontal_frames = 10
 sprite_texture = ExtResource("3_qqo3c")
+alpha = null
 metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="Interactable" type="Area3D" parent="." unique_id=114004726]
@@ -98,7 +101,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.89208984, 0)
 shape = SubResource("CapsuleShape3D_kxdas")
 
 [node name="Timer" type="Timer" parent="." unique_id=1744618789]
-wait_time = 0.3
+wait_time = 0.75
 one_shot = true
 autostart = true
 

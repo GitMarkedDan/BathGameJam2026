@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ct6di3a5e8crs"]
+
+[ext_resource type="Script" uid="uid://dbwwhnhrgkait" path="res://scenes/attacks/hole_punch_pro_max_plus_attack.gd" id="1_oxpei"]
+[ext_resource type="PackedScene" uid="uid://be8lrcyk8clkg" path="res://scenes/projectiles/hole_punch.tscn" id="2_8aw0y"]
+[ext_resource type="PackedScene" uid="uid://cekasadnda37i" path="res://scenes/attacks/components/full_circle_stab.tscn" id="3_8aw0y"]
+
+[node name="HolePunchProMaxPlus" type="Node3D" unique_id=2046177830]
+script = ExtResource("1_oxpei")
+hole_punch_scene = ExtResource("2_8aw0y")
+full_circle_stab_scene = ExtResource("3_8aw0y")

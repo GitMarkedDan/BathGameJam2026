@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b70qhd3hfkxpf"]
+
+[ext_resource type="Texture2D" uid="uid://durdy2ywq7lr4" path="res://assets/sprites/Orbeez.png" id="1_3wbnk"]
+[ext_resource type="Script" uid="uid://bvia0k10vo0ht" path="res://scenes/monsters/animated_player_sprite3d.gd" id="2_piloq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
+
+[sub_resource type="Animation" id="Animation_y8ggp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_66xw7"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.53333336, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.16666669, 0.76666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.2, 0), Vector3(0, 0.4904027, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_405xj"]
+_data = {
+&"RESET": SubResource("Animation_y8ggp"),
+&"idle": SubResource("Animation_66xw7")
+}
+
+[node name="orbeez" type="Node3D" unique_id=2077550278]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=870995927]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=892248555]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+shape = SubResource("SphereShape3D_xmg8b")
+
+[node name="AnimatedPlayerSprite3D" type="Sprite3D" parent="." unique_id=1942161923 node_paths=PackedStringArray("animation_player")]
+texture = ExtResource("1_3wbnk")
+hframes = 4
+script = ExtResource("2_piloq")
+animation_player = NodePath("idle")
+metadata/_custom_type_script = "uid://bvia0k10vo0ht"
+
+[node name="idle" type="AnimationPlayer" parent="AnimatedPlayerSprite3D" unique_id=189725696]
+libraries/ = SubResource("AnimationLibrary_405xj")

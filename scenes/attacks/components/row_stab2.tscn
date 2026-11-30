@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dlrffi85bsfe4"]
+
+[ext_resource type="Script" uid="uid://4ucy87n378g5" path="res://scenes/attacks/transparent_attack.gd" id="1_o1o1j"]
+[ext_resource type="PackedScene" uid="uid://b2guqfnnpjkcb" path="res://scenes/attack_templates/row_stab.tscn" id="2_fktjx"]
+[ext_resource type="PackedScene" uid="uid://bdlx03assww15" path="res://scenes/projectiles/spike.tscn" id="3_utw8h"]
+
+[node name="RowStab2" type="Node3D" unique_id=2118992314]
+script = ExtResource("1_o1o1j")
+
+[node name="RowStab" parent="." unique_id=631975209 instance=ExtResource("2_fktjx")]
+offset = Vector3(3, 0, 0)
+spike_scene = ExtResource("3_utw8h")
+spikes_radius = 12

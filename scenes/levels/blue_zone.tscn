@@ -18,6 +18,12 @@
 [ext_resource type="PackedScene" uid="uid://bvlc8j7i7unbr" path="res://scenes/monsters/blorp.tscn" id="12_nfph8"]
 [ext_resource type="PackedScene" uid="uid://dfga4bys3wequ" path="res://scenes/monsters/drill.tscn" id="13_8vey4"]
 [ext_resource type="PackedScene" uid="uid://dm5qi2ymu487h" path="res://scenes/monsters/glorb.tscn" id="14_qq783"]
+[ext_resource type="PackedScene" uid="uid://c7tpd8aq733ba" path="res://scenes/monsters/clyde.tscn" id="19_vm6lr"]
+[ext_resource type="PackedScene" uid="uid://ceysa0vsduypv" path="res://scenes/gate.tscn" id="20_f8m53"]
+[ext_resource type="Script" uid="uid://tcc60tbpycpf" path="res://scenes/components/item.gd" id="21_d8swx"]
+[ext_resource type="Resource" uid="uid://brtqkdbuve8yp" path="res://resources/items/glob.tres" id="22_7j7h8"]
+[ext_resource type="Resource" uid="uid://d1vui3c6dr4xi" path="res://resources/items/carrot.tres" id="23_g51pt"]
+[ext_resource type="Resource" uid="uid://b6q3k2dkqbr2w" path="res://resources/items/shroom.tres" id="24_5vy3s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
 size = Vector3(500, 2, 500)
@@ -144,8 +150,17 @@ frame = 1
 [node name="Drill" parent="Monsters" unique_id=1632813000 instance=ExtResource("13_8vey4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -1, 5.75)
 
-[node name="Glorb" parent="Monsters" unique_id=1616413059 instance=ExtResource("14_qq783")]
+[node name="Glorb" parent="Monsters" unique_id=1616413059 node_paths=PackedStringArray("stalk_zone", "retreat_point") instance=ExtResource("14_qq783")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.616425, 7.6363773, 2.25)
+stalk_zone = NodePath("../../Area3D")
+retreat_point = NodePath("../../Area3D/Marker3D")
+
+[node name="Clyde" parent="Monsters" unique_id=1478379498 instance=ExtResource("19_vm6lr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.601166, 4.245, 9.497231)
+
+[node name="Gate" parent="Monsters" unique_id=309784429 instance=ExtResource("20_f8m53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.625, 4.25, 8.125)
+items = Array[ExtResource("21_d8swx")]([ExtResource("22_7j7h8"), ExtResource("23_g51pt"), ExtResource("24_5vy3s")])
 
 [node name="FrogNodes" type="Node" parent="." unique_id=1880514017]
 

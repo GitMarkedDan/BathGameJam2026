@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://iln3og7mqtta"]
+
+[ext_resource type="Texture2D" uid="uid://dqkakbaer7rcn" path="res://assets/sprites/curvy_tree.png" id="1_ag5oc"]
+
+[node name="Curvy_tree" type="Sprite3D" unique_id=2055075368]
+texture = ExtResource("1_ag5oc")
+hframes = 3

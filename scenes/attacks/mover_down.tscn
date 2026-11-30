@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d4mheoa7o4myy"]
+
+[ext_resource type="Script" uid="uid://4ucy87n378g5" path="res://scenes/attacks/transparent_attack.gd" id="1_kkng3"]
+[ext_resource type="PackedScene" uid="uid://dflvj21dhejps" path="res://scenes/attack_templates/mover.tscn" id="2_iegbi"]
+[ext_resource type="PackedScene" uid="uid://dlrffi85bsfe4" path="res://scenes/attacks/components/row_stab2.tscn" id="3_f7g88"]
+
+[node name="MoverDown" type="Node3D" unique_id=2032673489]
+script = ExtResource("1_kkng3")
+
+[node name="Mover" parent="." unique_id=644730591 instance=ExtResource("2_iegbi")]
+row_stab_scene = ExtResource("3_f7g88")
+frequency = 0.33
+velocity = Vector3(0, 0, 12)

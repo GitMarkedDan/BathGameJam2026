@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://c7tpd8aq733ba"]
 
-[ext_resource type="Script" uid="uid://bsw3ki3mnbrun" path="res://scenes/monsters/idle_creature.gd" id="1_pdqlr"]
+[ext_resource type="Script" uid="uid://dn58sgyql0bc" path="res://scenes/monsters/clyde.gd" id="1_eq3aj"]
 [ext_resource type="Resource" uid="uid://d1ruutdg0u3xj" path="res://resources/monsters/clyde.tres" id="2_eq3aj"]
+[ext_resource type="Resource" uid="uid://brtqkdbuve8yp" path="res://resources/items/glob.tres" id="2_fjd5v"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_pdqlr"]
 [ext_resource type="Texture2D" uid="uid://f0mccr4bicr8" path="res://assets/sprites/clyde.png" id="3_eq3aj"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_fjd5v"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_5svtb"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_e4ktn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjd5v"]
 render_priority = 0
 shader = ExtResource("2_pdqlr")
 shader_parameter/albedo_texture = ExtResource("3_eq3aj")
@@ -60,7 +61,8 @@ _data = {
 size = Vector3(7.3, 4.7000003, 1)
 
 [node name="Clyde" type="Node3D" unique_id=1478379498 node_paths=PackedStringArray("anim_players", "interacter", "sprite")]
-script = ExtResource("1_pdqlr")
+script = ExtResource("1_eq3aj")
+clydes_blob = ExtResource("2_fjd5v")
 anim_players = [NodePath("idle")]
 type = ExtResource("2_eq3aj")
 interacter = NodePath("Interactable")
@@ -68,7 +70,7 @@ sprite = NodePath("SpriteObject")
 metadata/_custom_type_script = "uid://bsw3ki3mnbrun"
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1161679847]
-material_override = SubResource("ShaderMaterial_e4ktn")
+material_override = SubResource("ShaderMaterial_fjd5v")
 texture = ExtResource("3_eq3aj")
 hframes = 2
 script = ExtResource("4_fjd5v")

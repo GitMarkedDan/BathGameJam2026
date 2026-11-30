@@ -3,21 +3,32 @@ extends Node
 @export var default_scene: PackedScene
 @export var debug_scene: PackedScene
 
+var backup_scenes: Array[Node] = []
 var scene: Node
 
+func clear_backup_scenes():
+	for b_scene in backup_scenes:
+		get_tree().get_root().remove_child(b_scene)
+
+func exit_into_scene(packed_scene: PackedScene):
+	clear_backup_scenes()
+	switch_scene(packed_scene)
+
+func load_backup_scene(backup_scene: PackedScene):
+	backup_scenes.push_back(_load_scene(backup_scene))
+
 func switch_scene(packed_scene: PackedScene):
-	var loaded_scene := packed_scene.instantiate()
-	
 	get_tree().get_root().remove_child(scene)
-	get_tree().get_root().add_child(loaded_scene)
+	scene = _load_scene(packed_scene)
 	
-	scene = loaded_scene
+func _load_scene(scene: PackedScene) -> Node:
+	var loaded_scene := scene.instantiate()
+	get_tree().get_root().add_child(loaded_scene)
+	return loaded_scene
 
 	# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var packed_scene := debug_scene if debug_scene else default_scene
-	scene = packed_scene.instantiate()
-	get_tree().get_root().add_child.call_deferred(scene)
+	scene = get_tree().get_current_scene()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b1nljc03tn16k"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_xt4qj"]
+[ext_resource type="Texture2D" uid="uid://bb6760avhewu8" path="res://assets/sprites/Tall mush.png" id="2_8ul6h"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_wt6lq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xt4qj"]
+render_priority = 0
+shader = ExtResource("1_xt4qj")
+shader_parameter/albedo_texture = ExtResource("2_8ul6h")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(6.1129913, 10.529541, 2.7441406)
+
+[node name="shroom_tree" type="Sprite3D" unique_id=652789767]
+material_override = SubResource("ShaderMaterial_xt4qj")
+texture = ExtResource("2_8ul6h")
+hframes = 2
+script = ExtResource("3_wt6lq")
+horizontal_frames = 2
+sprite_texture = ExtResource("2_8ul6h")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1985967603]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2141639309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008415222, 0.08532715, 0)
+shape = SubResource("BoxShape3D_mlhcc")

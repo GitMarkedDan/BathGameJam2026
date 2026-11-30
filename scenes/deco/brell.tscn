@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://kapwrrelpft"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_5fb2u"]
+[ext_resource type="Texture2D" uid="uid://c7go1lmt7skl3" path="res://assets/sprites/brell.png" id="2_hkrtk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fb2u"]
+render_priority = 0
+shader = ExtResource("1_5fb2u")
+shader_parameter/albedo_texture = ExtResource("2_hkrtk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hkrtk"]
+size = Vector3(1.472229, 1, 1)
+
+[node name="Brell" type="Sprite3D" unique_id=1767612145]
+material_override = SubResource("ShaderMaterial_5fb2u")
+texture = ExtResource("2_hkrtk")
+hframes = 2
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1159343012]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=425018862]
+transform = Transform3D(5.196978, 0, 0, 0, 10.335737, 0, 0, 0, 1, -0.16841254, 0.77145433, 0)
+shape = SubResource("BoxShape3D_hkrtk")

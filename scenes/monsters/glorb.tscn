@@ -11,7 +11,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xmg8b"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3i8bl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j2s13"]
 render_priority = 0
 shader = ExtResource("2_l46tj")
 shader_parameter/albedo_texture = ExtResource("3_3i8bl")
@@ -130,7 +130,7 @@ metadata/_custom_type_script = "uid://uo05vtvd5178"
 shape = SubResource("SphereShape3D_xmg8b")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=1682216845]
-material_override = SubResource("ShaderMaterial_3i8bl")
+material_override = SubResource("ShaderMaterial_j2s13")
 texture = ExtResource("3_3i8bl")
 hframes = 13
 frame = 3

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b2guqfnnpjkcb"]
+
+[ext_resource type="Script" uid="uid://c2mwf36blf0bl" path="res://scenes/attack_templates/row_stab.gd" id="1_44o6r"]
+
+[node name="RowStab" type="Node3D" unique_id=631975209]
+script = ExtResource("1_44o6r")

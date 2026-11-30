@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c1ikbm44peww7"]
+
+[ext_resource type="Texture2D" uid="uid://dwydobv2j5lbl" path="res://assets/sprites/LAVA.png" id="1_pidh8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xmg8b"]
+
+[node name="Lava1" type="Sprite3D" unique_id=1522811167]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+texture = ExtResource("1_pidh8")
+hframes = 4
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1841671814]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=798903711]
+transform = Transform3D(9.256235, 0, 0, 0, 5.299417, 2.842171e-14, 0, 1.4210855e-14, 9.484019, -0.16027164, -0.01878357, -8.210559e-10)
+shape = SubResource("BoxShape3D_xmg8b")

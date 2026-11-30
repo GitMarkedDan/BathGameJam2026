@@ -10,7 +10,6 @@ extends Beast
 @export var spin_delay: float = 0.1
 @export var spin_time: float = 0.1
 
-
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var hurtbox: DamageZone = $DamageZone
@@ -89,8 +88,6 @@ func flip_tween(dura) -> Tween:
 	return tween
 	
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if not stalking:
 		return

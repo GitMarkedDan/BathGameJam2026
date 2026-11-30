@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bibb5cbpaal5a"]
+
+[ext_resource type="Script" uid="uid://4ucy87n378g5" path="res://scenes/attacks/transparent_attack.gd" id="1_f80hx"]
+[ext_resource type="PackedScene" uid="uid://dflvj21dhejps" path="res://scenes/attack_templates/mover.tscn" id="2_vsy7e"]
+[ext_resource type="PackedScene" uid="uid://w2ck4n0a1vmj" path="res://scenes/attacks/components/row_stab1.tscn" id="3_1o5un"]
+
+[node name="Mover1" type="Node3D" unique_id=1612400570]
+script = ExtResource("1_f80hx")
+
+[node name="Mover" parent="." unique_id=644730591 instance=ExtResource("2_vsy7e")]
+row_stab_scene = ExtResource("3_1o5un")
+frequency = 0.15
+lifespan = 2.0
+velocity = Vector3(-15, 0, 0)

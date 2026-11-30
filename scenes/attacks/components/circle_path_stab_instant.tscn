@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bcg1oi4hg6xik"]
+
+[ext_resource type="Script" uid="uid://4ucy87n378g5" path="res://scenes/attacks/transparent_attack.gd" id="1_t7e4j"]
+[ext_resource type="PackedScene" uid="uid://dgwrxxc82mrqc" path="res://scenes/attack_templates/path_stab.tscn" id="2_31cic"]
+
+[node name="CirclePathStab" type="Node3D" unique_id=1269142453]
+script = ExtResource("1_t7e4j")
+
+[node name="PathStab" parent="." unique_id=12994140 instance=ExtResource("2_31cic")]
+spikes_num = 20
+skip_spikes_count = 2
+gap = 4.0

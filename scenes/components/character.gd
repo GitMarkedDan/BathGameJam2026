@@ -13,8 +13,7 @@ const SPRINT_SPEED_BOOST := 3
 @onready var spinner: Spinner = $SpinnerSprite/SubViewport/Control
 
 @export var invulnerable_time: float = 1.5
-
-@export var max_health: int = 3
+@export var max_health: int = 5
 @export var max_stamina: float = 2.0
 
 var sprint_overdrive := false
@@ -24,12 +23,17 @@ var stamina := max_stamina
 var invuln_time := 0.0
 var facing_dir : Direction = Direction.DOWN
 var direction := Vector3.ZERO
+var can_move := true
+var respawn_location: Vector3 = Vector3.ZERO
+
+var locked_in := false
 
 var interacterables: Array[Interactable] = []
 
 var inventory: Array[Item] = []
 
 signal inventory_changed()
+signal death()
 
 enum Direction {
 	LEFT,
@@ -90,6 +94,9 @@ func _physics_process(delta: float) -> void:
 	invuln_time -= delta;
 	if invuln_time <= 0:
 		flasher.stop()
+		
+	if not can_move: 
+		return
 	
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
@@ -172,12 +179,18 @@ func get_direction_name(dir: Direction) -> String:
 
 func damage(hp = 1):
 	if invuln_time <= 0:
-		print(hp)
+		spinner.visible = false
 		health -= hp
-		print(health)
-		invuln_time = invulnerable_time
-		flasher.play("flash")
+		if health > 0:
+			invuln_time = invulnerable_time
+			flasher.play("flash")
+		else:
+			death.emit()
 		
 func get_item(item: Item):
 	inventory.push_back(item)
+	inventory_changed.emit(inventory)
+
+func remove_item(item: Item):
+	inventory.erase(item)
 	inventory_changed.emit(inventory)

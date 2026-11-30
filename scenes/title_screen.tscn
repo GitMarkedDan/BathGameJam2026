@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://blrado3a2djwm"]
-
-[node name="TitleScreen" type="Control" unique_id=1462927454]
-layout_mode = 3
-anchors_preset = 0

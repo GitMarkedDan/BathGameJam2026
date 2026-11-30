@@ -42,7 +42,7 @@ _data = {
 &"idle": SubResource("Animation_8bkyh")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_27bni"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwn3n"]
 render_priority = 0
 shader = ExtResource("1_lwn3n")
 shader_parameter/albedo_texture = ExtResource("2_uaexe")
@@ -53,7 +53,7 @@ shader_parameter/outline_thickness = 10.0
 shader_parameter/hframes = 1
 shader_parameter/vframes = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_t3eq8"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_lwn3n"]
 
 [node name="crystal_droplet" type="Node3D" unique_id=1491554986]
 
@@ -62,7 +62,7 @@ libraries/ = SubResource("AnimationLibrary_irvb3")
 
 [node name="SpriteObject" type="Sprite3D" parent="." unique_id=262378293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1216038, 0)
-material_override = SubResource("ShaderMaterial_27bni")
+material_override = SubResource("ShaderMaterial_lwn3n")
 texture = ExtResource("2_uaexe")
 hframes = 8
 script = ExtResource("3_bfcht")
@@ -75,4 +75,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3696301, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpriteObject/StaticBody3D" unique_id=243544798]
 transform = Transform3D(3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("BoxShape3D_t3eq8")
+shape = SubResource("BoxShape3D_lwn3n")

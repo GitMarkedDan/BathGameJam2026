@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://be8lrcyk8clkg"]
+
+[ext_resource type="Script" uid="uid://c4is8cido6cb2" path="res://scenes/projectiles/hole_punch.gd" id="1_7oedx"]
+[ext_resource type="Texture2D" uid="uid://c2ah4h2pih4u" path="res://assets/sprites/leg_hole.png" id="2_epgfl"]
+[ext_resource type="Script" uid="uid://uyk6sq3c6e4v" path="res://scenes/components/hurt_box.gd" id="3_fn0nj"]
+
+[sub_resource type="Animation" id="Animation_7oedx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageZone:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fn0nj"]
+resource_name = "punch"
+length = 2.3000000000000003
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 1.2, 1.25, 1.3000001, 1.35, 1.4000001, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 4, 3, 2, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageZone:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.25, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_emit_punched"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6qv4u"]
+_data = {
+&"RESET": SubResource("Animation_7oedx"),
+&"punch": SubResource("Animation_fn0nj")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(11.81543, 7.7958984, 6.71875)
+
+[node name="HolePunch" type="Node3D" unique_id=1611106392]
+script = ExtResource("1_7oedx")
+metadata/_custom_type_script = "uid://cl4irwt2gxi1d"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2146916071]
+billboard = 1
+texture = ExtResource("2_epgfl")
+hframes = 5
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=212240292]
+libraries/ = SubResource("AnimationLibrary_6qv4u")
+
+[node name="DamageZone" type="Area3D" parent="." unique_id=1054206589]
+script = ExtResource("3_fn0nj")
+metadata/_custom_type_script = "uid://uyk6sq3c6e4v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageZone" unique_id=991798549]
+shape = SubResource("BoxShape3D_mlhcc")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdk4l6amgo3te"]
 
 [ext_resource type="Script" uid="uid://18a0f3xr1nae" path="res://scenes/monsters/fly.gd" id="1_x7enu"]
-[ext_resource type="Resource" uid="uid://de0fhe5ee4wkl" path="res://fly.tres" id="2_2l1dv"]
+[ext_resource type="Resource" uid="uid://de0fhe5ee4wkl" path="res://resources/monsters/fly.tres" id="2_2l1dv"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="3_x7enu"]
 [ext_resource type="Texture2D" uid="uid://dtwf43xsfprvq" path="res://assets/sprites/fly.png" id="4_2l1dv"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="5_4u2vf"]

@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/shroom_music.mp3-0300ecde738f46fb38acf38aac2d
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

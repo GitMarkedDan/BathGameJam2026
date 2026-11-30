@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://btdxpocpncoa6"]
+
+[ext_resource type="Texture2D" uid="uid://cgdbnv4wq6ao8" path="res://assets/sprites/clyde2.png" id="1_26qv6"]
+[ext_resource type="Script" uid="uid://bvia0k10vo0ht" path="res://scenes/monsters/animated_player_sprite3d.gd" id="2_i5dx7"]
+
+[sub_resource type="Animation" id="Animation_bjn03"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_uaa4i"]
+resource_name = "idle"
+length = 1.5333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.63333344),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_55gmo"]
+_data = {
+&"RESET": SubResource("Animation_bjn03"),
+&"idle": SubResource("Animation_uaa4i")
+}
+
+[node name="clyde2" type="Node3D" unique_id=1925598676]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=904045490]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1287092200]
+
+[node name="AnimatedPlayerSprite3D" type="Sprite3D" parent="." unique_id=1249220719 node_paths=PackedStringArray("animation_player")]
+texture = ExtResource("1_26qv6")
+hframes = 2
+script = ExtResource("2_i5dx7")
+animation_player = NodePath("idle")
+metadata/_custom_type_script = "uid://bvia0k10vo0ht"
+
+[node name="idle" type="AnimationPlayer" parent="AnimatedPlayerSprite3D" unique_id=1948086012]
+libraries/ = SubResource("AnimationLibrary_55gmo")

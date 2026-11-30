@@ -2,10 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b8wusf51gynn3" path="res://scenes/levels/main_map.gd" id="1_ps7wi"]
 [ext_resource type="Texture2D" uid="uid://bab6t1jdltcuy" path="res://assets/sprites/heat_sqr.png" id="2_nhjuo"]
-[ext_resource type="AudioStream" uid="uid://cf3tb5jnwaxn5" path="res://assets/audio/lava_lamp_music.mp3" id="3_ktaa8"]
-[ext_resource type="AudioStream" uid="uid://bwh1jclqefqj8" path="res://assets/audio/shroom_music.mp3" id="4_pxdr0"]
-[ext_resource type="AudioStream" uid="uid://c6fc08ktf6p5l" path="res://assets/audio/corruption.mp3" id="5_tgn0f"]
-[ext_resource type="AudioStream" uid="uid://d1pqvf1sjntop" path="res://assets/audio/crystal_idle.mp3" id="6_qi7bc"]
 [ext_resource type="Shader" uid="uid://c03t1uh5xxaqy" path="res://src/shaders/heat_map.gdshader" id="7_5r2tt"]
 [ext_resource type="Texture2D" uid="uid://b0ukwnh2q7won" path="res://assets/sprites/shroom_2.PNG" id="8_5x3dr"]
 [ext_resource type="Texture2D" uid="uid://dv45gbodi8uil" path="res://assets/sprites/lava_1.PNG" id="9_iv7cg"]
@@ -37,11 +33,6 @@ size = Vector3(375, 2, 375)
 [node name="MainMap" type="Node3D" unique_id=1566859484]
 script = ExtResource("1_ps7wi")
 heat_map = ExtResource("2_nhjuo")
-map_size = Vector2(375, 375)
-lava_music = ExtResource("3_ktaa8")
-shroom_music = ExtResource("4_pxdr0")
-corruption_music = ExtResource("5_tgn0f")
-gem_music = ExtResource("6_qi7bc")
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=84344554 groups=["floor"]]
 

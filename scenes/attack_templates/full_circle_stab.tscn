@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bjsg5omxwgo5s"]
+
+[ext_resource type="Script" uid="uid://bbxndeygvobq" path="res://scenes/attack_templates/full_circle_stab.gd" id="1_mhdyd"]
+[ext_resource type="PackedScene" uid="uid://dgwrxxc82mrqc" path="res://scenes/attack_templates/path_stab.tscn" id="2_qiitn"]
+
+[node name="FullCircleStab" type="Node3D" unique_id=323008280]
+script = ExtResource("1_mhdyd")
+path_stab_scene = ExtResource("2_qiitn")
+paths = 8

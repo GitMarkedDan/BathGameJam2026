@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://m57lwafi6btt"]
+
+[ext_resource type="Script" uid="uid://mvnq4ttukg85" path="res://scenes/title_screener.gd" id="1_cpxvw"]
+[ext_resource type="PackedScene" uid="uid://hxmfo0xhb1kg" path="res://scenes/main.tscn" id="2_npvdf"]
+[ext_resource type="PackedScene" uid="uid://bw5p45yxwiidv" path="res://scenes/levels/main_map.tscn" id="3_q8508"]
+[ext_resource type="Texture2D" uid="uid://b44it4jestp5w" path="res://resources/title_screen_animated.tres" id="4_c4ruh"]
+[ext_resource type="Texture2D" uid="uid://cglmuiqsuqcfn" path="res://assets/sprites/rocket.png" id="5_n11ar"]
+[ext_resource type="Texture2D" uid="uid://ywoxt4hvtp3m" path="res://assets/sprites/trigger warning.png" id="6_npvdf"]
+
+[sub_resource type="Animation" id="Animation_w8uqo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2064, -184.00012)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Fade/ColorRect:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Fade/TextureRect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_r23qo"]
+resource_name = "fade"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Fade/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Fade/TextureRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.99, 4.02),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_a4ium"]
+resource_name = "land"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.5946041, 1),
+"update": 0,
+"values": [Vector2(1864.0001, -304), Vector2(1392, 160)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r23qo"]
+_data = {
+&"RESET": SubResource("Animation_w8uqo"),
+&"fade": SubResource("Animation_r23qo"),
+&"land": SubResource("Animation_a4ium")
+}
+
+[node name="TitleScreen" type="Control" unique_id=2025591687]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cpxvw")
+main_scene = ExtResource("2_npvdf")
+first_map = ExtResource("3_q8508")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1940027102]
+layout_mode = 0
+offset_left = -259.0
+offset_top = -217.0
+offset_right = 2075.0
+offset_bottom = 1208.0
+color = Color(0.03137255, 0.03529412, 0.05882353, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1132487351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 250.0
+offset_right = -228.66663
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=636046361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_c4ruh")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="." unique_id=248334731]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1598772340]
+position = Vector2(2064, -184.00012)
+rotation = 0.7853982
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_n11ar")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=1678109142]
+libraries/ = SubResource("AnimationLibrary_r23qo")
+
+[node name="Fade" type="Control" parent="." unique_id=975128203]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Fade" unique_id=1853213958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Fade" unique_id=1078864697]
+visible = false
+layout_mode = 0
+offset_left = -156.0
+offset_top = -171.0
+offset_right = 2004.0
+offset_bottom = 1449.0
+texture = ExtResource("6_npvdf")

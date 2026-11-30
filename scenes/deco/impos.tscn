@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cb5a4co36hjm4"]
+
+[ext_resource type="Texture2D" uid="uid://b1fdceshuv2fj" path="res://assets/sprites/imposta.png" id="1_1dduc"]
+
+[node name="impos" type="Sprite3D" unique_id=938430416]
+texture = ExtResource("1_1dduc")

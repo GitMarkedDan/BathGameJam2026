@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dflvj21dhejps"]
+
+[ext_resource type="Script" uid="uid://bnhfx16dngqoh" path="res://scenes/attack_templates/mover.gd" id="1_jbgwu"]
+
+[node name="Mover" type="Node3D" unique_id=644730591]
+script = ExtResource("1_jbgwu")

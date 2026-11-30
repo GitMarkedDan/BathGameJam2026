@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b7rmp7fk4cqdg"]
+
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="1_hudsw"]
+[ext_resource type="Script" uid="uid://dg6evs1q1r7lc" path="res://scenes/gate.gd" id="1_nbnmf"]
+[ext_resource type="Texture2D" uid="uid://tivq1ou3lmw4" path="res://assets/sprites/gate.png" id="2_wi8tm"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_nbnmf"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_rqvqh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbnmf"]
+render_priority = 0
+shader = ExtResource("1_hudsw")
+shader_parameter/albedo_texture = ExtResource("2_wi8tm")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.33999997, 0.33999997, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(5.4509277, 6.0585938, 1.5107422)
+
+[node name="Gate" type="Node3D" unique_id=309784429]
+script = ExtResource("1_nbnmf")
+
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=367322975]
+material_override = SubResource("ShaderMaterial_nbnmf")
+texture = ExtResource("2_wi8tm")
+script = ExtResource("3_nbnmf")
+sprite_texture = ExtResource("2_wi8tm")
+outline_color = Color(1, 0.33999997, 0.33999997, 1)
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1131148370]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1559692879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5928874, 0.03490153, 0)
+shape = SubResource("BoxShape3D_mlhcc")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=510358973]
+script = ExtResource("5_rqvqh")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Interactable" unique_id=579383705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5928874, 0.03490153, 0)
+shape = SubResource("BoxShape3D_mlhcc")

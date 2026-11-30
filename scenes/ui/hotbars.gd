@@ -18,6 +18,8 @@ func load_inventory(inv: Array[Item]) -> void:
 			slot.texture = null
 
 func _process(delta: float) -> void:
+	if player.locked_in:
+		inventory.visible = false
 	health_bar.value = player.health
 	stamina_bar.value = player.stamina
 	

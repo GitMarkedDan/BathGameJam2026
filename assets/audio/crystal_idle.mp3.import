@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/crystal_idle.mp3-decd819a6b9cc629296329b4e295
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

@@ -1,10 +1,51 @@
 [gd_scene format=3 uid="uid://hxmfo0xhb1kg"]
 
-[ext_resource type="PackedScene" uid="uid://rj4tgqb2xr3r" path="res://scenes/ui/menus.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bfsbpoyvlgcpw" path="res://scenes/ui/menus.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://dm6p2kdfhat4x" path="res://scenes/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://b2rehixuwp7yk" path="res://scenes/components/character.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://bmm5504w7d66" path="res://scenes/ui/hotbars.tscn" id="3_sugp2"]
 
+[sub_resource type="Animation" id="Animation_tbgi4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jyhfs"]
+resource_name = "fade"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tbgi4"]
+_data = {
+&"RESET": SubResource("Animation_tbgi4"),
+&"fade": SubResource("Animation_jyhfs")
+}
+
 [node name="Main" type="Node3D" unique_id=1648110774]
+script = ExtResource("1_jyhfs")
+
+[node name="Menus" parent="." unique_id=1948097783 instance=ExtResource("1_0wfyh")]
 
 [node name="Control" type="Control" parent="." unique_id=1018561684]
 layout_mode = 3
@@ -13,6 +54,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="vbox" parent="Control" unique_id=1038931575 instance=ExtResource("3_sugp2")]
 layout_mode = 1
@@ -24,23 +66,44 @@ offset_right = 474.0
 grow_horizontal = 1
 grow_vertical = 0
 
-[node name="Menus" parent="." unique_id=1059515569 instance=ExtResource("1_0wfyh")]
-visible = false
-
 [node name="CharacterBody3D" parent="." unique_id=36855276 instance=ExtResource("2_0wfyh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="CameraPivot" type="Marker3D" parent="CharacterBody3D" unique_id=1282996962]
 transform = Transform3D(1, 0, 0, 0, 0.96126145, 0.2756373, 0, -0.2756373, 0.96126145, 0, 0.063, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=1966442890]
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=1966442890 groups=["camera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 120)
 fov = 7.5
 size = 6.608
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=722259139]
 transform = Transform3D(0.1302397, 0.9659434, -0.22358683, -0.48256937, 0.2587514, 0.83676434, 0.86612034, -0.0010837913, 0.49983436, 0, 25, 0)
-light_energy = 3.0
+light_color = Color(0.49001253, 0.61026955, 0.75821805, 1)
+light_energy = 0.75
+light_indirect_energy = 2.0
 shadow_enabled = true
 shadow_bias = 0.2
 directional_shadow_max_distance = 1000.0
+
+[node name="Fade" type="Control" parent="." unique_id=576413871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Fade" unique_id=4151237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade" unique_id=215765740]
+libraries/ = SubResource("AnimationLibrary_tbgi4")

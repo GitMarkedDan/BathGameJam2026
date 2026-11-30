@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dcdha1lqgnuqu"]
+
+[ext_resource type="Texture2D" uid="uid://dxxv71s6ojmi1" path="res://assets/sprites/eding 2 frerfrrfe.png" id="1_oljdd"]
+
+[node name="End2" type="Control" unique_id=791824915]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=465757838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_oljdd")
+expand_mode = 5
