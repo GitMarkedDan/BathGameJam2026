@@ -50,6 +50,10 @@ func get_section(pos: Vector3) -> Section:
 func _ready() -> void:
 	if image.is_compressed():
 		image.decompress()
+		
+	if Engine.is_editor_hint():
+		return
+	
 	music_player.play()
 	section_changed.connect(func(new_section: Section):
 		var playback := music_player.get_stream_playback() as AudioStreamPlaybackInteractive

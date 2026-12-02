@@ -1629,7 +1629,7 @@ size = Vector3(62.725098, 50, 1)
 [node name="MainMap" type="Node3D" unique_id=1566859484 node_paths=PackedStringArray("player_spawn", "music_player")]
 script = ExtResource("1_6pppx")
 heat_map = ExtResource("2_qkvbd")
-player_spawn = NodePath("ship/corrupt")
+player_spawn = NodePath("ship/Marker3D")
 music_switch_time = 1.0
 music_player = NodePath("Music")
 
