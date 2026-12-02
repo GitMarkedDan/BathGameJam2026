@@ -1,0 +1,29 @@
+[gd_resource type="AudioStreamInteractive" format=3 uid="uid://dwpnxu4686kl8"]
+
+[ext_resource type="AudioStream" uid="uid://ba5e5e12a1sky" path="res://assets/audio/lava_cut.mp3" id="1_puq33"]
+[ext_resource type="AudioStream" uid="uid://bwh1jclqefqj8" path="res://assets/audio/shroom_music.mp3" id="2_xn5l1"]
+[ext_resource type="AudioStream" uid="uid://c6fc08ktf6p5l" path="res://assets/audio/corruption.mp3" id="3_flmgc"]
+[ext_resource type="AudioStream" uid="uid://d1pqvf1sjntop" path="res://assets/audio/crystal_idle.mp3" id="4_wa4tr"]
+
+[resource]
+clip_count = 4
+clip_0/name = &"Lava"
+clip_0/stream = ExtResource("1_puq33")
+clip_0/auto_advance = 0
+clip_1/name = &"Shroom"
+clip_1/stream = ExtResource("2_xn5l1")
+clip_1/auto_advance = 0
+clip_2/name = &"Corrupt"
+clip_2/stream = ExtResource("3_flmgc")
+clip_2/auto_advance = 0
+clip_3/name = &"Gem"
+clip_3/stream = ExtResource("4_wa4tr")
+clip_3/auto_advance = 0
+_transitions = {
+Vector2i(-1, -1): {
+"fade_beats": 1.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 1
+}
+}

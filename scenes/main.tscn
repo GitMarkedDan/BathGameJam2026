@@ -77,15 +77,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 120)
 fov = 7.5
 size = 6.608
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=722259139]
-transform = Transform3D(0.1302397, 0.9659434, -0.22358683, -0.48256937, 0.2587514, 0.83676434, 0.86612034, -0.0010837913, 0.49983436, 0, 25, 0)
-light_color = Color(0.49001253, 0.61026955, 0.75821805, 1)
-light_energy = 0.75
-light_indirect_energy = 2.0
-shadow_enabled = true
-shadow_bias = 0.2
-directional_shadow_max_distance = 1000.0
-
 [node name="Fade" type="Control" parent="." unique_id=576413871]
 layout_mode = 3
 anchors_preset = 15

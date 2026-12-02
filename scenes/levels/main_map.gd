@@ -7,16 +7,15 @@ extends Node3D
 
 @export var world_origin: Vector2 = Vector2.ZERO
 
-@export var lava_music: AudioStream
-@export var shroom_music: AudioStream
-@export var corruption_music: AudioStream
-@export var gem_music: AudioStream
-
 @export var player_spawn: Node3D
 
 @onready var image := heat_map.get_image()
-@onready var audio_player := $AudioStreamPlayer
 @onready var player: Player = get_tree().get_first_node_in_group("player")
+
+@export_category("Music")
+@export var music_switch_time: float = 0.5
+@export var music_player: AudioStreamPlayer
+
 
 var active_section: Section
 
@@ -51,23 +50,30 @@ func get_section(pos: Vector3) -> Section:
 func _ready() -> void:
 	if image.is_compressed():
 		image.decompress()
-	section_changed.connect(func(section: Section):
-		match section:
-			Section.Corruption:
-				audio_player.stream = corruption_music
-			Section.Shroom:
-				audio_player.stream = shroom_music
-			Section.Lava:
-				audio_player.stream = lava_music
-			Section.Gem:
-				audio_player.stream = gem_music
-		audio_player.play()
+	music_player.play()
+	section_changed.connect(func(new_section: Section):
+		var playback := music_player.get_stream_playback() as AudioStreamPlaybackInteractive
+		if playback:
+			playback.switch_to_clip_by_name(get_audio(new_section))
+		else:
+			push_error("AJKSLHDLJKSA")
 	)
 	
-	
 	if player_spawn:
+		player.respawn_location = player_spawn.global_position
 		player.global_position = player_spawn.global_position
 
+func get_audio(section: Section) -> String:
+	match section:
+		Section.Corruption:
+			return "Corrupt"
+		Section.Shroom:
+			return "Shroom"
+		Section.Lava:
+			return "Lava"
+		Section.Gem:
+			return "Gem"
+	return ""
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

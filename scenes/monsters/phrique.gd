@@ -5,7 +5,8 @@ extends Beast
 
 @export var carrot_item: Item
 
-@export var music_farest: int = 20
+@export var music_farest: int = 80
+@export var attack_range: int = 80
 @export var music_closest: int = 5
 @export var fastest: float = 3.0
 
@@ -34,7 +35,9 @@ func _process(delta: float) -> void:
 	var phrique_bus_idx := AudioServer.get_bus_index("Phrique")
 	var music_bus_idx := AudioServer.get_bus_index("Music")
 	
-	var weight := 1-inverse_lerp(music_closest, music_farest, clamp(player.global_position.distance_to(global_position), music_closest, music_farest))
+	var distance := player.global_position.distance_to(global_position)
+	
+	var weight := inverse_lerp(music_farest, music_closest, clamp(distance, music_closest, music_farest))
 	if not evil:
 		weight = 0
 		
@@ -47,7 +50,7 @@ func _process(delta: float) -> void:
 	AudioServer.set_bus_volume_db(music_bus_idx, lerp(0, -72, weight))
 
 func should_kick() -> bool:
-	return evil && player.global_position.distance_squared_to(global_position) < music_farest^2
+	return evil && player.global_position.distance_squared_to(global_position) < attack_range ** 2
 
 func _on_timer_timeout():
 	if should_kick():
@@ -65,13 +68,12 @@ func spawn_dook():
 	projectile.global_position = player.floor_pos.global_position
 
 const CHUNKS = 12
-const MAX_RADIUS = 5
-const MAX_RADIUS_SQRT = 5
+const MAX_RADIUS = 7.5
 var MAX_DELAY = 0.5
 func spawn_chunks():
 	for i in range(CHUNKS):
 		get_tree().create_timer(randf_range(0, MAX_DELAY)).timeout.connect(func():
 			var projectile: Node3D = dirt_chunk.instantiate()
 			add_child(projectile)
-			projectile.global_position = player.floor_pos.global_position + Basis.from_euler(Vector3(0, randf_range(0, TAU), 0)) * Vector3.FORWARD * MAX_RADIUS_SQRT * (1-randf() ** 2)
+			projectile.global_position = player.floor_pos.global_position + Basis.from_euler(Vector3(0, randf_range(0, TAU), 0)) * Vector3.FORWARD * MAX_RADIUS * sqrt(randf())
 		)

@@ -1,6 +1,28 @@
 [gd_scene format=3 uid="uid://q3ukee0f6gxo"]
 
 [ext_resource type="Texture2D" uid="uid://bbh3t70w6sct" path="res://assets/sprites/ship.png" id="1_34gls"]
+[ext_resource type="Script" uid="uid://dt0djdswdqusa" path="res://scenes/ship.gd" id="2_4tobq"]
+[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="3_tfsc7"]
 
-[node name="ship" type="Sprite3D" unique_id=380686299]
+[sub_resource type="BoxShape3D" id="BoxShape3D_xmg8b"]
+
+[node name="ship" type="Sprite3D" unique_id=70140555]
 texture = ExtResource("1_34gls")
+script = ExtResource("2_4tobq")
+sprite_texture = ExtResource("1_34gls")
+outline_pixels = 20
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=925425103]
+script = ExtResource("3_tfsc7")
+metadata/_custom_type_script = "uid://uo05vtvd5178"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=494509376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.592041, 0)
+shape = SubResource("BoxShape3D_xmg8b")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=526603885]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1199977287]
+transform = Transform3D(4.6824536, 0, 0, 0, 12.658487, 0, 0, 0, 1, 0, 0.592041, 0)
+shape = SubResource("BoxShape3D_xmg8b")

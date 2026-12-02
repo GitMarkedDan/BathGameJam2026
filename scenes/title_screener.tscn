@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mvnq4ttukg85" path="res://scenes/title_screener.gd" id="1_cpxvw"]
 [ext_resource type="PackedScene" uid="uid://hxmfo0xhb1kg" path="res://scenes/main.tscn" id="2_npvdf"]
-[ext_resource type="PackedScene" uid="uid://bw5p45yxwiidv" path="res://scenes/levels/main_map.tscn" id="3_q8508"]
+[ext_resource type="PackedScene" uid="uid://td0ekif31bs7" path="res://scenes/levels/main_map.tscn" id="3_q8508"]
 [ext_resource type="Texture2D" uid="uid://b44it4jestp5w" path="res://resources/title_screen_animated.tres" id="4_c4ruh"]
 [ext_resource type="Texture2D" uid="uid://cglmuiqsuqcfn" path="res://assets/sprites/rocket.png" id="5_n11ar"]
 [ext_resource type="Texture2D" uid="uid://ywoxt4hvtp3m" path="res://assets/sprites/trigger warning.png" id="6_npvdf"]
@@ -196,9 +196,16 @@ color = Color(0, 0, 0, 0)
 
 [node name="TextureRect" type="TextureRect" parent="Fade" unique_id=1078864697]
 visible = false
-layout_mode = 0
-offset_left = -156.0
-offset_top = -171.0
-offset_right = 2004.0
-offset_bottom = 1449.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1080.0
+offset_top = -810.0
+offset_right = 1080.0
+offset_bottom = 810.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("6_npvdf")

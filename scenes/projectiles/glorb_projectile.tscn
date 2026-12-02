@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://bormq0kg6878h"]
 
 [ext_resource type="Script" uid="uid://ye07jr3nqhqy" path="res://scenes/projectiles/glorb_projectile.gd" id="1_vsrgk"]
-[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_u4lye"]
-[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="3_vsrgk"]
 [ext_resource type="Texture2D" uid="uid://vwp7tj608q8n" path="res://assets/sprites/glorb_projectile.png" id="3_yvmrm"]
 
 [sub_resource type="Animation" id="Animation_vsrgk"]
@@ -42,17 +40,6 @@ _data = {
 &"splat": SubResource("Animation_u4lye")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4lye"]
-render_priority = 0
-shader = ExtResource("2_u4lye")
-shader_parameter/albedo_texture = ExtResource("3_yvmrm")
-shader_parameter/fade_factor = 0.0
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/outline_thickness = 10.0
-shader_parameter/hframes = 1
-shader_parameter/vframes = 1
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
 radius = 0.27252287
 
@@ -63,14 +50,11 @@ script = ExtResource("1_vsrgk")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1093628719]
 libraries/ = SubResource("AnimationLibrary_vsrgk")
 
-[node name="SpriteObject" type="Sprite3D" parent="." unique_id=459240095]
-material_override = SubResource("ShaderMaterial_u4lye")
+[node name="SpriteObject" type="Sprite3D" parent="." unique_id=396606970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026768724, -0.0467308, 0)
+shaded = true
 texture = ExtResource("3_yvmrm")
 hframes = 5
-script = ExtResource("3_vsrgk")
-horizontal_frames = 5
-sprite_texture = ExtResource("3_yvmrm")
-metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1869375757]
 shape = SubResource("SphereShape3D_mlhcc")

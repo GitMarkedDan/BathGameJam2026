@@ -62,7 +62,6 @@ func is_paused() -> bool:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	resume()
-	resume_button.pressed.connect(_on_resume_pressed)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -83,6 +82,6 @@ func _on_quit_pressed() -> void:
 	SceneManager.exit_into_scene(main_menu)
 
 func _on_journal_pressed() -> void:
-	if !journal.can_open():
+	if journal.can_open():
 		toggle_journal()
 		toggle_journal()

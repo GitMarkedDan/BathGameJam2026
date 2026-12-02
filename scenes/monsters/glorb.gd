@@ -3,8 +3,8 @@ extends Beast
 @export var stalk_zone: Area3D
 @export var retreat_point: Node3D
 @export var player_offset: Vector3 = Vector3(5, 6, 0)
-
 @export var projectile_scene: PackedScene
+@export var cooldown_time: float = 5.0
 @export var max_projectiles: int = 7
 
 @onready var player: Player = get_tree().get_first_node_in_group("player")
@@ -13,7 +13,7 @@ extends Beast
 @onready var projectile_timer: RandomTimer = $ProjectileTimer
 
 const BASE_SPEED = 1
-const RETREAT_SPEED = 10
+const RETREAT_SPEED = 3
 
 var stalking := true
 var near_player := false
@@ -51,21 +51,23 @@ func _on_projectile_timer_timeout() -> void:
 
 func _on_animation_finish(name: String) -> void:
 	if name == "attak": return
-	if wait_shoot_projectile && stalking:
+	if wait_shoot_projectile && stalking && near_player:
 		if projectiles != 0:
 			anim_player.play("attak")
 			await anim_player.animation_finished
 		else:
+			stalking = false
 			var tween := create_tween()
 			tween.tween_property(self, "global_position:y", player.global_position.y, 1.0)\
 				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			await tween.finished
-			await get_tree().create_timer(2.0, false)
+			await get_tree().create_timer(cooldown_time, false)
 			var tween2 := create_tween()
 			tween2.tween_property(self, "global_position", get_goal(), 1.0)\
 				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			await tween2.finished
 			projectiles = max_projectiles
+			stalking = true
 		projectile_timer.start()
 		wait_shoot_projectile = false
 	

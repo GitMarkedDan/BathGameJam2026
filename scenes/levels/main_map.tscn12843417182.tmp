@@ -1,0 +1,2781 @@
+[gd_scene format=3 uid="uid://td0ekif31bs7"]
+
+[ext_resource type="Shader" uid="uid://c03t1uh5xxaqy" path="res://src/shaders/heat_map.gdshader" id="1_1e8yg"]
+[ext_resource type="Script" uid="uid://b8wusf51gynn3" path="res://scenes/levels/main_map.gd" id="1_6pppx"]
+[ext_resource type="Texture2D" uid="uid://bab6t1jdltcuy" path="res://assets/sprites/heat_sqr.png" id="2_qkvbd"]
+[ext_resource type="Texture2D" uid="uid://b0ukwnh2q7won" path="res://assets/sprites/shroom_2.PNG" id="3_6mann"]
+[ext_resource type="AudioStream" uid="uid://dwpnxu4686kl8" path="res://resources/audio_stream.tres" id="3_y1lhk"]
+[ext_resource type="Texture2D" uid="uid://omqycl68cd2u" path="res://assets/sprites/Real lava floor 1.png" id="5_ekuht"]
+[ext_resource type="Texture2D" uid="uid://bjtslhedp7rfo" path="res://assets/sprites/Crystal floor 2.png" id="6_uv0rw"]
+[ext_resource type="Texture2D" uid="uid://cq2vbx274gkrh" path="res://assets/sprites/Corrupted floor 3.png" id="7_thpdk"]
+[ext_resource type="PackedScene" uid="uid://bkolqdhe6720v" path="res://scenes/boss_fight.tscn" id="7_uv0rw"]
+[ext_resource type="PackedScene" uid="uid://ccrgjlkangnrf" path="res://scenes/deco/hand.tscn" id="9_4en0x"]
+[ext_resource type="PackedScene" uid="uid://dbl3r5fkq54od" path="res://scenes/deco/Crystal_tree_blue.tscn" id="11_ekuht"]
+[ext_resource type="Texture2D" uid="uid://bf7weqkpga5fs" path="res://assets/sprites/HAND.png" id="11_rtve2"]
+[ext_resource type="Script" uid="uid://csobjd27fw8hq" path="res://scenes/components/path_generator.gd" id="11_uv0rw"]
+[ext_resource type="PackedScene" uid="uid://cb5a4co36hjm4" path="res://scenes/deco/impos.tscn" id="12_1w6a7"]
+[ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="12_uv0rw"]
+[ext_resource type="Script" uid="uid://4rfs2y1s4qc8" path="res://scenes/components/deco_generator.gd" id="13_44fd2"]
+[ext_resource type="Texture2D" uid="uid://csuv2ekggd6d" path="res://assets/sprites/CrystalTreeCurvy.png" id="13_thpdk"]
+[ext_resource type="PackedScene" uid="uid://ceysa0vsduypv" path="res://scenes/gate.tscn" id="14_5yf5r"]
+[ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="14_s82e0"]
+[ext_resource type="PackedScene" uid="uid://cigjyy3uvouht" path="res://scenes/monsters/perry.tscn" id="15_ppdmh"]
+[ext_resource type="PackedScene" uid="uid://bdswf1xm0u3mg" path="res://scenes/deco/fancy_crystal_tree.tscn" id="15_uv0rw"]
+[ext_resource type="Texture2D" uid="uid://cwa17j8yh3d5y" path="res://assets/sprites/Awawaw2-0.png" id="16_thpdk"]
+[ext_resource type="PackedScene" uid="uid://cdp1g81poibvw" path="res://scenes/deco/Crystal_lakes.tscn" id="17_s82e0"]
+[ext_resource type="Texture2D" uid="uid://b1yr2svciekud" path="res://assets/sprites/crystal_droplet.png" id="17_w5uuh"]
+[ext_resource type="PackedScene" uid="uid://gg4g0a2rey1i" path="res://scenes/monsters/phrique.tscn" id="18_ppdmh"]
+[ext_resource type="PackedScene" uid="uid://b6hsyf4ou8w3l" path="res://scenes/deco/crystal_droplet.tscn" id="18_s82e0"]
+[ext_resource type="PackedScene" uid="uid://kapwrrelpft" path="res://scenes/deco/brell.tscn" id="21_w5uuh"]
+[ext_resource type="PackedScene" uid="uid://b1nljc03tn16k" path="res://scenes/deco/shroom_tree.tscn" id="22_k0uwl"]
+[ext_resource type="Texture2D" uid="uid://bb6760avhewu8" path="res://assets/sprites/Tall mush.png" id="23_frmx0"]
+[ext_resource type="PackedScene" uid="uid://iln3og7mqtta" path="res://scenes/deco/curvy_tree.tscn" id="24_4i84u"]
+[ext_resource type="PackedScene" uid="uid://b4eacbu6ulgxx" path="res://scenes/deco/shroom_root.tscn" id="26_mlma1"]
+[ext_resource type="PackedScene" uid="uid://c3fedlauv2cl2" path="res://scenes/deco/lava_glob.tscn" id="28_uunuf"]
+[ext_resource type="PackedScene" uid="uid://b70qhd3hfkxpf" path="res://scenes/deco/orbeez.tscn" id="29_ktvg1"]
+[ext_resource type="PackedScene" uid="uid://c1ikbm44peww7" path="res://scenes/deco/Lava_pool1.tscn" id="30_5gdsm"]
+[ext_resource type="PackedScene" uid="uid://2lgsnkyf5yyw" path="res://scenes/deco/clyde_1.tscn" id="32_bijnh"]
+[ext_resource type="PackedScene" uid="uid://cler0k55xps7i" path="res://scenes/deco/hole.tscn" id="36_rtve2"]
+[ext_resource type="PackedScene" uid="uid://bfk32rg5l27ne" path="res://scenes/monsters/blinky.tscn" id="38_3pra4"]
+[ext_resource type="PackedScene" uid="uid://c8tow5b45s263" path="res://scenes/monsters/inky.tscn" id="39_dl7ty"]
+[ext_resource type="PackedScene" uid="uid://c7tpd8aq733ba" path="res://scenes/monsters/clyde.tscn" id="40_gd4yw"]
+[ext_resource type="PackedScene" uid="uid://bvlc8j7i7unbr" path="res://scenes/monsters/blorp.tscn" id="41_euf8o"]
+[ext_resource type="PackedScene" uid="uid://dne3qep1lt5sd" path="res://scenes/monsters/burt.tscn" id="42_bvi2r"]
+[ext_resource type="PackedScene" uid="uid://4k2nw6aovurn" path="res://scenes/monsters/construct.tscn" id="43_5yf5r"]
+[ext_resource type="PackedScene" uid="uid://cijkkmlcgbc3h" path="res://scenes/monsters/forg.tscn" id="43_6tv1e"]
+[ext_resource type="PackedScene" uid="uid://dfga4bys3wequ" path="res://scenes/monsters/drill.tscn" id="44_ppdmh"]
+[ext_resource type="PackedScene" uid="uid://c0ddgkk0afu8o" path="res://scenes/monsters/phrog.tscn" id="45_y1lhk"]
+[ext_resource type="PackedScene" uid="uid://cwda14m7xjcuy" path="res://scenes/monsters/ringo.tscn" id="46_k0uvh"]
+[ext_resource type="PackedScene" uid="uid://doyl7ksy2admj" path="res://scenes/monsters/shrim.tscn" id="47_qhv76"]
+[ext_resource type="PackedScene" uid="uid://dvlxrtr7w4ckk" path="res://scenes/monsters/schlorp.tscn" id="48_3f6xh"]
+[ext_resource type="PackedScene" uid="uid://wm523stoho3v" path="res://scenes/monsters/speen.tscn" id="49_h3wda"]
+[ext_resource type="PackedScene" uid="uid://cyqueimel47p5" path="res://scenes/monsters/spoodar.tscn" id="50_pubfc"]
+[ext_resource type="PackedScene" uid="uid://bgag880xd22o" path="res://scenes/monsters/tet.tscn" id="51_fc50b"]
+[ext_resource type="PackedScene" uid="uid://c0x7vj1vam6py" path="res://scenes/monsters/meek.tscn" id="52_t41ld"]
+[ext_resource type="PackedScene" uid="uid://bhfyquxv8ktww" path="res://scenes/monsters/ner.tscn" id="53_ug7c2"]
+[ext_resource type="PackedScene" uid="uid://d2l87hxsawmdx" path="res://scenes/monsters/yuri.tscn" id="54_mfxk4"]
+[ext_resource type="PackedScene" uid="uid://dm5qi2ymu487h" path="res://scenes/monsters/glorb.tscn" id="55_8taca"]
+[ext_resource type="PackedScene" uid="uid://be0v2xmnlh7e3" path="res://scenes/monsters/piu.tscn" id="56_1k7rv"]
+[ext_resource type="PackedScene" uid="uid://q3ukee0f6gxo" path="res://scenes/ship.tscn" id="57_xrtli"]
+[ext_resource type="Texture2D" uid="uid://cglmuiqsuqcfn" path="res://assets/sprites/rocket.png" id="58_1k5n2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
+size = Vector3(375, 2, 375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if1f8"]
+render_priority = 0
+shader = ExtResource("1_1e8yg")
+shader_parameter/texture_1 = ExtResource("3_6mann")
+shader_parameter/texture_2 = ExtResource("5_ekuht")
+shader_parameter/texture_3 = ExtResource("6_uv0rw")
+shader_parameter/texture_4 = ExtResource("7_thpdk")
+shader_parameter/heat_map = ExtResource("2_qkvbd")
+shader_parameter/uv_scale = Vector2(60, 40)
+shader_parameter/map_scale = Vector2(3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mlhcc"]
+material = SubResource("ShaderMaterial_if1f8")
+size = Vector3(375, 2, 375)
+
+[sub_resource type="Curve3D" id="Curve3D_b8koj"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -181.12149, 12.250641, 95.66369, 0, 0, 0, 0, 0, 0, -179.17636, 12.250641, -177.83286, 0, 0, 0, 0, 0, 0, 49.450027, 12.250641, -178.97522),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3f6xh"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3wda"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pubfc"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fc50b"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t41ld"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ug7c2"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfxk4"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8taca"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1k7rv"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrtli"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1k5n2"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sro5x"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_50c24"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfrkf"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_64qqf"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ra5s"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k28fs"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1nddx"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rcqqy"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wksd1"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6c5as"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tpswj"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ukle"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7av4"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mn2cu"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2au8l"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g2amj"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wk3yw"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbeaq"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tewpp"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3fyi"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4cnvq"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wwxob"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ehuva"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3h4v2"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m34vt"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iydcv"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ird3h"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1lcu2"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3kf5"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1av6"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Curve3D" id="Curve3D_44fd2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 55.201164, 18.250626, -176.37082, 0, 0, 0, 0, 0, 0, 29.159565, 18.25061, -139.1841, 0, 0, 0, 0, 0, 0, 27.41262, 18.250626, -102.75902, 0, 0, 0, 0, 0, 0, 39.16418, 18.250626, -79.04294, 0, 0, 0, 0, 0, 0, 36.38594, 18.250626, -45.311333, 0, 0, 0, 0, 0, 0, -1.5781612, 18.250626, 3.1448078, 0, 0, 0, 0, 0, 0, -55.641792, 18.250626, -7.7062607, 0, 0, 0, 0, 0, 0, -85.750084, 18.250626, -35.08424, 0, 0, 0, 0, 0, 0, -86.757545, 18.250626, -56.365517, 0, 0, 0, 0, 0, 0, -107.499054, 18.25061, -57.494087, 0, 0, 0, 0, 0, 0, -121.3544, 18.25061, -38.191826, 0, 0, 0, 0, 0, 0, -135.85258, 18.250626, 7.8209076, 0, 0, 0, 0, 0, 0, -144.10605, 18.25061, 46.507874, 0, 0, 0, 0, 0, 0, -153.44632, 18.250626, 80.75365),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 14
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pubb4"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e7nvv"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kivnq"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xtfyj"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1njoy"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e6tfc"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5bmf3"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5twk"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8rn3f"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckirn"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qadub"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7j0jg"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_co717"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("13_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iwwb8"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m02ff"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bcw7c"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_odn0s"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q17av"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bj6g"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r74a0"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2yww2"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oyu5o"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hovk6"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fv187"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_152re"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0e77"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("16_thpdk")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_11lho"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_261yt"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyj3m"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_of4sa"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lgwkp"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_erxpu"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iofv7"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rwmyw"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ebf4v"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Animation" id="Animation_gy5me"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8bkyh"]
+resource_name = "idle"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteObject:frame")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.03333336, 0.06666666, 0.19999999, 0.33333337, 0.4666667, 0.6, 0.73333335, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_irvb3"]
+_data = {
+&"RESET": SubResource("Animation_gy5me"),
+&"idle": SubResource("Animation_8bkyh")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_46v6m"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("17_w5uuh")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t3eq8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_51e03"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("17_w5uuh")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lwn3n"]
+
+[sub_resource type="Curve3D" id="Curve3D_bhh88"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -171.2014, 1, 119.95953, 0, 0, 0, 0, 0, 0, -151.6879, 1, 75.1487, 0, 0, 0, 0, 0, 0, -141.10167, 1, 28.121933, 0, 0, 0, 0, 0, 0, -118.57449, 1.0000153, -35.679886, 0, 0, 0, 0, 0, 0, -93.52992, 1, -34.899155, 0, 0, 0, 0, 0, 0, -34.871502, 1.0000153, 8.747391, 0, 0, 0, 0, 0, 0, -10.619499, 1, 17.907028, 0, 0, 0, 0, 0, 0, 20.915653, 1, 4.617111, 0, 0, 0, 0, 0, 0, 45.620113, 1, -39.072357, 0, 0, 0, 0, 0, 0, 56.90259, 1, -79.38678, 0, 0, 0, 0, 0, 0, 47.6301, 1.0000153, -105.11006, 0, 0, 0, 0, 0, 0, 79.388626, 1, -86.956436, 0, 0, 0, 0, 0, 0, 101.92201, 1.0000153, -65.75142, 0, 0, 0, 0, 0, 0, 126.48859, 1.0000153, -51.020554, 0, 0, 0, 0, 0, 0, 152.53072, 0.99998474, -52.798904, 0, 0, 0, 0, 0, 0, 180.88008, 0.99998474, -69.38753, 0, 0, 0, 0, 0, 0, 185.26346, 1.0000153, 86.19445, 0, 0, 0, 0, 0, 0, 159.14333, 1, 95.485886, 0, 0, 0, 0, 0, 0, 130.2634, 0.99998474, 84.23876, 0, 0, 0, 0, 0, 0, 112.98648, 1, 64.60683, 0, 0, 0, 0, 0, 0, 86.04768, 1, 44.683388, 0, 0, 0, 0, 0, 0, 56.406773, 1, 27.503319, 0, 0, 0, 0, 0, 0, 18.552326, 1, 42.994522, 0, 0, 0, 0, 0, 0, -16.138813, 1, 67.99416, 0, 0, 0, 0, 0, 0, -35.7498, 1.0000153, 90.45028, 0, 0, 0, 0, 0, 0, -51.400078, 0.99998474, 106.159225, 0, 0, 0, 0, 0, 0, -72.00125, 1, 117.85445, 0, 0, 0, 0, 0, 0, -93.36885, 1.0000153, 129.26878, 0, 0, 0, 0, 0, 0, -116.34512, 1, 140.94466, 0, 0, 0, 0, 0, 0, -155.56096, 1, 138.13892),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 30
+
+[sub_resource type="Curve3D" id="Curve3D_4i84u"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -124.43649, 1.0000153, -23.009933, 0, 0, 0, 0, 0, 0, -105.48072, 1.0000153, -65.11157, 0, 0, 0, 0, 0, 0, -73.88694, 1, -12.104263, 0, 0, 0, 0, 0, 0, -42.33515, 1, 6.6848755, 0, 0, 0, 0, 0, 0, -17.654966, 1.0000153, 21.940994, 0, 0, 0, 0, 0, 0, 47.144558, 0.99998474, -24.111328, 0, 0, 0, 0, 0, 0, 55.855053, 1, -78.00513, 0, 0, 0, 0, 0, 0, 77.23942, 1, -98.66165, 0, 0, 0, 0, 0, 0, 124.7851, 1, -51.898834, 0, 0, 0, 0, 0, 0, 187.04604, 0.99998474, -69.417755, 0, 0, 0, 0, 0, 0, 182.61412, 1, 81.936935, 0, 0, 0, 0, 0, 0, 108.30723, 1, 55.548965, 0, 0, 0, 0, 0, 0, 85.54119, 0.99998474, -19.677444, 0, 0, 0, 0, 0, 0, -79.990135, 0.99998474, 62.26056),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 14
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1017m"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28h6y"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ka17i"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_axe8a"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o7b4n"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tggyf"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ioff0"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdifd"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cgs2a"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ns1p3"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hs7ns"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jpbaf"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nmx2x"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xl3gc"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6toy4"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0c2kk"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4nxf7"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yabcq"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vvbfw"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vxetu"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_feqkp"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dvdmc"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6477t"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d72wm"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pp256"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i23dh"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="Curve3D" id="Curve3D_k0uwl"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -35.75461, 1, 87.658066, 0, 0, 0, 0, 0, 0, 43.34346, 11.939331, 34.929893, 0, 0, 0, 0, 0, 0, 70.81203, 10.0469055, 36.96415, 0, 0, 0, 0, 0, 0, 111.76757, 1, 64.67818, 0, 0, 0, 0, 0, 0, 152.30864, 1, 92.36507, 0, 0, 0, 0, 0, 0, 178.23686, 1, 82.68746, 0, 0, 0, 0, 0, 0, 185.92432, 1, 10.20665),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="Curve3D" id="Curve3D_mlma1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -128.05585, 1.0000153, -1.2120209, 0, 0, 0, 0, 0, 0, -116.17798, 1, -46.721024, 0, 0, 0, 0, 0, 0, -104.62575, 1, -64.81258, 0, 0, 0, 0, 0, 0, -89.82793, 1, -26.10933, 0, 0, 0, 0, 0, 0, -52.65223, 1, 2.02417, 0, 0, 0, 0, 0, 0, -23.527744, 1, 15.1853485),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_37xkf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 57.372295, -5.4, -7.3652153, 0, 0, 0, 0, 0, 0, 88.57168, -5.4, -40.08321, 0, 0, 0, 0, 0, 0, 100.73092, -0.2701974, -74.12657, 0, 0, 0, 0, 0, 0, 101.41797, -5.4, -124.76918, 0, 0, 0, 0, 0, 0, 115.499, -5.4, -117.14378, 0, 0, 0, 0, 0, 0, 137.48444, -5.400004, -89.27875, 0, 0, 0, 0, 0, 0, 160.72406, -5.400004, -70.31702),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lxidq"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2jk8p"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yng8n"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("23_frmx0")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mlhcc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xu1sw"]
+size = Vector3(50, 50, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_27xsr"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("11_rtve2")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7egjh"]
+render_priority = 0
+shader = ExtResource("12_uv0rw")
+shader_parameter/albedo_texture = ExtResource("11_rtve2")
+shader_parameter/fade_factor = 0.0
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 10.0
+shader_parameter/hframes = 1
+shader_parameter/vframes = 1
+
+[node name="MainMap" type="Node3D" unique_id=1566859484 node_paths=PackedStringArray("player_spawn", "lava_music", "shroom_music", "corruption_music", "gem_music")]
+script = ExtResource("1_6pppx")
+heat_map = ExtResource("2_qkvbd")
+player_spawn = NodePath("ship/Marker3D")
+music_switch_time = 1.0
+lava_music = NodePath("Music")
+shroom_music = NodePath("")
+corruption_music = NodePath("")
+gem_music = NodePath("")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1651566260]
+stream = ExtResource("3_y1lhk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1179902557]
+transform = Transform3D(-0.017897442, 0.9415041, -0.33652613, -0.6124594, 0.25571808, 0.74799865, 0.7902996, 0.21949586, 0.57205635, 0, 25, 0)
+light_energy = 3.0
+shadow_enabled = true
+shadow_opacity = 0.35
+directional_shadow_max_distance = 1000.0
+sky_mode = 1
+
+[node name="BossFight" parent="." unique_id=364795650 instance=ExtResource("7_uv0rw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.98619, 0, -115.29679)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=84344554 groups=["floor"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=313130953]
+shape = SubResource("BoxShape3D_mlhcc")
+debug_color = Color(0, 0.6, 0.69803923, 0.3764706)
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1196525950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040724758, 0.009609222, 0.051498387)
+mesh = SubResource("BoxMesh_mlhcc")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2013588386]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2079096373]
+
+[node name="crystal_reg_border" type="Path3D" parent="." unique_id=169447659]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -62.9068, -3.392025, 0)
+curve = SubResource("Curve3D_b8koj")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("11_ekuht")
+group = "tree"
+sprite_interval = 10.0
+randomize_frame = true
+max_random_frame = 1
+
+[node name="SpriteObject" parent="crystal_reg_border" unique_id=1118631742 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.48617473, 0, 0, 0, 0.48617473, 0, 0, 0, 0.48617473, -200.3894, 10.024994, 50.50375)
+material_override = SubResource("ShaderMaterial_3f6xh")
+frame = 1
+
+[node name="@Sprite3D@340777" parent="crystal_reg_border" unique_id=198099542 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6878001, 0, 0, 0, 0.6878001, 0, 0, 0, 0.6878001, -198.19669, 11.323193, 119.17159)
+material_override = SubResource("ShaderMaterial_h3wda")
+frame = 1
+
+[node name="@Sprite3D@340778" parent="crystal_reg_border" unique_id=249291955 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -153.60382, 12.250641, 113.68869)
+material_override = SubResource("ShaderMaterial_pubfc")
+frame = 1
+
+[node name="@Sprite3D@340779" parent="crystal_reg_border" unique_id=307755416 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.65267897, 0, 0, 0, 0.65267897, 0, 0, 0, 0.65267897, -151.59625, 10.840221, 90.883064)
+material_override = SubResource("ShaderMaterial_fc50b")
+
+[node name="@Sprite3D@340780" parent="crystal_reg_border" unique_id=759033781 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -204.9607, 12.250641, 36.84606)
+material_override = SubResource("ShaderMaterial_t41ld")
+
+[node name="@Sprite3D@340781" parent="crystal_reg_border" unique_id=1130764853 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -163.0498, 12.250639, 130.68112)
+material_override = SubResource("ShaderMaterial_ug7c2")
+
+[node name="@Sprite3D@340782" parent="crystal_reg_border" unique_id=809240238 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6393463, 0, 0, 0, 0.6393463, 0, 0, 0, 0.6393463, -205.2558, 10.850643, 108.766495)
+material_override = SubResource("ShaderMaterial_mfxk4")
+frame = 1
+
+[node name="@Sprite3D@340783" parent="crystal_reg_border" unique_id=1800365296 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.59999985, 0, 0, 0, 0.59999985, 0, 0, 0, 0.59999985, -206.21198, 10.583974, 81.98214)
+material_override = SubResource("ShaderMaterial_8taca")
+frame = 1
+
+[node name="@Sprite3D@340784" parent="crystal_reg_border" unique_id=1119693066 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -139.2197, 12.250641, 13.610654)
+material_override = SubResource("ShaderMaterial_1k7rv")
+frame = 1
+
+[node name="@Sprite3D@340785" parent="crystal_reg_border" unique_id=2001943076 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6961832, 0, 0, 0, 0.6961832, 0, 0, 0, 0.7003433, -166.20242, 11.492958, 146.10176)
+material_override = SubResource("ShaderMaterial_xrtli")
+frame = 1
+
+[node name="@Sprite3D@340786" parent="crystal_reg_border" unique_id=904753178 instance=ExtResource("11_ekuht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.64302, 12.250641, 55.18801)
+material_override = SubResource("ShaderMaterial_1k5n2")
+
+[node name="@Sprite3D@340787" parent="crystal_reg_border" unique_id=229642287 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6436718, 0, 0, 0, 0.6436718, 0, 0, 0, 0.6436718, -201.82532, 10.972205, 65.18393)
+material_override = SubResource("ShaderMaterial_sro5x")
+
+[node name="@Sprite3D@340788" parent="crystal_reg_border" unique_id=1412809957 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6266106, 0, 0, 0, 0.6266106, 0, 0, 0, 0.6266106, -174.93756, 10.97064, 159.24359)
+material_override = SubResource("ShaderMaterial_50c24")
+
+[node name="@Sprite3D@340789" parent="crystal_reg_border" unique_id=1254508101 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -203.82199, 12.250641, -12.413177)
+material_override = SubResource("ShaderMaterial_cfrkf")
+frame = 1
+
+[node name="@Sprite3D@340790" parent="crystal_reg_border" unique_id=1397575065 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -124.348335, 12.250641, -15.4698925)
+material_override = SubResource("ShaderMaterial_64qqf")
+frame = 1
+
+[node name="@Sprite3D@340791" parent="crystal_reg_border" unique_id=948922407 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -110.517265, 12.250641, -56.358753)
+material_override = SubResource("ShaderMaterial_8ra5s")
+
+[node name="@Sprite3D@340792" parent="crystal_reg_border" unique_id=1157713308 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -197.77563, 11.346523, -30.924324)
+material_override = SubResource("ShaderMaterial_k28fs")
+
+[node name="@Sprite3D@340793" parent="crystal_reg_border" unique_id=804561979 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -205.11069, 12.250641, -51.762398)
+material_override = SubResource("ShaderMaterial_1nddx")
+
+[node name="@Sprite3D@340794" parent="crystal_reg_border" unique_id=1662724816 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -97.747795, 12.250641, -82.85401)
+material_override = SubResource("ShaderMaterial_rcqqy")
+frame = 1
+
+[node name="@Sprite3D@340795" parent="crystal_reg_border" unique_id=1250540934 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -204.25034, 12.250641, -98.333206)
+material_override = SubResource("ShaderMaterial_wksd1")
+frame = 1
+
+[node name="@Sprite3D@340796" parent="crystal_reg_border" unique_id=854714356 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -76.20089, 12.250641, -105.971985)
+material_override = SubResource("ShaderMaterial_6c5as")
+frame = 1
+
+[node name="@Sprite3D@340797" parent="crystal_reg_border" unique_id=203645551 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.5249999, 0, 0, 0, 0.5249999, 0, 0, 0, 0.5249999, -202.2309, 11.072693, -154.7581)
+material_override = SubResource("ShaderMaterial_tpswj")
+frame = 1
+
+[node name="@Sprite3D@340798" parent="crystal_reg_border" unique_id=1632618546 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6849999, 0, 0, 0, 0.6849999, 0, 0, 0, 0.6849999, -194.85464, 11.072693, -184.93166)
+material_override = SubResource("ShaderMaterial_7ukle")
+frame = 1
+
+[node name="@Sprite3D@340799" parent="crystal_reg_border" unique_id=1085418609 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -198.10034, 12.250641, -120.91871)
+material_override = SubResource("ShaderMaterial_s7av4")
+frame = 1
+
+[node name="@Sprite3D@340800" parent="crystal_reg_border" unique_id=873095859 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -46.40635, 12.250641, -94.38291)
+material_override = SubResource("ShaderMaterial_mn2cu")
+frame = 1
+
+[node name="@Sprite3D@340801" parent="crystal_reg_border" unique_id=1360952203 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -113.378365, 12.250641, -108.699)
+material_override = SubResource("ShaderMaterial_2au8l")
+
+[node name="@Sprite3D@340802" parent="crystal_reg_border" unique_id=388814680 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -204.65765, 12.250641, -216.65515)
+material_override = SubResource("ShaderMaterial_g2amj")
+frame = 1
+
+[node name="@Sprite3D@340808" parent="crystal_reg_border" unique_id=1637549327 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -170.43555, 12.250641, -297.69107)
+material_override = SubResource("ShaderMaterial_wk3yw")
+
+[node name="@Sprite3D@340809" parent="crystal_reg_border" unique_id=953486266 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -198.88907, 12.250641, -249.74765)
+material_override = SubResource("ShaderMaterial_cbeaq")
+
+[node name="@Sprite3D@340811" parent="crystal_reg_border" unique_id=889698822 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -202.90369, 12.250639, -284.62354)
+material_override = SubResource("ShaderMaterial_tewpp")
+frame = 1
+
+[node name="@Sprite3D@340815" parent="crystal_reg_border" unique_id=1639820126 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 91.70757, 12.250641, -51.437473)
+material_override = SubResource("ShaderMaterial_s3fyi")
+
+[node name="@Sprite3D@340816" parent="crystal_reg_border" unique_id=768631130 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -163.60175, 12.250641, -85.65027)
+material_override = SubResource("ShaderMaterial_4cnvq")
+frame = 1
+
+[node name="@Sprite3D@340819" parent="crystal_reg_border" unique_id=286414775 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -86.1412, 12.250641, -298.94705)
+material_override = SubResource("ShaderMaterial_wwxob")
+
+[node name="@Sprite3D@340821" parent="crystal_reg_border" unique_id=1880248986 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -8.788132, 12.63011, -124.58218)
+material_override = SubResource("ShaderMaterial_ehuva")
+
+[node name="@Sprite3D@340822" parent="crystal_reg_border" unique_id=257630171 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -79.69918, 12.250641, -237.18974)
+material_override = SubResource("ShaderMaterial_3h4v2")
+
+[node name="@Sprite3D@340823" parent="crystal_reg_border" unique_id=1947449807 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -1.6094666, 12.250641, -211.15729)
+material_override = SubResource("ShaderMaterial_m34vt")
+
+[node name="@Sprite3D@340824" parent="crystal_reg_border" unique_id=1550117027 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -36.556618, 12.250641, -304.26926)
+material_override = SubResource("ShaderMaterial_iydcv")
+frame = 1
+
+[node name="@Sprite3D@340826" parent="crystal_reg_border" unique_id=723929367 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 76.2861, 12.250641, -159.4485)
+material_override = SubResource("ShaderMaterial_ird3h")
+frame = 1
+
+[node name="SpriteObject2" parent="crystal_reg_border" unique_id=417474711 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.59999985, 0, 0, 0, 0.59999985, 0, 0, 0, 0.59999985, -202.01587, 10.734382, 95.27128)
+material_override = SubResource("ShaderMaterial_1lcu2")
+frame = 1
+
+[node name="SpriteObject3" parent="crystal_reg_border" unique_id=1184825345 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6492385, 0, 0, 0, 0.6492385, 0, 0, 0, 0.6492385, -203.82587, 11.214067, 134.44362)
+material_override = SubResource("ShaderMaterial_w3kf5")
+
+[node name="SpriteObject4" parent="crystal_reg_border" unique_id=930640657 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.5985175, 0, 0, 0, 0.5985175, 0, 0, 0, 0.5985175, -183.711, 10.828613, 176.07568)
+material_override = SubResource("ShaderMaterial_p1av6")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1183004036]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, -6.758981, 0)
+curve = SubResource("Curve3D_44fd2")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("11_ekuht")
+group = "tree"
+sprite_interval = 12.0
+randomize_frame = true
+max_random_frame = 1
+
+[node name="SpriteObject" parent="Path3D" unique_id=730635107 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 75.505005, 18.250626, -269.07153)
+material_override = SubResource("ShaderMaterial_pubb4")
+
+[node name="@Sprite3D@349185" parent="Path3D" unique_id=629122462 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.855682, 0, 0, 0, 0.855682, 0, 0, 0, 0.855682, 59.38069, 18.250614, -152.95993)
+material_override = SubResource("ShaderMaterial_e7nvv")
+frame = 1
+
+[node name="@Sprite3D@349186" parent="Path3D" unique_id=531251543 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.75561047, 0, 0, 0, 0.75561047, 0, 0, 0, 0.75561047, 47.38203, 17.061172, -177.65436)
+material_override = SubResource("ShaderMaterial_kivnq")
+
+[node name="_Sprite3D_349187" parent="Path3D" unique_id=1249089781 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 73.48539, 18.772205, -105.21286)
+material_override = SubResource("ShaderMaterial_xtfyj")
+
+[node name="_Sprite3D_349189" parent="Path3D" unique_id=2078507244 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.7650966, 0, 0, 0, 0.7650966, 0, 0, 0, 0.7650966, 57.278057, 17.296818, -244.54982)
+material_override = SubResource("ShaderMaterial_1njoy")
+frame = 1
+
+[node name="_Sprite3D_349190" parent="Path3D" unique_id=405876178 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 30.093504, 18.250612, -302.87344)
+material_override = SubResource("ShaderMaterial_e6tfc")
+frame = 1
+
+[node name="@Sprite3D@349196" parent="Path3D" unique_id=1152618238 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.6691251, 0, 0, 0, 0.6691251, 0, 0, 0, 0.6691251, 55.633953, 16.684309, -54.65179)
+material_override = SubResource("ShaderMaterial_5bmf3")
+
+[node name="@Sprite3D@349198" parent="Path3D" unique_id=449953990 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.754712, 0, 0, 0, 0.754712, 0, 0, 0, 0.754712, 20.241291, 17.114521, -0.71958697)
+material_override = SubResource("ShaderMaterial_s5twk")
+
+[node name="@Sprite3D@349202" parent="Path3D" unique_id=251883998 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 50.77549, 18.250626, -35.699127)
+material_override = SubResource("ShaderMaterial_8rn3f")
+frame = 1
+
+[node name="@Sprite3D@349216" parent="Path3D" unique_id=1512986185 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.76416284, 0, 0, 0, 0.76416284, 0, 0, 0, 0.76416284, -136.49028, 17.361122, -51.013775)
+material_override = SubResource("ShaderMaterial_ckirn")
+frame = 1
+
+[node name="@Sprite3D@349218" parent="Path3D" unique_id=1869565358 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -120.53472, 18.250622, -33.74459)
+material_override = SubResource("ShaderMaterial_qadub")
+frame = 1
+
+[node name="@Sprite3D@349219" parent="Path3D" unique_id=1694177730 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -73.37255, 18.250614, -0.3976601)
+material_override = SubResource("ShaderMaterial_7j0jg")
+frame = 1
+
+[node name="SpriteObject2" parent="Path3D" unique_id=1798822992 instance=ExtResource("11_ekuht")]
+transform = Transform3D(0.62771237, 0, 0, 0, 0.62771237, 0, 0, 0, 0.62771237, -54.683216, 17.013565, 8.407441)
+material_override = SubResource("ShaderMaterial_co717")
+
+[node name="Phrique" parent="Path3D" unique_id=1202836473 instance=ExtResource("18_ppdmh")]
+transform = Transform3D(1.4999999, 0, 0, 0, 1.4999999, 0, 0, 0, 1.4999999, -250.38464, 16.838516, -232.26688)
+music_farest = 80
+music_closest = 20
+
+[node name="fancy crystal tree" type="Node" parent="." unique_id=164344389 node_paths=PackedStringArray("main_map")]
+script = ExtResource("13_44fd2")
+decoration_scene = ExtResource("15_uv0rw")
+main_map = NodePath("..")
+count = 15
+height = 12.0
+randomize_frame = true
+max_frame = 1
+group_name = "tree"
+section = 3
+
+[node name="@Sprite3D@453406" parent="fancy crystal tree" unique_id=994881091 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.46338084, 0, 0, 0, 0.46338084, 0, 0, 0, 0.46338084, -21.786295, 5.160922, 9.333738)
+material_override = SubResource("ShaderMaterial_iwwb8")
+
+[node name="@Sprite3D@453408" parent="fancy crystal tree" unique_id=472470098 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -177.98587, 8.185869, -43.26565)
+material_override = SubResource("ShaderMaterial_m02ff")
+
+[node name="@Sprite3D@453410" parent="fancy crystal tree" unique_id=1516358460 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.5858788, 0, 0, 0, 0.5858788, 0, 0, 0, 0.5858788, -83.57591, 6.4365005, -44.72976)
+material_override = SubResource("ShaderMaterial_bcw7c")
+
+[node name="@Sprite3D@453411" parent="fancy crystal tree" unique_id=1293064522 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -139.05995, 7.3127823, -179.88225)
+material_override = SubResource("ShaderMaterial_odn0s")
+
+[node name="@Sprite3D@453412" parent="fancy crystal tree" unique_id=552699673 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 16.64645, 7.4885283, -67.579636)
+material_override = SubResource("ShaderMaterial_q17av")
+frame = 1
+
+[node name="@Sprite3D@453413" parent="fancy crystal tree" unique_id=1963906151 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 28.438795, 7.570711, -121.45854)
+material_override = SubResource("ShaderMaterial_1bj6g")
+
+[node name="@Sprite3D@453414" parent="fancy crystal tree" unique_id=895214854 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 38.339195, 6.9283743, -44.20685)
+material_override = SubResource("ShaderMaterial_r74a0")
+
+[node name="@Sprite3D@453415" parent="fancy crystal tree" unique_id=1700525788 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.5475942, 0, 0, 0, 0.5475942, 0, 0, 0, 0.5475942, -50.096443, 6.435364, -175.52246)
+material_override = SubResource("ShaderMaterial_2yww2")
+frame = 1
+
+[node name="@Sprite3D@453416" parent="fancy crystal tree" unique_id=170737956 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.5577395, 0, 0, 0, 0.5577395, 0, 0, 0, 0.5577395, 49.773533, 6.252078, -182.53568)
+material_override = SubResource("ShaderMaterial_oyu5o")
+frame = 1
+
+[node name="@Sprite3D@453417" parent="fancy crystal tree" unique_id=256181778 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -9.930439, 7.1821804, -180.9739)
+material_override = SubResource("ShaderMaterial_hovk6")
+
+[node name="@Sprite3D@453418" parent="fancy crystal tree" unique_id=40842625 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 42.81119, 7.73584, -76.76034)
+material_override = SubResource("ShaderMaterial_fv187")
+
+[node name="SpriteObject2" parent="fancy crystal tree" unique_id=590022932 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.3828108, 0, 0, 0, 0.3828108, 0, 0, 0, 0.3828108, -185.41217, 4.843928, 92.23122)
+material_override = SubResource("ShaderMaterial_152re")
+
+[node name="SpriteObject3" parent="fancy crystal tree" unique_id=406700529 instance=ExtResource("15_uv0rw")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -181.27545, 7.673629, 8.882034)
+material_override = SubResource("ShaderMaterial_e0e77")
+
+[node name="crystal_Lake" type="Node" parent="." unique_id=13385498 node_paths=PackedStringArray("main_map")]
+script = ExtResource("13_44fd2")
+decoration_scene = ExtResource("17_s82e0")
+main_map = NodePath("..")
+count = 9
+group_name = "lake"
+section = 3
+
+[node name="SpriteObject" parent="crystal_Lake" unique_id=1232128535 instance=ExtResource("17_s82e0")]
+transform = Transform3D(3.508964, 3.561905, 1.5569582e-07, 8.255687e-15, -2.1855693e-07, 4.9999995, 3.561905, -3.508964, -1.5338169e-07, 6.306717, 1.516, -63.052002)
+material_override = SubResource("ShaderMaterial_11lho")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475611" parent="crystal_Lake" unique_id=1004663354 instance=ExtResource("17_s82e0")]
+transform = Transform3D(12.194546, 4.4904757, -0.35865927, 0.29850045, 0.22727016, 12.994583, 4.4948754, -12.197703, 0.110080704, 29.88758, 1.516, -54.867897)
+material_override = SubResource("ShaderMaterial_261yt")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475612" parent="crystal_Lake" unique_id=971771345 instance=ExtResource("17_s82e0")]
+transform = Transform3D(-6.089207, 6.627334, 2.8968998e-07, 0, -3.934025e-07, 9, 6.627334, 6.089207, 2.6616772e-07, -72.78515, 1.516, -47.885765)
+material_override = SubResource("ShaderMaterial_tyj3m")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475613" parent="crystal_Lake" unique_id=1414936604 instance=ExtResource("17_s82e0")]
+transform = Transform3D(-8.0700035, -3.9843478, -1.7416139e-07, 0, -3.934025e-07, 9, -3.9843478, 8.0700035, 3.527511e-07, -131.7745, 1.516, -72.78255)
+material_override = SubResource("ShaderMaterial_of4sa")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475614" parent="crystal_Lake" unique_id=640890648 instance=ExtResource("17_s82e0")]
+transform = Transform3D(-5.8616276, 1.2811403, 5.600043e-08, 0, -2.6226832e-07, 6, 1.2811403, 5.8616276, 2.562199e-07, -176.53075, 1.516, -7.3841286)
+material_override = SubResource("ShaderMaterial_lgwkp")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475615" parent="crystal_Lake" unique_id=2016069229 instance=ExtResource("17_s82e0")]
+transform = Transform3D(-0.34210667, 8.993496, 3.931182e-07, 0, -3.934025e-07, 9, 8.993496, 0.34210667, 1.4953958e-08, -38.339493, 1.516, -116.13271)
+material_override = SubResource("ShaderMaterial_erxpu")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475616" parent="crystal_Lake" unique_id=1483699736 instance=ExtResource("17_s82e0")]
+transform = Transform3D(7.2996354, 3.273427, 1.4308604e-07, 0, -3.496911e-07, 8, 3.273427, -7.2996354, -3.190772e-07, -162.90298, 1.516, 72.47259)
+material_override = SubResource("ShaderMaterial_iofv7")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475617" parent="crystal_Lake" unique_id=998603481 instance=ExtResource("17_s82e0")]
+transform = Transform3D(9, 0, 0, 0, -3.934025e-07, 9, 0, -9, -3.934025e-07, -159.0397, 1.516, -162.13263)
+material_override = SubResource("ShaderMaterial_rwmyw")
+texture = null
+sprite_texture = null
+
+[node name="@Sprite3D@475618" parent="crystal_Lake" unique_id=2073334712 instance=ExtResource("17_s82e0")]
+transform = Transform3D(3.108549, -8.446119, -3.6919158e-07, 0, -3.9340256e-07, 9.000001, -8.446119, -3.108549, -1.3587898e-07, -21.322205, 1.516, -159.54408)
+material_override = SubResource("ShaderMaterial_ebf4v")
+texture = null
+sprite_texture = null
+
+[node name="droplet" type="Node" parent="." unique_id=1825441696]
+script = ExtResource("13_44fd2")
+
+[node name="crystal_dropletYES" type="Node3D" parent="droplet" unique_id=1491554986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184.37013, 0.16403389, 30.244)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="droplet/crystal_dropletYES" unique_id=339853630]
+libraries/ = SubResource("AnimationLibrary_irvb3")
+
+[node name="SpriteObject" type="Sprite3D" parent="droplet/crystal_dropletYES" unique_id=262378293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.076523, 1.8219044, -13.985094)
+material_override = SubResource("ShaderMaterial_46v6m")
+texture = ExtResource("17_w5uuh")
+hframes = 8
+script = ExtResource("14_s82e0")
+horizontal_frames = 8
+sprite_texture = ExtResource("17_w5uuh")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="droplet/crystal_dropletYES/SpriteObject" unique_id=103713907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3696301, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="droplet/crystal_dropletYES/SpriteObject/StaticBody3D" unique_id=243544798]
+transform = Transform3D(3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0.04674864, 0)
+shape = SubResource("BoxShape3D_t3eq8")
+
+[node name="crystal_droplet1YES" parent="droplet" unique_id=342133489 instance=ExtResource("18_s82e0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.96501, 1.12, 21.569782)
+
+[node name="crystal_droplet7NO" type="Node3D" parent="droplet" unique_id=793867034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.72433, 1.0125855, -20.678751)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="droplet/crystal_droplet7NO" unique_id=245836865]
+libraries/ = SubResource("AnimationLibrary_irvb3")
+
+[node name="SpriteObject" type="Sprite3D" parent="droplet/crystal_droplet7NO" unique_id=2018963687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1216038, 0)
+material_override = SubResource("ShaderMaterial_51e03")
+texture = ExtResource("17_w5uuh")
+hframes = 8
+script = ExtResource("14_s82e0")
+horizontal_frames = 8
+sprite_texture = ExtResource("17_w5uuh")
+metadata/_custom_type_script = "uid://dvm6xcdqai4vx"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="droplet/crystal_droplet7NO/SpriteObject" unique_id=1577154503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3696301, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="droplet/crystal_droplet7NO/SpriteObject/StaticBody3D" unique_id=1313341554]
+transform = Transform3D(3, 0, 0, 0, 2, 0, 0, 0, 1, 0.30475998, 0, 0.8297162)
+shape = SubResource("BoxShape3D_lwn3n")
+
+[node name="crystal_droplet" parent="droplet" unique_id=935012761 instance=ExtResource("18_s82e0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.536762, 0.8357754, -12.674971)
+
+[node name="crystal_droplet2" parent="droplet" unique_id=464591922 instance=ExtResource("18_s82e0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.503895, 0.9778708, -10.966589)
+
+[node name="crystal_droplet3" parent="droplet" unique_id=377557709 instance=ExtResource("18_s82e0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5823612, 0.8504064, -167.3705)
+
+[node name="crystal_droplet4" parent="droplet" unique_id=337696811 instance=ExtResource("18_s82e0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.36105, 1.0599107, -169.6073)
+
+[node name="crystal_droplet5" parent="droplet" unique_id=1685400685 instance=ExtResource("18_s82e0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.97421, 0.994038, -144.78694)
+
+[node name="brell_border" type="Path3D" parent="." unique_id=240907458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+curve = SubResource("Curve3D_bhh88")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("21_w5uuh")
+group = "tree"
+sprite_interval = 20.0
+randomize_frame = true
+max_random_frame = 1
+
+[node name="@Sprite3D@602762" parent="brell_border" unique_id=569217004 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.68670076, 0, 0, 0, 1.0024899, 0, 0, 0, 0.8679815, 54.41506, 0.2273531, -52.788284)
+
+[node name="@Sprite3D@602768" parent="brell_border" unique_id=1960768357 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.513176, 0, 39.5509)
+modulate = Color(0.61810786, 0.61810786, 0.61810786, 1)
+
+[node name="@Sprite3D@602772" parent="brell_border" unique_id=1213770860 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.94846, 0, -66.96067)
+frame = 1
+
+[node name="@Sprite3D@602783" parent="brell_border" unique_id=973840764 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.7590219, 0, 0, 0, 0.7590219, 0, 0, 0, 0.7590219, 144.46582, -1.4592209, -47.92408)
+
+[node name="@Sprite3D@602784" parent="brell_border" unique_id=1649747729 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.66681856, 0, 0, 0, 0.8671019, 0, 0, 0, 0.74741113, 164.60843, -0.9411135, 97.00222)
+
+[node name="@Sprite3D@602791" parent="brell_border" unique_id=2127478257 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.98159593, 0, 0, 0, 1.276945, 0, 0, 0, 0.98159593, -156.16977, 1.2291975, 99.58847)
+
+[node name="@Sprite3D@602786" parent="brell_border" unique_id=1159922845 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.79370636, 0, 0, 0, 0.79370636, 0, 0, 0, 0.79370636, 180.1617, -1.2922077, 21.733946)
+frame = 1
+
+[node name="@Sprite3D@602788" parent="brell_border" unique_id=341681564 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.364861, 0, 7.6885185)
+
+[node name="@Sprite3D@602790" parent="brell_border" unique_id=924415038 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.500584, 0, 15.079388)
+frame = 1
+
+[node name="@Sprite3D@602792" parent="brell_border" unique_id=861021883 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.82114094, 0, 0, 0, 0.82114094, 0, 0, 0, 0.82114094, -19.873997, -1.1461401, 79.124664)
+
+[node name="Brell" parent="brell_border" unique_id=1767612145 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.77348, -0.15630007, -72.00736)
+frame = 1
+
+[node name="Path3D2" type="Path3D" parent="." unique_id=1886433594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+curve = SubResource("Curve3D_4i84u")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("22_k0uwl")
+group = "tree"
+sprite_interval = 25.0
+randomize_frame = true
+max_random_frame = 1
+
+[node name="shroom_tree" parent="Path3D2" unique_id=652789767 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.81019986, 0, 0, 0, 0.81019986, 0, 0, 0, 0.81019986, -111.83504, 0.5066433, -50.092598)
+material_override = SubResource("ShaderMaterial_1017m")
+
+[node name="@Sprite3D@723550" parent="Path3D2" unique_id=929003156 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.31387, 1.0000081, -40.34863)
+material_override = SubResource("ShaderMaterial_28h6y")
+frame = 1
+
+[node name="@Sprite3D@723552" parent="Path3D2" unique_id=337144776 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.1782, 1, -3.3451872)
+material_override = SubResource("ShaderMaterial_ka17i")
+
+[node name="@Sprite3D@723556" parent="Path3D2" unique_id=673473483 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.9294185, 0, 0, 0, 0.9294185, 0, 0, 0, 0.9294185, 28.231173, 0.9999957, -7.824328)
+material_override = SubResource("ShaderMaterial_axe8a")
+
+[node name="@Sprite3D@723557" parent="Path3D2" unique_id=133291351 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.605347, 0.99998593, -22.30674)
+material_override = SubResource("ShaderMaterial_o7b4n")
+
+[node name="@Sprite3D@723559" parent="Path3D2" unique_id=1651406276 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.625137, 0.9999976, -35.72225)
+material_override = SubResource("ShaderMaterial_tggyf")
+frame = 1
+
+[node name="@Sprite3D@723560" parent="Path3D2" unique_id=1028943222 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.7446078, 0, 0, 0, 0.7446078, 0, 0, 0, 0.7446078, 71.51479, -0.061247826, -95.21939)
+material_override = SubResource("ShaderMaterial_ioff0")
+frame = 1
+
+[node name="@Sprite3D@723561" parent="Path3D2" unique_id=1220115735 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.50213, 1, -17.268417)
+material_override = SubResource("ShaderMaterial_bdifd")
+
+[node name="@Sprite3D@723563" parent="Path3D2" unique_id=1124678051 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.13595, 1, -54.376774)
+material_override = SubResource("ShaderMaterial_cgs2a")
+frame = 1
+
+[node name="@Sprite3D@723565" parent="Path3D2" unique_id=542106683 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1.3150699, 0, 0, 0, 1.3150699, 0, 0, 0, 1.3150699, 149.50984, 3.086701, -50.26836)
+material_override = SubResource("ShaderMaterial_ns1p3")
+
+[node name="@Sprite3D@723566" parent="Path3D2" unique_id=557840642 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.7319397, 0, 0, 0, 0.7319397, 0, 0, 0, 0.7319397, 175.95657, 0.28139353, -42.34058)
+material_override = SubResource("ShaderMaterial_hs7ns")
+frame = 1
+
+[node name="@Sprite3D@723568" parent="Path3D2" unique_id=1511897031 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.74990284, 0, 0, 0, 0.74990284, 0, 0, 0, 0.74990284, 185.40132, -0.043480873, -13.249351)
+material_override = SubResource("ShaderMaterial_jpbaf")
+frame = 1
+
+[node name="@Sprite3D@723569" parent="Path3D2" unique_id=1614310251 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.22397, 0.99999285, -5.0893383)
+material_override = SubResource("ShaderMaterial_nmx2x")
+
+[node name="@Sprite3D@723571" parent="Path3D2" unique_id=1201627241 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.58222044, 0, 0, 0, 0.58222044, 0, 0, 0, 0.58222044, 181.20892, -0.74410963, 61.747612)
+material_override = SubResource("ShaderMaterial_xl3gc")
+
+[node name="@Sprite3D@723572" parent="Path3D2" unique_id=1674923909 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.43264404, 0, 0, 0, 0.43264404, 0, 0, 0, 0.43264404, 185.76591, -1.3813238, 80.06943)
+material_override = SubResource("ShaderMaterial_6toy4")
+frame = 1
+
+[node name="@Sprite3D@723573" parent="Path3D2" unique_id=584081651 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.026665, 1, 21.299377)
+material_override = SubResource("ShaderMaterial_0c2kk")
+frame = 1
+
+[node name="@Sprite3D@723574" parent="Path3D2" unique_id=1352327613 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.7493024, 0, 0, 0, 0.7493024, 0, 0, 0, 0.7493024, 31.321625, 0.10520744, 42.54745)
+material_override = SubResource("ShaderMaterial_4nxf7")
+frame = 1
+
+[node name="@Sprite3D@723575" parent="Path3D2" unique_id=242285650 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.7347858, 0, 0, 0, 0.7347858, 0, 0, 0, 0.7347858, 116.55759, -0.24308014, 72.944435)
+material_override = SubResource("ShaderMaterial_yabcq")
+
+[node name="@Sprite3D@723582" parent="Path3D2" unique_id=190578837 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.78321326, 0, 0, 0, 0.78321326, 0, 0, 0, 0.78321326, -137.29149, 0.4434204, 25.309666)
+material_override = SubResource("ShaderMaterial_vvbfw")
+frame = 1
+
+[node name="@Sprite3D@723583" parent="Path3D2" unique_id=692238883 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.409544, 0.99998474, 17.133976)
+material_override = SubResource("ShaderMaterial_vxetu")
+
+[node name="@Sprite3D@723584" parent="Path3D2" unique_id=841475120 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.49, 0, 0, 0, 0.5458936, 0, 0, 0, 0.5331863, -31.491093, -1.0000153, 43.820904)
+material_override = SubResource("ShaderMaterial_feqkp")
+
+[node name="@Sprite3D@723585" parent="Path3D2" unique_id=1149082078 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.16074, 0.99998474, 0.07998276)
+material_override = SubResource("ShaderMaterial_dvdmc")
+
+[node name="shroom_tree2" parent="Path3D2" unique_id=140362058 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.72760105, 0, 0, 0, 0.72760105, 0, 0, 0, 0.72760105, -76.803986, 0.33301878, 122.51164)
+material_override = SubResource("ShaderMaterial_6477t")
+
+[node name="Curvy_tree" parent="Path3D2" unique_id=2055075368 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.96132, 3.124998, -20.693712)
+
+[node name="Curvy_tree2" parent="Path3D2" unique_id=66510485 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.13612, 1.3463917, 13.183504)
+
+[node name="Curvy_tree3" parent="Path3D2" unique_id=913791001 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.12059, 3.125, -6.0135193)
+
+[node name="Brell" parent="Path3D2" unique_id=1427170756 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.69261277, 0, 0, 0, 0.69261277, 0, 0, 0, 0.69261277, 180.33081, 1.3187737, -33.63037)
+
+[node name="shroom_tree3" parent="Path3D2" unique_id=1552989477 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1.2413164, 0, 0, 0, 1.2413164, 0, 0, 0, 1.2413164, 69.45045, 2.520718, -94.77123)
+material_override = SubResource("ShaderMaterial_d72wm")
+
+[node name="shroom_tree4" parent="Path3D2" unique_id=587548262 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.44291, 1.5600009, -101.11034)
+material_override = SubResource("ShaderMaterial_pp256")
+
+[node name="shroom_tree5" parent="Path3D2" unique_id=1878222863 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.675343, 1.56, -64.60982)
+material_override = SubResource("ShaderMaterial_i23dh")
+
+[node name="Shroom_root" parent="Path3D2" unique_id=775318166 instance=ExtResource("26_mlma1")]
+transform = Transform3D(2.8977323, 0, 0, 0, 2.8977323, 0, 0, 0, 2.8977323, 47.117844, 4.3340654, -103.07659)
+frame = 1
+
+[node name="Path3D3" type="Path3D" parent="." unique_id=338586465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+curve = SubResource("Curve3D_k0uwl")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("24_4i84u")
+group = "tree"
+sprite_interval = 14.0
+randomize_frame = true
+max_random_frame = 2
+
+[node name="Curvy_tree" parent="Path3D3" unique_id=584935956 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.75461, 1, 89.75459)
+frame = 1
+
+[node name="@Sprite3D@754933" parent="Path3D3" unique_id=2018475617 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.2424, 2.6005, 79.94357)
+frame = 1
+
+[node name="@Sprite3D@754934" parent="Path3D3" unique_id=1381920423 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.8191727, 0, 0, 0, 0.8191727, 0, 0, 0, 0.8191727, -8.30321, 2.777028, 65.9902)
+frame = 1
+
+[node name="@Sprite3D@754935" parent="Path3D3" unique_id=1179811348 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.07628, 2.3739376, -12.220808)
+
+[node name="@Sprite3D@754936" parent="Path3D3" unique_id=1062516176 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.67467636, 0, 0, 0, 0.67467636, 0, 0, 0, 0.67467636, 18.497215, 1.719471, 49.43421)
+frame = 1
+
+[node name="@Sprite3D@754939" parent="Path3D3" unique_id=1228785833 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.730453, 3.6123056, 34.66364)
+
+[node name="@Sprite3D@754940" parent="Path3D3" unique_id=1606553521 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.18543, 4.0539103, 32.278156)
+frame = 1
+
+[node name="@Sprite3D@754941" parent="Path3D3" unique_id=538784981 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.104454, 3.5267525, -62.869858)
+
+[node name="@Sprite3D@754942" parent="Path3D3" unique_id=1476726165 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.566055, 4.523144, 44.382103)
+frame = 2
+
+[node name="@Sprite3D@754944" parent="Path3D3" unique_id=826833520 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.551796, 2.0023704, 52.522182)
+frame = 2
+
+[node name="@Sprite3D@754945" parent="Path3D3" unique_id=197212650 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.71867085, 0, 0, 0, 0.71867085, 0, 0, 0, 0.71867085, 183.28781, 1, -50.61954)
+frame = 2
+
+[node name="@Sprite3D@754947" parent="Path3D3" unique_id=1692463664 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.6469275, 0, 0, 0, 0.6469275, 0, 0, 0, 0.6469275, 124.757385, 1.758502, 80.85303)
+frame = 2
+
+[node name="@Sprite3D@754949" parent="Path3D3" unique_id=661005120 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.7896696, 0, 0, 0, 0.7896696, 0, 0, 0, 0.7896696, 121.36789, 1, -49.93206)
+frame = 1
+
+[node name="@Sprite3D@754953" parent="Path3D3" unique_id=2045328669 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.5181337, 0, 0, 0, 0.5181337, 0, 0, 0, 0.5181337, 156.82904, 0.80945635, 47.32187)
+frame = 2
+
+[node name="@Sprite3D@754954" parent="Path3D3" unique_id=502693572 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.53837204, 0, 0, 0, 0.53837204, 0, 0, 0, 0.53837204, 182.15813, 1.0687804, 31.168457)
+
+[node name="Curvy_tree2" parent="Path3D3" unique_id=1375908666 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.81160617, 0, 0, 0, 0.81160617, 0, 0, 0, 0.81160617, -170.98157, 2.46529, 118.26431)
+
+[node name="Curvy_tree3" parent="Path3D3" unique_id=1935360298 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -148.56937, 4.625, 73.909004)
+frame = 1
+
+[node name="Curvy_tree4" parent="Path3D3" unique_id=1667675088 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.63442767, 0, 0, 0, 0.63442767, 0, 0, 0, 0.63442767, -143.01518, 1.446125, 40.117393)
+
+[node name="Curvy_tree5" parent="Path3D3" unique_id=1191849518 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.8619109, 0, 0, 0, 0.8619109, 0, 0, 0, 0.8619109, 156.41484, 2.9962635, -50.785896)
+
+[node name="Path3D4" type="Path3D" parent="." unique_id=1939669677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 0)
+curve = SubResource("Curve3D_mlma1")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("24_4i84u")
+group = "tree"
+sprite_interval = 12.0
+randomize_frame = true
+max_random_frame = 2
+
+[node name="@Sprite3D@770891" parent="Path3D4" unique_id=1834269720 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.99488, 0.675467, -24.43409)
+frame = 1
+
+[node name="curvytree3" type="Path3D" parent="." unique_id=548018838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.119, 13, 15.615)
+curve = SubResource("Curve3D_37xkf")
+script = ExtResource("11_uv0rw")
+sprite = ExtResource("24_4i84u")
+group = "tree"
+sprite_interval = 14.0
+randomize_frame = true
+max_random_frame = 2
+
+[node name="@Sprite3D@783677" parent="curvytree3" unique_id=1024277838 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.940958, 0, 0, 0, 0.940958, 0, 0, 0, 0.940958, 86.77853, -6.2481127, -53.633423)
+
+[node name="@Sprite3D@783678" parent="curvytree3" unique_id=683173718 instance=ExtResource("24_4i84u")]
+transform = Transform3D(1.2076577, 0, 0, 0, 1.2076577, 0, 0, 0, 1.2076577, 126.695404, -8.071542, -94.710915)
+
+[node name="Brell" parent="curvytree3" unique_id=777254836 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(1.0483744, 0, 0, 0, 1.0483744, 0, 0, 0, 1.0483744, 107.35547, -7.053616, -115.707436)
+
+[node name="Brell2" parent="curvytree3" unique_id=1255431874 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.53759456, 0, 0, 0, 0.53759456, 0, 0, 0, 0.53759456, 122.2935, -9.608318, -97.984215)
+
+[node name="Curvy_tree" parent="curvytree3" unique_id=1193231056 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.7275976, 0, 0, 0, 0.7275976, 0, 0, 0, 0.7275976, 118.398605, -8.360836, -102.53224)
+frame = 1
+
+[node name="Node" type="Node" parent="." unique_id=590450693 node_paths=PackedStringArray("main_map")]
+script = ExtResource("13_44fd2")
+decoration_scene = ExtResource("26_mlma1")
+main_map = NodePath("..")
+count = 20
+height = 3.8
+randomize_frame = true
+max_frame = 1
+group_name = "tree"
+
+[node name="Shroom_root" parent="Node" unique_id=2145010215 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.36347, 3.8698654, 51.512047)
+
+[node name="@Sprite3D@811478" parent="Node" unique_id=1354306942 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.7490788, 0, 0, 0, 0.7490788, 0, 0, 0, 0.7490788, 142.38026, 3.8, 54.598938)
+
+[node name="@Sprite3D@811479" parent="Node" unique_id=120546396 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.31897, 3.8, 35.716316)
+frame = 1
+
+[node name="@Sprite3D@811480" parent="Node" unique_id=1613516705 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.94227886, 0, 0, 0, 0.94227886, 0, 0, 0, 0.94227886, 140.28548, 3.5918825, 92.00977)
+frame = 1
+
+[node name="@Sprite3D@811481" parent="Node" unique_id=772009180 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1.1586648, 0, 0, 0, 1.1586648, 0, 0, 0, 1.1586648, 72.92498, 4.142907, -91.87844)
+frame = 1
+
+[node name="@Sprite3D@811482" parent="Node" unique_id=1888343823 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.74293697, 0, 0, 0, 0.74293697, 0, 0, 0, 0.74293697, -13.844194, 3.0315301, 46.52596)
+
+[node name="@Sprite3D@811483" parent="Node" unique_id=217108361 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.43589, 3.8, 88.48163)
+
+[node name="@Sprite3D@811484" parent="Node" unique_id=1131421793 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.15078, 3.8, -12.639984)
+frame = 1
+
+[node name="@Sprite3D@811485" parent="Node" unique_id=1738395530 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.8873263, 0, 0, 0, 0.8873263, 0, 0, 0, 0.8873263, 107.36182, 3.3818786, 61.60126)
+frame = 1
+
+[node name="@Sprite3D@811486" parent="Node" unique_id=1900102255 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.39915, 3.8, 38.362648)
+
+[node name="@Sprite3D@811488" parent="Node" unique_id=1571614376 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.13193, 3.8, 13.457041)
+
+[node name="@Sprite3D@811489" parent="Node" unique_id=746123471 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.8344013, 0, 0, 0, 0.8344013, 0, 0, 0, 0.8344013, -73.46184, 3.2752178, 91.745094)
+
+[node name="@Sprite3D@811490" parent="Node" unique_id=857039988 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.92266, 3.8, 99.315506)
+frame = 1
+
+[node name="@Sprite3D@811491" parent="Node" unique_id=1052046766 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.59189, 3.8, -1.8357129)
+
+[node name="@Sprite3D@811492" parent="Node" unique_id=1442839565 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.97907513, 0, 0, 0, 0.97907513, 0, 0, 0, 0.97907513, -97.68141, 3.9712124, 134.78459)
+frame = 1
+
+[node name="@Sprite3D@811493" parent="Node" unique_id=1489954672 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.25141, 3.8, 38.271637)
+frame = 1
+
+[node name="@Sprite3D@811494" parent="Node" unique_id=1458155060 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.56237024, 0, 0, 0, 0.56237024, 0, 0, 0, 0.56237024, 179.69734, 2.8009183, 42.79781)
+
+[node name="@Sprite3D@811495" parent="Node" unique_id=1323674651 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.394928, 3.8, 45.651)
+
+[node name="@Sprite3D@811496" parent="Node" unique_id=976384289 instance=ExtResource("26_mlma1")]
+transform = Transform3D(0.7167838, 0, 0, 0, 0.7167838, 0, 0, 0, 0.7167838, 153.7953, 2.858157, -23.964703)
+
+[node name="Shroom_root2" parent="Node" unique_id=1080699479 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.583786, 4.3, -75.707695)
+
+[node name="Brell" parent="Node" unique_id=1794175801 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.77936894, 0, 0, 0, 0.77936894, 0, 0, 0, 0.77936894, 182.6756, 5.144551, 0.5743761)
+
+[node name="Shroom_root" parent="." unique_id=999693398 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8066826, 4.3, 57.16179)
+
+[node name="shroom_tree" parent="." unique_id=956882257 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.49354, 6.06, 62.61754)
+material_override = SubResource("ShaderMaterial_lxidq")
+
+[node name="shroom_tree2" parent="." unique_id=670734201 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.164745, 6.059998, 109.62092)
+material_override = SubResource("ShaderMaterial_2jk8p")
+
+[node name="shroom_tree3" parent="." unique_id=1530753255 instance=ExtResource("22_k0uwl")]
+transform = Transform3D(0.695, 0, 0, 0, 0.695, 0, 0, 0, 0.695, -93.124275, 6.06, 88.54643)
+material_override = SubResource("ShaderMaterial_yng8n")
+
+[node name="Curvy_tree" parent="." unique_id=1474441044 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.7366642, 0, 0, 0, 0.7366642, 0, 0, 0, 0.7366642, -68.21061, 5.4620943, 116.59486)
+
+[node name="Curvy_tree2" parent="." unique_id=1616495817 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.77324796, 0, 0, 0, 0.77324796, 0, 0, 0, 0.77324796, -86.77601, 5.5591908, 128.22986)
+frame = 2
+
+[node name="Curvy_tree3" parent="." unique_id=490449102 instance=ExtResource("24_4i84u")]
+transform = Transform3D(0.8347207, 0, 0, 0, 0.8347207, 0, 0, 0, 0.8347207, -111.394806, 5.8804817, 140.83878)
+
+[node name="Brell5" parent="." unique_id=1966092654 instance=ExtResource("21_w5uuh")]
+transform = Transform3D(0.7755994, 0, 0, 0, 0.7755994, 0, 0, 0, 0.7755994, -98.53442, 4.884645, -59.28521)
+
+[node name="Glorby" type="Node" parent="." unique_id=1299295975 node_paths=PackedStringArray("main_map")]
+script = ExtResource("13_44fd2")
+decoration_scene = ExtResource("28_uunuf")
+main_map = NodePath("..")
+count = 40
+height = 8.0
+group_name = "glob"
+section = 0
+
+[node name="@Node3D@881796" parent="Glorby" unique_id=289884047 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.490738, 8, 60.64528)
+
+[node name="@Node3D@881799" parent="Glorby" unique_id=667219964 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.746094, 8, 164.18396)
+
+[node name="@Node3D@881801" parent="Glorby" unique_id=2131970660 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.6149, 8, 70.77719)
+
+[node name="@Node3D@881802" parent="Glorby" unique_id=1099295069 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.38646, 8, 179.95728)
+
+[node name="@Node3D@881803" parent="Glorby" unique_id=1100713488 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.940954, 8, 142.97461)
+
+[node name="@Node3D@881805" parent="Glorby" unique_id=1038018882 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.74109, 8, 119.106964)
+
+[node name="@Node3D@881807" parent="Glorby" unique_id=1152260690 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.60007, 8, 130.62466)
+
+[node name="@Node3D@881811" parent="Glorby" unique_id=1597994679 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.52783, 8, 91.284)
+
+[node name="@Node3D@881812" parent="Glorby" unique_id=1755682036 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.784035, 10.714581, 145.76665)
+
+[node name="@Node3D@881814" parent="Glorby" unique_id=1330660121 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.813677, 8, 132.9425)
+
+[node name="@Node3D@881815" parent="Glorby" unique_id=800233579 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.60762, 8, 174.92992)
+
+[node name="@Node3D@881817" parent="Glorby" unique_id=1484910970 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4568787, 8, 77.48016)
+
+[node name="@Node3D@881818" parent="Glorby" unique_id=2114827401 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.73044, 8, 101.407135)
+
+[node name="@Node3D@881819" parent="Glorby" unique_id=1741367138 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.29034, 8, 126.11006)
+
+[node name="@Node3D@881820" parent="Glorby" unique_id=738483925 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.96423, 8, 184.84552)
+
+[node name="@Node3D@881821" parent="Glorby" unique_id=1612799975 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.775637, 8, 101.96655)
+
+[node name="@Node3D@881822" parent="Glorby" unique_id=1678309728 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.884521, 16.015644, 171.20859)
+
+[node name="@Node3D@881823" parent="Glorby" unique_id=1490872317 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.874722, 8, 96.41518)
+
+[node name="@Node3D@881825" parent="Glorby" unique_id=2135254403 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.129025, 8, 148.96466)
+
+[node name="@Node3D@881827" parent="Glorby" unique_id=2145176939 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.03668, 8, 103.02884)
+
+[node name="@Node3D@881828" parent="Glorby" unique_id=1160830512 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.01476, 6.6345673, 183.75)
+
+[node name="@Node3D@881829" parent="Glorby" unique_id=1616137376 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.91736, 17.258427, 118.81528)
+
+[node name="@Node3D@881831" parent="Glorby" unique_id=2039554339 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.343491, 8, 183.55763)
+
+[node name="@Node3D@881832" parent="Glorby" unique_id=112760426 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.04297, 14.574825, 167.18166)
+
+[node name="@Node3D@881833" parent="Glorby" unique_id=119773960 instance=ExtResource("28_uunuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.81427, 14.8237, 180.88158)
+
+[node name="Orby" type="Node" parent="." unique_id=1162715041 node_paths=PackedStringArray("main_map")]
+script = ExtResource("13_44fd2")
+decoration_scene = ExtResource("29_ktvg1")
+main_map = NodePath("..")
+count = 20
+height = 7.0
+group_name = "glob"
+section = 0
+
+[node name="orbeez" parent="Orby" unique_id=2077550278 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.97333, 7, 178.9143)
+
+[node name="@Node3D@908081" parent="Orby" unique_id=995537517 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.227184, 7, 123.11307)
+
+[node name="@Node3D@908082" parent="Orby" unique_id=283765909 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7775574, 7, 86.34349)
+
+[node name="@Node3D@908083" parent="Orby" unique_id=1057030872 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.447319, 7, 157.2784)
+
+[node name="@Node3D@908085" parent="Orby" unique_id=1091230363 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.746094, 7, 164.18396)
+
+[node name="@Node3D@908087" parent="Orby" unique_id=512789902 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.6149, 7, 70.77719)
+
+[node name="@Node3D@908088" parent="Orby" unique_id=1172906092 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.27224, 7, 154.20596)
+
+[node name="@Node3D@908089" parent="Orby" unique_id=711647654 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.253593, 10.95224, 120.91197)
+
+[node name="@Node3D@908090" parent="Orby" unique_id=1102314236 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.992065, 13.086361, 99.18617)
+
+[node name="@Node3D@908093" parent="Orby" unique_id=221541336 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.60007, 7, 130.62466)
+
+[node name="@Node3D@908094" parent="Orby" unique_id=2045173091 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.864426, 5.467842, 115.08104)
+
+[node name="@Node3D@908095" parent="Orby" unique_id=1815808008 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.488396, 21.380524, 169.89006)
+
+[node name="@Node3D@908096" parent="Orby" unique_id=97219788 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.65663, 18.115757, 171.32964)
+
+[node name="@Node3D@908097" parent="Orby" unique_id=317291983 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.73834, 7, 112.887985)
+
+[node name="@Node3D@908098" parent="Orby" unique_id=348884418 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.50916, 20.002003, 148.93839)
+
+[node name="@Node3D@908099" parent="Orby" unique_id=394240989 instance=ExtResource("29_ktvg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.031174, 7, 182.99252)
+
+[node name="Lava" type="Node" parent="." unique_id=1829466854 node_paths=PackedStringArray("main_map")]
+script = ExtResource("13_44fd2")
+decoration_scene = ExtResource("30_5gdsm")
+main_map = NodePath("..")
+count = 30
+randomize_frame = true
+max_frame = 3
+group_name = "lake"
+section = 0
+
+[node name="Lava1" parent="Lava" unique_id=1522811167 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(-1.4119408, -1.8156054, -7.9362636e-08, 0, -1.0053619e-07, 2.3, -1.8156054, 1.4119408, 6.171789e-08, 120.60373, 1.516, 109.80214)
+
+[node name="@Sprite3D@924376" parent="Lava" unique_id=1298600413 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.5791187, 1.516, 68.02521)
+frame = 3
+
+[node name="@Sprite3D@924377" parent="Lava" unique_id=1057771877 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.2194489, -2.4089298, -1.0529766e-07, -1.1859449e-15, -1.1802074e-07, 2.6999998, -2.4089298, -1.2194489, -5.3303804e-08, 121.393845, 1.516, 134.5861)
+frame = 3
+
+[node name="@Sprite3D@924378" parent="Lava" unique_id=974006457 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 3.887329, 1.516, 126.57332)
+frame = 3
+
+[node name="@Sprite3D@924379" parent="Lava" unique_id=2022716662 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.4451586, 0.40189135, 1.7567228e-08, 0, -6.556708e-08, 1.5, 0.40189135, -1.4451586, -6.3169885e-08, 16.298859, 1.516, 73.21376)
+frame = 2
+
+[node name="@Sprite3D@924380" parent="Lava" unique_id=675109912 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.8170666, -1.7170526, -7.505476e-08, 0, -1.09278474e-07, 2.5, -1.7170526, -1.8170666, -7.94265e-08, 45.358032, 1.516, 158.59178)
+frame = 3
+
+[node name="@Sprite3D@924381" parent="Lava" unique_id=2039318275 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(2.5636547, 0.46580556, 1.4472215e-08, -2.986929e-15, -1.671884e-07, 2.7186105, 0.31455553, -3.7963557, -1.1794969e-07, -54.143837, 2.2650769, 125.975494)
+
+[node name="@Sprite3D@924382" parent="Lava" unique_id=233670660 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 47.472794, 1.516, 93.835236)
+frame = 3
+
+[node name="@Sprite3D@924383" parent="Lava" unique_id=2081056276 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.7228189, 0.8011837, 3.502085e-08, 0, -8.305164e-08, 1.9, 0.8011837, -1.7228189, -7.53068e-08, 70.49835, 1.516, 156.76617)
+frame = 2
+
+[node name="@Sprite3D@924384" parent="Lava" unique_id=661383733 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.2076814, 0.889666, 3.8888533e-08, 0, -6.556708e-08, 1.5, 0.889666, -1.2076814, -5.2789428e-08, -28.085075, 1.516, 179.91989)
+frame = 1
+
+[node name="@Sprite3D@924385" parent="Lava" unique_id=1524410838 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(4, 0, 0, 0, -1.7484555e-07, 4, 0, -4, -1.7484555e-07, -99.27374, 1.516, 167.42369)
+
+[node name="@Sprite3D@924386" parent="Lava" unique_id=1216066042 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -130.76448, 1.516, 170.60445)
+frame = 1
+
+[node name="@Sprite3D@924387" parent="Lava" unique_id=1914407966 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(2.3, 0, 0, 0, -1.0053619e-07, 2.3, 0, -2.3, -1.0053619e-07, -6.1441574, 1.516, 159.03653)
+frame = 1
+
+[node name="@Sprite3D@924388" parent="Lava" unique_id=2116506835 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 82.365524, 1.516, 122.50534)
+frame = 2
+
+[node name="@Sprite3D@924389" parent="Lava" unique_id=847684796 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(0.9848669, 0.17331246, 7.575728e-09, 0, -4.371139e-08, 1, 0.17331246, -0.9848669, -4.30499e-08, 26.717636, 1.516, 167.79306)
+frame = 2
+
+[node name="@Sprite3D@924390" parent="Lava" unique_id=1422904690 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 70.86078, 1.516, 121.257355)
+
+[node name="@Sprite3D@924391" parent="Lava" unique_id=853706517 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.1333516, -0.8218968, -3.5926252e-08, 0, -6.119594e-08, 1.4, -0.8218968, -1.1333516, -4.954037e-08, 63.453888, 1.516, 86.67589)
+frame = 2
+
+[node name="@Sprite3D@924392" parent="Lava" unique_id=980981669 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.3724518, 0.6052902, 2.6458073e-08, 0, -6.556708e-08, 1.5, 0.6052902, -1.3724518, -5.999177e-08, 81.670364, 1.516, 86.68921)
+frame = 1
+
+[node name="@Sprite3D@924393" parent="Lava" unique_id=1535518516 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 38.271637, 1.516, 84.15311)
+
+[node name="@Sprite3D@924394" parent="Lava" unique_id=1594915664 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(0.5993487, 1.3740839, 4.0904695e-08, -5.7659748e-15, -6.4184356e-08, 1, 1.5908513, -0.5176823, -1.541073e-08, -180.74515, 1.516, 159.25879)
+frame = 3
+
+[node name="@Sprite3D@924395" parent="Lava" unique_id=2097900287 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(2.6, 0, 0, 0, -1.13649605e-07, 2.6, 0, -2.6, -1.13649605e-07, 95.03862, 1.516, 150.84972)
+frame = 2
+
+[node name="@Sprite3D@924396" parent="Lava" unique_id=728438906 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -165.75763, 1.516, 172.71928)
+
+[node name="@Sprite3D@924397" parent="Lava" unique_id=87511662 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -149.62549, 1.516, 174.99933)
+frame = 3
+
+[node name="@Sprite3D@924398" parent="Lava" unique_id=1846638395 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(0.596538, 0.8025848, 3.5082095e-08, 0, -4.371139e-08, 1, 0.8025848, -0.596538, -2.6075504e-08, 92.06291, 1.516, 94.464325)
+frame = 1
+
+[node name="@Sprite3D@924399" parent="Lava" unique_id=810595216 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.1222628, 1.1404061, 4.9848733e-08, 0, -6.9938224e-08, 1.6, 1.1404061, -1.1222628, -4.9055668e-08, 62.037506, 1.516, 105.998184)
+frame = 3
+
+[node name="@Sprite3D@924400" parent="Lava" unique_id=1233618519 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -71.56456, 1.516, 164.01266)
+frame = 1
+
+[node name="@Sprite3D@924401" parent="Lava" unique_id=1726853120 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(0.9471714, -0.73679477, -3.2206323e-08, 0, -5.2453668e-08, 1.2, -0.73679477, -0.9471714, -4.1402178e-08, -22.022285, 1.516, 92.733475)
+
+[node name="@Sprite3D@924402" parent="Lava" unique_id=1308682613 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.0854728, -1.6798062, -7.342666e-08, 0, -8.742278e-08, 2, -1.6798062, -1.0854728, -4.7447525e-08, -28.920555, 1.516, 169.40733)
+frame = 2
+
+[node name="@Sprite3D@924403" parent="Lava" unique_id=14210421 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1.3, 0, 0, 0, -5.6824803e-08, 1.3, 0, -1.3, -5.6824803e-08, 14.02581, 1.516, 161.58438)
+frame = 2
+
+[node name="@Sprite3D@924404" parent="Lava" unique_id=56146582 instance=ExtResource("30_5gdsm")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -170.61925, 1.516, 141.08157)
+frame = 3
+
+[node name="clyde1" parent="." unique_id=1155701811 instance=ExtResource("32_bijnh")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -54.698494, 6.8158617, 128.93968)
+
+[node name="clyde2" parent="." unique_id=581155499 instance=ExtResource("32_bijnh")]
+transform = Transform3D(2.8228126, 0, -0.38982487, 0, 2.8496025, 0, 0.38982487, 0, 2.8228126, 50.063484, 8.206997, 86.14743)
+
+[node name="clyde3" parent="." unique_id=1165647636 instance=ExtResource("32_bijnh")]
+transform = Transform3D(2.9725134, 0, 0.40516764, 0, 2.9999998, 0, -0.40516764, 0, 2.9725134, 81.35874, 8.229497, 155.0036)
+
+[node name="HOLE2" parent="." unique_id=1512331483 instance=ExtResource("36_rtve2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.846817, 2.0000002, -117.30308)
+
+[node name="HOLE3" parent="." unique_id=1993237277 instance=ExtResource("36_rtve2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 3, -150)
+
+[node name="Blinky" parent="." unique_id=69244686 instance=ExtResource("38_3pra4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -20.35907, 7.777985, 128.25241)
+
+[node name="Blinky2" parent="." unique_id=1059577737 instance=ExtResource("38_3pra4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 54.38134, 12.044262, 64.320114)
+
+[node name="Inky" parent="." unique_id=737155384 instance=ExtResource("39_dl7ty")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 162.20053, 7.7659035, 152.14235)
+
+[node name="Blinky3" parent="." unique_id=1855973127 instance=ExtResource("38_3pra4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 37.92839, 3.8888621, 91.03642)
+
+[node name="Clyde" parent="." unique_id=716911789 instance=ExtResource("40_gd4yw")]
+transform = Transform3D(-2, -0.00018626849, 0, 0.00018626849, -2, 0, 0, 0, 2, -15.173735, 7.2875032, 170.52852)
+
+[node name="Blorp" parent="." unique_id=1905390488 instance=ExtResource("41_euf8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.393806, 1.783721, -49.544033)
+
+[node name="Blorp2" parent="." unique_id=520402377 instance=ExtResource("41_euf8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.82828, 1.7971334, -156.72488)
+
+[node name="Blorp3" parent="." unique_id=1864270967 instance=ExtResource("41_euf8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.73831, 1.843905, -135.51773)
+
+[node name="Blorp4" parent="." unique_id=525163845 instance=ExtResource("41_euf8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.68855, 1.6063135, -81.571976)
+
+[node name="Blorp5" parent="." unique_id=757746450 instance=ExtResource("41_euf8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.87816, 1.7891333, -62.521343)
+
+[node name="Burt" parent="." unique_id=1232937435 instance=ExtResource("42_bvi2r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136.08174, 3.3676958, -94.593445)
+
+[node name="Burt2" parent="." unique_id=1190736003 instance=ExtResource("42_bvi2r")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -53.709553, 6.6090508, -90.88865)
+
+[node name="Burt3" parent="." unique_id=418313176 instance=ExtResource("42_bvi2r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3996, 5.137054, -148.40634)
+
+[node name="Construct" parent="." unique_id=552173666 instance=ExtResource("43_5yf5r")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -122.821075, 13.880397, -151.05232)
+
+[node name="Construct2" parent="." unique_id=5453802 instance=ExtResource("43_5yf5r")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.059502, 4.3265114, -72.41855)
+
+[node name="Construct3" parent="." unique_id=1988156932 instance=ExtResource("43_5yf5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -152.29634, 9.415346, 36.276054)
+
+[node name="Drill" parent="." unique_id=1632813000 instance=ExtResource("44_ppdmh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.76161, -0.9841423, -61.46392)
+
+[node name="Forg" parent="." unique_id=917534800 node_paths=PackedStringArray("points") instance=ExtResource("43_6tv1e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.01995, 2.0618975, 21.491302)
+points = [NodePath("../Node2/Marker3D"), NodePath("../Node2/Marker3D2"), NodePath("../Node2/Marker3D3")]
+
+[node name="Node2" type="Node" parent="." unique_id=1711650696]
+
+[node name="Marker3D" type="Marker3D" parent="Node2" unique_id=812609292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.35998, 0, 74.597694)
+
+[node name="Marker3D2" type="Marker3D" parent="Node2" unique_id=493072713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.11853, 3.8146973e-06, -17.615381)
+
+[node name="Marker3D3" type="Marker3D" parent="Node2" unique_id=154075266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.13239, 3.8146973e-06, 58.060165)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1455977259]
+process_mode = 1
+bus = &"Music"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1806085596]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -23.39473, 0.7622471, 187.43965)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2095356596]
+shape = SubResource("WorldBoundaryShape3D_mlhcc")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=386048569]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -186.23666, 0.7622471, 128.79668)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=697080710]
+shape = SubResource("WorldBoundaryShape3D_mlhcc")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=921867923]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -157.19872, 0.7622471, -186.42532)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=742157033]
+shape = SubResource("WorldBoundaryShape3D_mlhcc")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=2125772036]
+transform = Transform3D(1.3113416e-07, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, -1.3113416e-07, -5.7320566e-15, 186.30455, 0.76224613, -101.36964)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=2104080796]
+shape = SubResource("WorldBoundaryShape3D_mlhcc")
+
+[node name="Perry" parent="." unique_id=1739896807 instance=ExtResource("15_ppdmh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.367477, 2.2247488, 155.16182)
+
+[node name="Perry2" parent="." unique_id=763324144 instance=ExtResource("15_ppdmh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.08716, 2.078349, 152.96124)
+
+[node name="Perry3" parent="." unique_id=587182571 instance=ExtResource("15_ppdmh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.16605, 2.0318055, 152.40381)
+
+[node name="Inky2" parent="." unique_id=1249025444 instance=ExtResource("39_dl7ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.3022, 3.738453, 140.27585)
+
+[node name="Inky3" parent="." unique_id=1292974162 instance=ExtResource("39_dl7ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.12214, 5.6090345, 139.75151)
+
+[node name="Phrog" parent="." unique_id=320058515 instance=ExtResource("45_y1lhk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.5928, 1.8470461, 141.84036)
+
+[node name="Phrog2" parent="." unique_id=1501628086 instance=ExtResource("45_y1lhk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.898926, 1.8625, 155.17345)
+
+[node name="Ringo" parent="." unique_id=1265767596 instance=ExtResource("46_k0uvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.690346, 6.8117704, -21.725985)
+
+[node name="Shrim" parent="." unique_id=1925272292 instance=ExtResource("47_qhv76")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5586, 6.143711, -128.95279)
+
+[node name="Shrim2" parent="." unique_id=1950304137 instance=ExtResource("47_qhv76")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.57278, 4.3531256, -36.51362)
+
+[node name="Schlorp" parent="." unique_id=1825203042 instance=ExtResource("48_3f6xh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.3406, 7.050296, 7.2913666)
+
+[node name="Schlorp2" parent="." unique_id=1961073233 instance=ExtResource("48_3f6xh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.60429, 7.050296, -19.373722)
+
+[node name="Speen" parent="." unique_id=1189327307 instance=ExtResource("49_h3wda")]
+transform = Transform3D(3.765, 0, 0, 0, -0.021115381, 3.764941, 0, -3.764941, -0.021115381, -95.06201, 1.1462464, -89.577835)
+
+[node name="Speen2" parent="." unique_id=1806615234 instance=ExtResource("49_h3wda")]
+transform = Transform3D(4, 0, 0, 0, -0.028193416, 3.9999006, 0, -3.9999006, -0.028193416, -36.85087, 1.1488843, -122.95117)
+
+[node name="Spoodar" parent="." unique_id=1068613381 instance=ExtResource("50_pubfc")]
+transform = Transform3D(1.1857724, 0, 0, 0, 1.1857724, 0, 0, 0, 1.1857724, 80.053116, 4.3073807, 40.70736)
+
+[node name="Spoodar2" parent="." unique_id=1556939416 instance=ExtResource("50_pubfc")]
+transform = Transform3D(0.70213014, 0, 0, 0, 0.70213014, 0, 0, 0, 0.70213014, 178.11319, 4.927827, 13.96535)
+
+[node name="Spoodar3" parent="." unique_id=2140551533 instance=ExtResource("50_pubfc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.07809, 6.746548, 48.657196)
+
+[node name="Tet" parent="." unique_id=1627536333 instance=ExtResource("51_fc50b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.01811, 3.567028, 125.1089)
+
+[node name="Meek" parent="." unique_id=1714830543 instance=ExtResource("52_t41ld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.44418, 2.869968, 128.11874)
+
+[node name="Ner" parent="." unique_id=1379423344 instance=ExtResource("53_ug7c2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.11316, 3.2681255, 119.81491)
+
+[node name="Yuri" parent="." unique_id=1568310917 instance=ExtResource("54_mfxk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.018322, 5.2799997, 16.644314)
+
+[node name="Yuri2" parent="." unique_id=330258169 instance=ExtResource("54_mfxk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.5844, 5.279999, 65.57742)
+
+[node name="Drill2" parent="." unique_id=1152967816 instance=ExtResource("44_ppdmh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.498872, -0.6069646, -29.549015)
+
+[node name="Glorb" parent="." unique_id=1616413059 node_paths=PackedStringArray("stalk_zone", "retreat_point") instance=ExtResource("55_8taca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.076, 4.644834, 134.58812)
+stalk_zone = NodePath("../Area3D")
+retreat_point = NodePath("../Area3D/Marker3D")
+
+[node name="Piu" parent="." unique_id=1988389929 instance=ExtResource("56_1k7rv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.5016, 5.1057534, 167.22723)
+
+[node name="Construct4" parent="." unique_id=1511173158 instance=ExtResource("43_5yf5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7758331, 3.2940931, -107.75223)
+
+[node name="ship" parent="." unique_id=380686299 instance=ExtResource("57_xrtli")]
+transform = Transform3D(2.425, 0, 0, 0, 2.425, 0, 0, 0, 2.425, -39.42769, 6.59385, 40.981674)
+texture = ExtResource("58_1k5n2")
+hframes = 2
+frame = 1
+sprite_texture = ExtResource("58_1k5n2")
+
+[node name="Marker3D" type="Marker3D" parent="ship" unique_id=2059903894]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, -2.5943348, 2.2156982)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1302924338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.463062, 0, 130.39171)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1878061102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.995359, 0, -0.38043213)
+shape = SubResource("BoxShape3D_xu1sw")
+
+[node name="Marker3D" type="Marker3D" parent="Area3D" unique_id=5285074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.507767, 0)
+
+[node name="Shroom_root2" parent="." unique_id=1917421031 instance=ExtResource("26_mlma1")]
+transform = Transform3D(1.3661585, 0, 0, 0, 1.3661585, 0, 0, 0, 1.3661585, 166.27719, 4.8996553, -56.51636)
+
+[node name="clyde4" parent="." unique_id=71904680 instance=ExtResource("32_bijnh")]
+transform = Transform3D(1.9999938, 0, -0.0049997596, 0, 2, 0, 0.0049997596, 0, 1.9999938, -96.10861, 6.009079, 170.79802)
+
+[node name="hand" parent="." unique_id=1322413950 instance=ExtResource("9_4en0x")]
+transform = Transform3D(1, 0, -6.3573026e-08, 0, 1, 0, 6.3573026e-08, 0, 1, 88.635025, 6.961794, -99.406296)
+material_override = SubResource("ShaderMaterial_27xsr")
+
+[node name="hand2" parent="." unique_id=476787182 instance=ExtResource("9_4en0x")]
+transform = Transform3D(0.9999925, 0.0029676154, -0.0024953492, -0.0029696152, 0.9999953, -0.0007980267, 0.0024929692, 0.000805431, 0.9999966, 75.93881, 6.734436, -124.72774)
+material_override = SubResource("ShaderMaterial_7egjh")
+
+[node name="impos" parent="." unique_id=938430416 instance=ExtResource("12_1w6a7")]
+transform = Transform3D(1, 0, -6.3573026e-08, 0, 1, 0, 6.3573026e-08, 0, 1, 100.44912, 7.110771, -152.97685)
+
+[node name="Gate" parent="." unique_id=309784429 instance=ExtResource("14_5yf5r")]
+transform = Transform3D(3, 0, -1.907191e-07, 0, 3, 0, 1.907191e-07, 0, 3, 133.48578, 9.079128, -48.714005)
+
+[node name="Perry4" parent="." unique_id=1498826198 instance=ExtResource("15_ppdmh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.58499, 2.0780077, 115.23476)

@@ -124,7 +124,7 @@ _data = {
 &"spin": SubResource("Animation_wl6ow")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfbbe"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5evvq"]
 render_priority = 0
 shader = ExtResource("1_3bwa4")
 shader_parameter/albedo_texture = ExtResource("2_6jcjk")
@@ -152,10 +152,11 @@ libraries/ = SubResource("AnimationLibrary_5evvq")
 
 [node name="SpriteObject" type="Sprite3D" parent="Node3D" unique_id=482027123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034023028, -0.08579947, 0)
-material_override = SubResource("ShaderMaterial_sfbbe")
+material_override = SubResource("ShaderMaterial_5evvq")
 texture = ExtResource("2_6jcjk")
 hframes = 2
 script = ExtResource("3_pcebp")
+shadow_enabled = false
 horizontal_frames = 2
 sprite_texture = ExtResource("2_6jcjk")
 metadata/_custom_type_script = "uid://dvm6xcdqai4vx"

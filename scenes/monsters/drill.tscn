@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dcwfpe3d7ey7j" path="res://scenes/monsters/drill.gd" id="1_okjsy"]
 [ext_resource type="Shader" uid="uid://besk01k0kw4nt" path="res://src/shaders/effects.gdshader" id="2_67hb7"]
-[ext_resource type="Resource" uid="uid://sfknlssx5al1" path="res://resources/monsters/kart.tres" id="2_qtq5w"]
+[ext_resource type="Resource" uid="uid://sfknlssx5al1" path="res://resources/Monsters/kart.tres" id="2_qtq5w"]
 [ext_resource type="Texture2D" uid="uid://ss2vkevvosqy" path="res://assets/sprites/drill.png" id="3_qtq5w"]
 [ext_resource type="Script" uid="uid://dvm6xcdqai4vx" path="res://scenes/components/sprite_object.gd" id="4_dpjwd"]
 [ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="5_7gmrq"]
@@ -106,7 +106,7 @@ _data = {
 &"jump": SubResource("Animation_7gmrq")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dpjwd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qtq5w"]
 render_priority = 0
 shader = ExtResource("2_67hb7")
 shader_parameter/albedo_texture = ExtResource("3_qtq5w")
@@ -118,7 +118,7 @@ shader_parameter/hframes = 1
 shader_parameter/vframes = 1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uosbp"]
-radius = 1.5
+radius = 2.4209673
 
 [node name="Drill" type="Node3D" unique_id=1632813000 node_paths=PackedStringArray("interacter", "sprite")]
 script = ExtResource("1_okjsy")
@@ -139,7 +139,7 @@ one_shot = true
 
 [node name="SpriteObject" type="Sprite3D" parent="Node3D" unique_id=1688395431]
 transform = Transform3D(-0.75, 6.556708e-08, 0, -6.556708e-08, -0.75, 0, 0, 0, 0.75, 0, 0, 0)
-material_override = SubResource("ShaderMaterial_dpjwd")
+material_override = SubResource("ShaderMaterial_qtq5w")
 texture = ExtResource("3_qtq5w")
 hframes = 4
 script = ExtResource("4_dpjwd")
@@ -152,4 +152,5 @@ script = ExtResource("5_7gmrq")
 metadata/_custom_type_script = "uid://uo05vtvd5178"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/SpriteObject/Interactable" unique_id=1259048263]
+transform = Transform3D(1, -4.2632564e-14, 0, 4.2632564e-14, 1, 0, 0, 0, 1, 1.5760177e-08, 0.10437497, 0)
 shape = SubResource("SphereShape3D_uosbp")

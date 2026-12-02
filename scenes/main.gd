@@ -14,6 +14,7 @@ func _on_death():
 	var player_height = player.global_position.y
 	player.global_position = player.respawn_location
 	player.global_position.y = player_height
+	player.health = player.max_health
 	fader.play_backwards("fade")
 	await fader.animation_finished
 	player.can_move = true
