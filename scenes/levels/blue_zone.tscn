@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bdk4l6amgo3te" path="res://scenes/monsters/fly.tscn" id="2_jq7df"]
 [ext_resource type="PackedScene" uid="uid://gg4g0a2rey1i" path="res://scenes/monsters/phrique.tscn" id="2_s35xr"]
 [ext_resource type="PackedScene" uid="uid://c0x7vj1vam6py" path="res://scenes/monsters/meek.tscn" id="3_ddoqc"]
-[ext_resource type="Script" uid="uid://uo05vtvd5178" path="res://scenes/components/interactable.gd" id="4_c7om6"]
 [ext_resource type="PackedScene" uid="uid://bgag880xd22o" path="res://scenes/monsters/tet.tscn" id="4_pyitl"]
 [ext_resource type="PackedScene" uid="uid://bhfyquxv8ktww" path="res://scenes/monsters/ner.tscn" id="5_pyitl"]
 [ext_resource type="PackedScene" uid="uid://cwda14m7xjcuy" path="res://scenes/monsters/ringo.tscn" id="6_j10or"]
@@ -20,10 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://dm5qi2ymu487h" path="res://scenes/monsters/glorb.tscn" id="14_qq783"]
 [ext_resource type="PackedScene" uid="uid://c7tpd8aq733ba" path="res://scenes/monsters/clyde.tscn" id="19_vm6lr"]
 [ext_resource type="PackedScene" uid="uid://ceysa0vsduypv" path="res://scenes/gate.tscn" id="20_f8m53"]
-[ext_resource type="Script" uid="uid://tcc60tbpycpf" path="res://scenes/components/item.gd" id="21_d8swx"]
-[ext_resource type="Resource" uid="uid://brtqkdbuve8yp" path="res://resources/items/glob.tres" id="22_7j7h8"]
-[ext_resource type="Resource" uid="uid://d1vui3c6dr4xi" path="res://resources/items/carrot.tres" id="23_g51pt"]
-[ext_resource type="Resource" uid="uid://b6q3k2dkqbr2w" path="res://resources/items/shroom.tres" id="24_5vy3s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mlhcc"]
 size = Vector3(500, 2, 500)
@@ -38,9 +33,6 @@ size = Vector3(10, 10, 10)
 [sub_resource type="BoxMesh" id="BoxMesh_ddoqc"]
 material = ExtResource("1_ddoqc")
 size = Vector3(10, 10, 10)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_mlhcc"]
-radius = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xu1sw"]
 size = Vector3(50.75, 13.125, 42.25)
@@ -82,44 +74,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.920216, 3.6242704, 10.7806
 [node name="Piu" parent="Monsters" unique_id=1988389929 instance=ExtResource("2_2vo7v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.375, 3.75, 5.625)
 
-[node name="Meek" parent="Monsters" unique_id=552173666 node_paths=PackedStringArray("interacter") instance=ExtResource("3_ddoqc")]
+[node name="Meek" parent="Monsters" unique_id=552173666 instance=ExtResource("3_ddoqc")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.625, 3.25, 0)
-interacter = NodePath("Interactable")
 
-[node name="Interactable" type="Area3D" parent="Monsters/Meek" unique_id=401598919]
-script = ExtResource("4_c7om6")
-metadata/_custom_type_script = "uid://uo05vtvd5178"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Monsters/Meek/Interactable" unique_id=399072276]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
-shape = SubResource("SphereShape3D_mlhcc")
-debug_color = Color(0, 0.6, 0.69803923, 1)
-
-[node name="Tet" parent="Monsters" unique_id=1677109822 node_paths=PackedStringArray("interacter") instance=ExtResource("4_pyitl")]
+[node name="Tet" parent="Monsters" unique_id=1677109822 instance=ExtResource("4_pyitl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.125, 3.25, 0)
-interacter = NodePath("Interactable")
 
-[node name="Interactable" type="Area3D" parent="Monsters/Tet" unique_id=1015831252]
-script = ExtResource("4_c7om6")
-metadata/_custom_type_script = "uid://uo05vtvd5178"
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Monsters/Tet/Interactable" unique_id=1111041546]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
-shape = SubResource("SphereShape3D_mlhcc")
-debug_color = Color(0, 0.6, 0.69803923, 1)
-
-[node name="Ner" parent="Monsters" unique_id=1832744251 node_paths=PackedStringArray("interacter") instance=ExtResource("5_pyitl")]
+[node name="Ner" parent="Monsters" unique_id=1832744251 instance=ExtResource("5_pyitl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 3.25, 0)
-interacter = NodePath("Interactable")
-
-[node name="Interactable" type="Area3D" parent="Monsters/Ner" unique_id=117261652]
-script = ExtResource("4_c7om6")
-metadata/_custom_type_script = "uid://uo05vtvd5178"
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Monsters/Ner/Interactable" unique_id=779332809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
-shape = SubResource("SphereShape3D_mlhcc")
-debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="Ringo" parent="Monsters" unique_id=1265767596 instance=ExtResource("6_j10or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.25, -11.25)
@@ -160,7 +122,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.601166, 4.245, 9.497231)
 
 [node name="Gate" parent="Monsters" unique_id=309784429 instance=ExtResource("20_f8m53")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.625, 4.25, 8.125)
-items = Array[ExtResource("21_d8swx")]([ExtResource("22_7j7h8"), ExtResource("23_g51pt"), ExtResource("24_5vy3s")])
 
 [node name="FrogNodes" type="Node" parent="." unique_id=1880514017]
 
